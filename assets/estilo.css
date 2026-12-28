@@ -261,3 +261,26 @@ details>div{padding:0 20px 16px;color:var(--tinta2)}
 .paneles.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1100px){.paneles.n4{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.paneles.n4{grid-template-columns:1fr}}
+.reproductor{margin:14px 0;text-align:center}.reproductor video,.zona.grabar video{max-width:100%;max-height:60vh;border-radius:14px;background:#0B1C16;box-shadow:0 14px 30px -20px rgba(15,36,29,.6)}
+.zona.grabar{text-align:center}.zona.grabar audio{width:100%;margin:12px 0}
+.grabadora{display:flex;align-items:center;justify-content:center;gap:22px;padding:30px 10px}
+.boton.grande{min-height:58px;padding:0 34px;font-size:1.05rem;border-radius:999px}
+.boton.grabando{background:#B3261E!important;color:#fff!important;animation:latido 1.4s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 0 12px rgba(179,38,30,.15)}}
+@media (prefers-reduced-motion:reduce){.boton.grabando{animation:none}}
+.tiempo{font:400 2.4rem 'Instrument Serif',serif;color:var(--t);min-width:4ch}
+.compartir{margin:16px 0 0;border:1px solid color-mix(in srgb,var(--t) 18%,var(--linea));border-radius:16px;background:#fff}
+.compartir summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;font-weight:800;font-size:.92rem;color:var(--tinta,#13201B)}
+.compartir summary::-webkit-details-marker{display:none}
+.compartir summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--t);border-bottom:2px solid var(--t);transform:rotate(45deg);transition:transform .2s}
+.compartir[open] summary::after{transform:rotate(-135deg)}
+.ico-c{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--t);color:#fff;font-size:.9rem}
+.redes{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.redes a,.redes button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--linea);background:#fff;color:var(--tinta,#13201B);text-decoration:none;font:700 .86rem 'Manrope',sans-serif;cursor:pointer}
+.redes a i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.redes a:hover,.redes a:focus-visible{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,#fff)}
+.redes button:hover{border-color:var(--t)}
+.hero .compartir{background:rgba(255,255,255,.06);border-color:rgba(201,162,74,.35);max-width:560px}
+.hero .compartir summary{color:var(--crema)}.hero .compartir .ico-c{background:var(--oro);color:var(--verde)}
+.hero .redes a,.hero .redes button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--crema)}
+#compartirArchivo{margin-top:8px}

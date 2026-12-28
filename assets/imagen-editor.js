@@ -52,6 +52,12 @@
   }
   // quitar fondo: relleno desde los bordes con los colores que se parecen al fondo, y borde suave
   function sinFondo(c) {
+    if ($('metodo') && $('metodo').value === 'ia') {
+      if (!mascara || mascara.width !== c.width || mascara.height !== c.height) return c;
+      var o2 = lienzo(c.width, c.height), x2 = o2.getContext('2d'); x2.drawImage(c, 0, 0); x2.globalCompositeOperation = 'destination-in'; x2.drawImage(mascara, 0, 0); x2.globalCompositeOperation = 'source-over';
+      var fondo2 = $('nuevoFondo').value; if (fondo2 === 'transparente') return o2;
+      var f2 = lienzo(c.width, c.height), fx2 = f2.getContext('2d'); fx2.fillStyle = fondo2; fx2.fillRect(0, 0, c.width, c.height); fx2.drawImage(o2, 0, 0); return f2;
+    }
     var w = c.width, h = c.height, o = lienzo(w, h), x = o.getContext('2d'); x.drawImage(c, 0, 0); var im = x.getImageData(0, 0, w, h), d = im.data, tol = +$('tolerancia').value * 4.4;
     var muestras = []; for (var i = 0; i < w; i += Math.max(1, w >> 6)) muestras.push((0 * w + i) * 4, ((h - 1) * w + i) * 4); for (var j = 0; j < h; j += Math.max(1, h >> 6)) muestras.push((j * w) * 4, (j * w + w - 1) * 4);
     var ref = $('colorFondo').dataset.elegido ? [parseInt($('colorFondo').value.slice(1, 3), 16), parseInt($('colorFondo').value.slice(3, 5), 16), parseInt($('colorFondo').value.slice(5, 7), 16)] : null;
@@ -68,6 +74,24 @@
     x.putImageData(im, 0, 0);
     var fondo = $('nuevoFondo').value; if (fondo === 'transparente') return o;
     var f = lienzo(w, h), fx = f.getContext('2d'); fx.fillStyle = fondo; fx.fillRect(0, 0, w, h); fx.drawImage(o, 0, 0); return f;
+  }
+  // Quitar fondo con IA (MediaPipe Selfie Segmentation de Google, licencia Apache 2.0): detecta a las personas y crea una máscara
+  var mascara = null, mascaraDe = null, seg = null;
+  async function hacerMascara(c) {
+    if (!seg) { await CV.cargar(CV.raiz + 'vendor/selfie/selfie_segmentation.js'); var base = new URL(CV.raiz + 'vendor/selfie/', location.href).href; seg = new SelfieSegmentation({ locateFile: function (f) { return base + f; } }); seg.setOptions({ modelSelection: 0, selfieMode: false }); await seg.initialize(); }
+    var k = Math.min(1, 1024 / Math.max(c.width, c.height)), ent = lienzo(c.width * k, c.height * k); ent.getContext('2d').drawImage(c, 0, 0, ent.width, ent.height);
+    var res = await new Promise(function (ok) { seg.onResults(ok); seg.send({ image: ent }); });
+    var m = lienzo(c.width, c.height), mx = m.getContext('2d'); mx.imageSmoothingQuality = 'high'; mx.filter = 'blur(' + Math.max(1, Math.round(c.width / 900)) + 'px)'; mx.drawImage(res.segmentationMask, 0, 0, m.width, m.height); mx.filter = 'none';
+    var im = mx.getImageData(0, 0, m.width, m.height), d = im.data;
+    for (var i = 0; i < d.length; i += 4) { var a = Math.max(d[i], d[i + 3] < 255 ? d[i + 3] : d[i]) / 255, t = Math.min(1, Math.max(0, (a - .55) / .3)); d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(t * t * (3 - 2 * t) * 255); }
+    mx.putImageData(im, 0, 0); return m;
+  }
+  async function prepararIA() {
+    if (modo !== 'fondo' || !orig || $('metodo').value !== 'ia') return;
+    var c = girado(), clave = orig.width + 'x' + orig.height + giro.r + giro.h + giro.v + ':' + (orig._id || 0); if (mascaraDe === clave) return;
+    CV.estado(est, 'Buscando a la persona con inteligencia artificial (la primera vez descarga unos 6 MB)…');
+    try { mascara = await hacerMascara(c); mascaraDe = clave; pintar(); CV.estado(est, 'Fondo quitado con IA. Funciona con personas; para productos o logos elige «Color liso».'); }
+    catch (e) { $('metodo').value = 'color'; pintar(); CV.estado(est, 'La IA no está disponible en este navegador (' + (e.message || e) + '). Se usó el método de color liso.', true); }
   }
   function carnet(c) { var p = CARNET[$('tipoCarnet').value], s = sel || centrado(c, p[0] / p[1]), r = recorte(c, s), o = lienzo(p[0] / 25.4 * 600, p[1] / 25.4 * 600); o.getContext('2d').drawImage(r, 0, 0, o.width, o.height); return o; }
   function hojaCarnet(foto) {   // hoja de 10 × 15 cm a 300 ppp con todas las copias que caben, con líneas de corte
@@ -103,7 +127,7 @@
   var ini = null;
   vista.addEventListener('pointerdown', function (e) {
     if (!orig) return; var b = vista.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-    if (modo === 'fondo') { var c = girado(), px = c.getContext('2d').getImageData(Math.floor(x * c.width), Math.floor(y * c.height), 1, 1).data, hex = '#' + [px[0], px[1], px[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); $('colorFondo').value = hex; $('colorFondo').dataset.elegido = 1; pintar(); return CV.estado(est, 'Color de fondo elegido: ' + hex + '. Ajusta la tolerancia si queda algo.'); }
+    if (modo === 'fondo') { var c = girado(), px = c.getContext('2d').getImageData(Math.floor(x * c.width), Math.floor(y * c.height), 1, 1).data, hex = '#' + [px[0], px[1], px[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); $('colorFondo').value = hex; $('colorFondo').dataset.elegido = 1; $('metodo').value = 'color'; pintar(); return CV.estado(est, 'Color de fondo elegido: ' + hex + '. Ajusta la tolerancia si queda algo.'); }
     if (['recortar', 'carnet', 'pixelar'].indexOf(modo) < 0) return; ini = [x, y]; vista.setPointerCapture(e.pointerId);
   });
   vista.addEventListener('pointermove', function (e) {
@@ -117,8 +141,8 @@
     tmp = null; pintar();
   });
   // ---------- controles ----------
-  [].forEach.call(document.querySelectorAll('.zona input, .zona select'), function (e) { if (e.id !== 'archivo') e.addEventListener('input', function () { if (e.id === 'proporcion' || e.id === 'tipoCarnet') { sel = null; if (modo === 'carnet' && orig) sel = centrado(girado(), ratio()); } pintar(); }); });
-  [].forEach.call(document.querySelectorAll('[data-giro]'), function (b) { b.onclick = function () { var g = b.dataset.giro; if (g === 'izq') giro.r = (giro.r + 270) % 360; if (g === 'der') giro.r = (giro.r + 90) % 360; if (g === 'h') giro.h *= -1; if (g === 'v') giro.v *= -1; sel = null; zonas = []; pintar(); }; });
+  [].forEach.call(document.querySelectorAll('.zona input, .zona select'), function (e) { if (e.id !== 'archivo') e.addEventListener('input', function () { if (e.id === 'metodo') { pintar(); return prepararIA(); } if (e.id === 'proporcion' || e.id === 'tipoCarnet') { sel = null; if (modo === 'carnet' && orig) sel = centrado(girado(), ratio()); } pintar(); }); });
+  [].forEach.call(document.querySelectorAll('[data-giro]'), function (b) { b.onclick = function () { var g = b.dataset.giro; if (g === 'izq') giro.r = (giro.r + 270) % 360; if (g === 'der') giro.r = (giro.r + 90) % 360; if (g === 'h') giro.h *= -1; if (g === 'v') giro.v *= -1; sel = null; zonas = []; pintar(); prepararIA(); }; });
   if ($('deshacer')) $('deshacer').onclick = function () { if (modo === 'pixelar') zonas.pop(); else sel = null; pintar(); };
   if ($('reiniciar')) $('reiniciar').onclick = function () { [].forEach.call(document.querySelectorAll('input[type=range]'), function (r) { r.value = r.defaultValue; }); $('filtro').value = 'ninguno'; pintar(); };
   CV.zona($('soltar'), $('archivo'), async function (files) {
@@ -126,10 +150,12 @@
     try { orig = await cargar(f); } catch (e) { return CV.estado(est, 'No se pudo abrir: ' + e.message, true); }
     nombre = CV.base(f.name); tipo = /png|webp|gif|svg/.test(f.type) ? 'image/png' : 'image/jpeg'; if (modo === 'fondo') tipo = 'image/png';
     sel = modo === 'carnet' ? centrado(orig, ratio()) : null; zonas = []; giro = { r: 0, h: 1, v: 1 }; if ($('colorFondo')) delete $('colorFondo').dataset.elegido;
-    $('editorImg').hidden = false; $('convertir').disabled = false; if ($('hoja')) $('hoja').disabled = false; pintar();
+    orig._id = Date.now(); mascaraDe = null; $('editorImg').hidden = false; $('convertir').disabled = false; if ($('hoja')) $('hoja').disabled = false; pintar();
+    if (modo === 'fondo' && $('metodo').value === 'ia') return prepararIA();
     CV.estado(est, { recortar: 'Arrastra sobre la foto para elegir la zona.', carnet: 'Mueve el recuadro arrastrando para encuadrar la cara: deja un poco de espacio sobre la cabeza.', pixelar: 'Arrastra sobre caras, matrículas o datos para taparlos.', fondo: 'Fondo quitado. Si queda algo, toca un trozo del fondo en la foto o sube la tolerancia.' }[modo] || 'Lista. Ajusta y descarga.');
   });
   $('convertir').onclick = async function () {
+    if (modo === 'fondo' && $('metodo').value === 'ia' && !mascara) return CV.estado(est, 'Espera un momento: la IA todavía está buscando a la persona.', true);
     var c = resultado(), t = $('formatoSalida') ? $('formatoSalida').value : tipo; if (t === 'auto') t = tipo;
     var b = await CV.aBlob(c, t, .92), ext = { 'image/png': 'png', 'image/webp': 'webp' }[t] || 'jpg';
     CV.bajar(b, nombre + '-' + ({ recortar: 'recortada', rotar: 'girada', ajustes: 'editada', marca: 'marca', pixelar: 'tapada', fondo: 'sin-fondo', carnet: 'carnet' }[modo] || 'editada') + '.' + ext);

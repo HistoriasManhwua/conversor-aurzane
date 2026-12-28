@@ -171,12 +171,12 @@ IMG_NUEVAS = [
    pasos=[('Abre la foto', 'Se muestra a buen tamaño.'), ('Arrastra sobre lo que se tapa', 'Puedes marcar tantas zonas como quieras.'), ('Descarga', 'La foto con esas zonas tapadas para siempre.')],
    faq=[('¿Se puede deshacer el pixelado?', 'No. Lo tapado se borra de la imagen descargada; con la intensidad alta no se puede reconstruir.')]),
  T('quitar-fondo', 'img', 'Foto', 'Sin fondo', 'Quitar fondo', 'imagen-editor.js', 'Quitar el fondo de una imagen gratis: fondo transparente o blanco', 'Quita el fondo de una imagen',
-   'Quita el fondo blanco o de un color de una foto (productos, logos, firmas, dibujos) y déjalo transparente, blanco o del color que quieras. Gratis y sin subir tus fotos.',
-   'Fondo transparente o de otro color.', 'Para fotos de producto sobre fondo claro, logos, firmas o dibujos: el fondo desaparece y queda un PNG transparente.',
-   modo='fondo', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Tolerancia<input type="range" id="tolerancia" min="2" max="40" value="14"></label><label>Color del fondo<input type="color" id="colorFondo" value="#ffffff"></label><label>Fondo nuevo<select id="nuevoFondo"><option value="transparente">Transparente (PNG)</option><option value="#ffffff">Blanco</option><option value="#000000">Negro</option><option value="#0F241D">Verde AURZANE</option></select></label>',
+   'Quita el fondo de una foto: de personas con inteligencia artificial, o de productos, logos y firmas sobre fondo liso. Déjalo transparente, blanco o del color que quieras. Gratis y sin subir tus fotos.',
+   'Fondo transparente o de otro color.', 'Recorta a una persona con IA para un perfil, un CV o un montaje, o deja un producto o un logo sobre fondo transparente.',
+   modo='fondo', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Método<select id="metodo"><option value="ia">Automático con IA (personas)</option><option value="color">Color liso (productos, logos, firmas)</option></select></label><label>Tolerancia<input type="range" id="tolerancia" min="2" max="40" value="14"></label><label>Color del fondo<input type="color" id="colorFondo" value="#ffffff"></label><label>Fondo nuevo<select id="nuevoFondo"><option value="transparente">Transparente (PNG)</option><option value="#ffffff">Blanco</option><option value="#000000">Negro</option><option value="#0F241D">Verde AURZANE</option></select></label>',
    extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar PNG</button>',
-   pasos=[('Abre la imagen', 'El fondo se detecta solo desde los bordes.'), ('Ajusta', 'Toca un trozo del fondo o mueve la tolerancia si queda algo.'), ('Descarga', 'Un PNG con fondo transparente o del color elegido.')],
-   faq=[('¿Sirve con cualquier foto?', 'Funciona muy bien cuando el fondo es liso o de un solo color. Para recortar personas sobre fondos complicados llegará una versión con inteligencia artificial.')]),
+   pasos=[('Abre la imagen', 'Con personas, la IA las detecta sola.'), ('Ajusta', 'Para productos o logos elige «Color liso» y toca el fondo si queda algo.'), ('Descarga', 'Un PNG con fondo transparente o del color elegido.')],
+   faq=[('¿Qué método elijo?', 'Para fotos de personas, «Automático con IA», que funciona con cualquier fondo. Para productos, logos, firmas o dibujos sobre un fondo liso, «Color liso», que deja bordes más finos.'), ('¿Se sube mi foto para la IA?', 'No. El modelo de inteligencia artificial (de Google, de código abierto) se descarga una vez y trabaja dentro de tu navegador.')]),
  T('foto-carnet', 'img', 'Foto', 'Carnet', 'Foto de carnet', 'imagen-editor.js', 'Hacer foto de carnet gratis: DNI, NIE, pasaporte y visado, lista para imprimir', 'Haz tu foto de carnet',
    'Recorta tu foto al tamaño exacto del DNI, NIE y carné de conducir de España (26 × 32 mm), de pasaportes y visados europeos (35 × 45 mm) o de EE. UU., y crea una hoja de 10 × 15 cm para imprimir. Gratis y sin subir tu foto.',
    'Tamaño exacto y hoja para imprimir.', 'Hazte la foto con el móvil frente a una pared clara y ahórrate el fotomatón: imprime la hoja en cualquier tienda de fotos por unos céntimos.',
@@ -227,6 +227,75 @@ IMG_NUEVAS = [
    opciones='<label>Idioma del texto<select id="idioma"><option value="spa">Español</option><option value="eng">Inglés</option><option value="spa+eng">Español e inglés</option></select></label><label>Resultado<select id="salida"><option value="txt" selected>Texto (.txt)</option><option value="pdf">PDF con texto</option></select></label>',
    botones='', pasos=[('Elige la imagen', 'Cuanto más nítida, mejor.'), ('Se lee el texto', 'En tu navegador, en unos segundos.'), ('Descarga', 'Un .txt o un PDF con el texto que se puede copiar.')],
    faq=[('¿Lee letra a mano?', 'La letra impresa la lee muy bien; la manuscrita, solo si es clara.')]),
+]
+
+AV_NUEVAS = [
+ T('comprimir-video', 'av', 'Vídeo', 'Menos MB', 'Comprimir vídeo', 'video.js', 'Comprimir vídeo gratis: MP4 más ligero sin subirlo', 'Comprime un vídeo',
+   'Reduce el peso de un vídeo para enviarlo por WhatsApp, correo o subirlo a una web, eligiendo calidad y resolución. Gratis, sin límite de tamaño y sin subir el vídeo.',
+   'Vídeos más ligeros para enviarlos.', 'Un vídeo del móvil de un minuto puede pesar 150 MB. Comprimido en 1080p o 720p queda en una fracción, y se ve casi igual.',
+   modo='comprimir', acepta='video/*,.mp4,.mov,.webm,.mkv,.m4v', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o MKV', opciones='<label>Calidad<select id="calidad"><option value="muy">Mínimo peso</option><option value="baja" selected>Equilibrada</option><option value="media">Buena</option><option value="alta">Alta</option></select></label><label>Resolución máxima<select id="maximo"><option value="0">Sin cambiar</option><option value="1920">1080p</option><option value="1280" selected>720p</option><option value="854">480p</option></select></label>',
+   extra='<div id="reproductor" class="reproductor" hidden><video id="vid" controls playsinline preload="metadata"></video><p class="medida" id="info"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Comprimir vídeo</button>',
+   pasos=[('Elige el vídeo', 'Del móvil o del ordenador, de cualquier tamaño.'), ('Elige calidad y tamaño', '720p y calidad equilibrada sirve para casi todo.'), ('Descarga', 'Verás cuánto pesaba antes y después.')],
+   faq=[('¿Tarda mucho?', 'Depende de tu dispositivo: en un ordenador actual, menos que la duración del vídeo. El vídeo no se sube, así que no hay esperas de subida.'), ('¿En qué navegadores funciona?', 'En Chrome, Edge y Safari actualizados, también en el móvil.')]),
+ T('recortar-video', 'av', 'Vídeo', 'Recorte', 'Recortar vídeo', 'video.js', 'Recortar vídeo online gratis: corta el principio o el final', 'Recorta un vídeo',
+   'Corta un trozo de un vídeo eligiendo el principio y el final mientras lo ves, sin perder calidad y sin subirlo. Gratis.',
+   'Quédate con el trozo que quieres.', 'Quita el principio y el final que sobran, o saca el momento exacto para compartirlo.',
+   modo='recortar', acepta='video/*,.mp4,.mov,.webm,.mkv,.m4v', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o MKV', opciones='<label>Desde<input type="text" id="ini" value="0:00.0" inputmode="decimal"></label><button class="boton sec" id="marcarIni" type="button">Usar momento actual</button><label>Hasta<input type="text" id="fin" value="0:10.0" inputmode="decimal"></label><button class="boton sec" id="marcarFin" type="button">Usar momento actual</button>',
+   extra='<div id="reproductor" class="reproductor" hidden><video id="vid" controls playsinline preload="metadata"></video><p class="medida" id="info"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Recortar vídeo</button>',
+   pasos=[('Elige el vídeo', 'Se abre para que lo veas.'), ('Marca principio y final', 'Para el vídeo donde quieras y pulsa «Usar momento actual».'), ('Descarga', 'Solo ese trozo.')],
+   faq=[('¿Pierde calidad?', 'Siempre que se puede, el vídeo se corta sin volver a comprimirlo, así que queda igual que el original.')]),
+ T('convertir-video', 'av', 'MOV', 'MP4', 'Convertir vídeo', 'video.js', 'Convertir vídeo gratis: MOV a MP4, WEBM a MP4, MKV a MP4', 'Convierte un vídeo a MP4, WEBM o MOV',
+   'Cambia el formato de un vídeo: MOV del iPhone a MP4, WEBM a MP4, MKV a MP4 y al revés. Gratis y sin subir el vídeo.',
+   'MOV, WEBM o MKV a MP4 y al revés.', 'Si un vídeo no se abre en Windows, en tu móvil o en una web, pasarlo a MP4 lo arregla casi siempre.',
+   modo='convertir', acepta='video/*,.mp4,.mov,.webm,.mkv,.m4v', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o MKV', opciones='<label>Formato<select id="formato"><option value="mp4">MP4 (el que vale para todo)</option><option value="webm">WEBM</option><option value="mov">MOV</option></select></label>', extra='<div id="reproductor" class="reproductor" hidden><video id="vid" controls playsinline preload="metadata"></video><p class="medida" id="info"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Convertir</button>',
+   pasos=[('Elige el vídeo', 'MOV, WEBM, MKV o MP4.'), ('Elige el formato', 'MP4 es el que funciona en todas partes.'), ('Descarga', 'El mismo vídeo en el formato nuevo.')], faq=[]),
+ T('quitar-audio-video', 'av', 'Vídeo', 'Mudo', 'Quitar sonido', 'video.js', 'Quitar el sonido de un vídeo gratis', 'Quita el sonido de un vídeo',
+   'Elimina el audio de un vídeo y quédate solo con la imagen, sin perder calidad y sin subirlo. Gratis.',
+   'El vídeo sin audio.', 'Para quitar ruido, conversaciones o una música con derechos antes de publicar un vídeo.',
+   modo='silenciar', acepta='video/*,.mp4,.mov,.webm,.mkv,.m4v', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o MKV', opciones='', extra='<div id="reproductor" class="reproductor" hidden><video id="vid" controls playsinline preload="metadata"></video><p class="medida" id="info"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Quitar sonido</button>',
+   pasos=[('Elige el vídeo', 'De cualquier duración.'), ('Quita el sonido', 'Se copia la imagen tal cual.'), ('Descarga', 'El vídeo en silencio.')], faq=[]),
+ T('rotar-video', 'av', 'Vídeo', 'Girado', 'Girar vídeo', 'video.js', 'Girar un vídeo gratis: 90°, 180° o en espejo', 'Gira un vídeo',
+   'Gira un vídeo grabado de lado o al revés 90°, 180° o 270°, o voltéalo como un espejo. Gratis y sin subir el vídeo.',
+   'Endereza un vídeo grabado de lado.', 'El típico vídeo del móvil que se ve tumbado en el ordenador: gíralo y guárdalo bien.',
+   modo='rotar', acepta='video/*,.mp4,.mov,.webm,.mkv,.m4v', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o MKV', opciones='<label>Girar<select id="giro"><option value="90">90° a la derecha</option><option value="270">90° a la izquierda</option><option value="180">180°</option><option value="0">No girar</option></select></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="espejo"> Voltear como un espejo</label>',
+   extra='<div id="reproductor" class="reproductor" hidden><video id="vid" controls playsinline preload="metadata"></video><p class="medida" id="info"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Girar vídeo</button>',
+   pasos=[('Elige el vídeo', 'Se abre para que lo veas.'), ('Elige el giro', 'A la derecha, a la izquierda o del revés.'), ('Descarga', 'El vídeo bien orientado en cualquier reproductor.')], faq=[]),
+ T('video-vertical', 'av', 'Vídeo', '9:16', 'Vídeo vertical', 'video.js', 'Pasar un vídeo a vertical 9:16 para TikTok, Reels y Shorts gratis', 'Pasa un vídeo a vertical o cuadrado',
+   'Encuadra un vídeo horizontal en vertical 9:16 para TikTok, Reels y Shorts, en cuadrado 1:1 o en 4:5 para Instagram. Gratis y sin subir el vídeo.',
+   'Para TikTok, Reels, Shorts o Instagram.', 'Convierte un vídeo horizontal al formato de cada red social sin franjas negras, eligiendo qué parte se ve.',
+   modo='encuadrar', acepta='video/*,.mp4,.mov,.webm,.mkv,.m4v', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o MKV', opciones='<label>Formato<select id="proporcion"><option value="9:16">Vertical 9:16 (TikTok, Reels, Shorts)</option><option value="1:1">Cuadrado 1:1</option><option value="4:5">Instagram 4:5</option><option value="16:9">Horizontal 16:9</option></select></label><label>Qué parte se ve<select id="posicion"><option value="centro">El centro</option><option value="izq">La izquierda</option><option value="der">La derecha</option></select></label>',
+   extra='<div id="reproductor" class="reproductor" hidden><video id="vid" controls playsinline preload="metadata"></video><p class="medida" id="info"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Crear vídeo</button>',
+   pasos=[('Elige el vídeo', 'Normalmente uno horizontal.'), ('Elige formato y encuadre', 'Vertical para TikTok y Reels, cuadrado para el feed.'), ('Descarga', 'Listo para subir a la red social.')], faq=[]),
+ T('extraer-fotogramas', 'av', 'Vídeo', 'JPG', 'Fotogramas de un vídeo', 'av-extra.js', 'Sacar fotogramas de un vídeo gratis: capturas en JPG o PNG', 'Saca fotos de un vídeo',
+   'Captura el fotograma exacto que quieras de un vídeo, o saca uno cada pocos segundos, en JPG o PNG. Gratis y sin subir el vídeo.',
+   'Capturas en JPG o PNG.', 'Para sacar una foto de un momento de un vídeo, una miniatura para YouTube o las diapositivas de una clase grabada.',
+   modo='fotogramas', acepta='video/*,.mp4,.mov,.webm,.mkv,.m4v', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o MKV', opciones='<label>Formato<select id="formatoF"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label><label>Uno cada<select id="cada"><option value="1">1 segundo</option><option value="5" selected>5 segundos</option><option value="10">10 segundos</option><option value="30">30 segundos</option><option value="60">1 minuto</option></select></label>',
+   extra='<div id="reproductor" class="reproductor" hidden><video id="vid" controls playsinline preload="metadata"></video><p class="medida" id="info"></p></div>', botones='<button class="boton" id="actual" type="button" disabled>Capturar fotograma actual</button><button class="boton sec" id="convertir" type="button" disabled>Sacar todos (ZIP)</button>',
+   pasos=[('Elige el vídeo', 'Se abre para verlo.'), ('Para donde quieras', 'Y pulsa «Capturar», o saca uno cada pocos segundos.'), ('Descarga', 'Las fotos a la resolución del vídeo.')], faq=[]),
+ T('convertir-audio', 'av', 'Audio', 'MP3', 'Convertir audio', 'av-extra.js', 'Convertir audio a MP3 gratis: WAV, M4A, OGG, FLAC, OPUS a MP3', 'Convierte audios a MP3 o WAV',
+   'Pasa audios WAV, M4A, OGG, FLAC, OPUS o notas de voz a MP3 o a WAV, uno o muchos a la vez. Gratis y sin subir los archivos.',
+   'WAV, M4A, OGG o FLAC a MP3.', 'Para que un audio se escuche en cualquier reproductor, o para pasar notas de voz a MP3.',
+   modo='audio', acepta='audio/*,.m4a,.opus,.ogg,.flac,.wav,.webm', multiple=True, soltar='Suelta aquí tus audios', tipos='MP3, WAV, M4A, OGG, FLAC u OPUS', opciones='<label>Formato<select id="salida"><option value="mp3">MP3</option><option value="wav">WAV (sin pérdida)</option></select></label><label>Calidad MP3<select id="kbps"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option></select></label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Convertir</button>',
+   pasos=[('Añade los audios', 'Uno o muchos.'), ('Elige el formato', 'MP3 para todo; WAV si lo vas a editar.'), ('Descarga', 'Uno o un ZIP con todos.')], faq=[]),
+ T('unir-audios', 'av', 'Audios', 'MP3', 'Unir audios', 'av-extra.js', 'Unir audios en uno gratis: junta MP3, WAV y notas de voz', 'Une varios audios en uno',
+   'Junta varios audios (MP3, WAV, M4A, notas de voz) en un solo archivo, en el orden que elijas y con una pausa entre ellos si quieres. Gratis y sin subirlos.',
+   'Varios audios en un solo archivo.', 'Para juntar varias notas de voz, las partes de una grabación o canciones para una presentación.',
+   modo='unir', acepta='audio/*,.m4a,.opus,.ogg,.flac,.wav,.webm', multiple=True, soltar='Suelta aquí tus audios', tipos='Dos o más audios', opciones='<label>Formato<select id="salida"><option value="mp3">MP3</option><option value="wav">WAV (sin pérdida)</option></select></label><label>Calidad MP3<select id="kbps"><option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option></select></label>' + '<label>Pausa entre audios<select id="pausa"><option value="0">Sin pausa</option><option value="1">1 segundo</option><option value="2">2 segundos</option></select></label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Unir audios</button>',
+   pasos=[('Añade los audios', 'Dos o más; ordénalos con la flecha.'), ('Elige formato y pausa', 'MP3 o WAV.'), ('Descarga', 'Un solo archivo con todo.')], faq=[]),
+ T('grabar-pantalla', 'av', 'Pantalla', 'Vídeo', 'Grabar pantalla', 'av-extra.js', 'Grabar la pantalla del ordenador gratis, con sonido y sin instalar nada', 'Graba tu pantalla',
+   'Graba la pantalla, una ventana o una pestaña del navegador, con el sonido y tu micrófono si quieres, sin instalar programas ni marcas de agua. Gratis.',
+   'Pantalla, ventana o pestaña, con sonido.', 'Para explicar algo a alguien, grabar una clase o una reunión, o hacer un tutorial, sin instalar nada.',
+   modo='pantalla', tipo='grabar', grabar='pantalla',
+   pasos=[('Pulsa «Empezar a grabar»', 'Elige la pantalla, la ventana o la pestaña.'), ('Graba', 'Con el sonido del ordenador y tu micrófono si lo marcas.'), ('Para y descarga', 'El vídeo se guarda al momento en tu dispositivo.')],
+   faq=[('¿Funciona en el móvil?', 'Los móviles no dejan grabar la pantalla desde una web. Usa la grabación de pantalla del propio teléfono.'), ('¿Tiene límite de tiempo?', 'No. Solo el espacio libre de tu dispositivo.')]),
+ T('grabadora-de-voz', 'av', 'Micrófono', 'MP3', 'Grabadora de voz', 'av-extra.js', 'Grabadora de voz online gratis: graba audio y descárgalo en MP3', 'Graba tu voz',
+   'Graba tu voz con el micrófono del ordenador o del móvil y descárgala en MP3, sin instalar nada y sin límite de tiempo. Gratis.',
+   'Graba con el micrófono y descarga en MP3.', 'Para una nota de voz larga, practicar una presentación o un examen oral, o grabar una idea rápida.',
+   modo='voz', tipo='grabar', grabar='voz',
+   pasos=[('Pulsa «Grabar»', 'Y acepta el permiso del micrófono.'), ('Habla', 'Verás el tiempo de grabación.'), ('Para y descarga', 'En MP3 o en el formato original.')],
+   faq=[('¿Se envía mi voz a algún sitio?', 'No. La grabación se guarda en tu dispositivo y nadie más la escucha.')]),
 ]
 
 HERR = [
@@ -538,6 +607,8 @@ _i = [h['slug'] for h in HERR].index('firmar-pdf') + 1
 HERR[_i:_i] = PDF_NUEVAS
 _j = [h['slug'] for h in HERR].index('convertir-imagen') + 1
 HERR[_j:_j] = IMG_NUEVAS
+_k = [h['slug'] for h in HERR].index('recortar-audio') + 1
+HERR[_k:_k] = AV_NUEVAS
 
 GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf', 'dividir-pdf', 'eliminar-paginas-pdf', 'extraer-paginas-pdf', 'organizar-pdf', 'escanear-a-pdf']),
                   ('Optimizar', 'Menos peso, reparar y leer escaneos', ['comprimir-pdf', 'reparar-pdf', 'ocr-pdf']),
@@ -548,7 +619,10 @@ GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf
           'img': [('Optimizar', 'Peso, tamaño y formato', ['comprimir-imagen', 'redimensionar-imagen', 'convertir-imagen', 'heic-a-jpg', 'svg-a-png']),
                   ('Editar', 'Recortar, girar, ajustar y unir', ['recortar-imagen', 'rotar-imagen', 'editar-foto', 'unir-imagenes', 'marca-de-agua-imagen']),
                   ('Fondo y privacidad', 'Quitar fondo, tapar y limpiar datos', ['quitar-fondo', 'pixelar-imagen', 'quitar-datos-foto']),
-                  ('Crear', 'Carnet, favicon, colores y texto', ['foto-carnet', 'crear-favicon', 'paleta-de-colores', 'imagen-a-texto'])]}
+                  ('Crear', 'Carnet, favicon, colores y texto', ['foto-carnet', 'crear-favicon', 'paleta-de-colores', 'imagen-a-texto'])],
+          'av': [('Vídeo', 'Comprimir, recortar, convertir y más', ['comprimir-video', 'recortar-video', 'convertir-video', 'video-vertical', 'rotar-video', 'quitar-audio-video', 'video-a-gif', 'extraer-fotogramas']),
+                 ('Audio', 'MP3, convertir, recortar y unir', ['mp4-a-mp3', 'convertir-audio', 'recortar-audio', 'unir-audios']),
+                 ('Grabar', 'Pantalla y voz', ['grabar-pantalla', 'grabadora-de-voz'])]}
 
 
 HS = {h['slug']: h for h in HERR}
@@ -564,6 +638,15 @@ def grupo_de(h):
         if h in l: return n, l
 
 
+REDES = [('whatsapp', 'WhatsApp', '#1FA855'), ('telegram', 'Telegram', '#229ED9'), ('facebook', 'Facebook', '#1877F2'), ('x', 'X', '#111111'), ('linkedin', 'LinkedIn', '#0A66C2'), ('reddit', 'Reddit', '#FF4500'), ('pinterest', 'Pinterest', '#CB1F27'), ('correo', 'Correo', '#5B6B64')]
+
+
+def compartir(url, texto, titulo='Compartir esta herramienta'):
+    return (f'<details class="compartir" data-compartir data-url="{url}" data-texto="{esc(texto)}"><summary><span class="ico-c" aria-hidden="true">↗</span>{titulo}</summary><div class="redes">'
+            + ''.join(f'<a data-red="{k}" style="--red:{c}"><i></i>{n}</a>' for k, n, c in REDES)
+            + '<button type="button" data-copiar>Copiar enlace</button><button type="button" data-nativo hidden>Más opciones…</button></div></details>')
+
+
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 def foto(fid, w=1600): return f'{U}{fid}?auto=format&fit=crop&w={w}&q=70'
 
@@ -574,7 +657,7 @@ def cabeza(titulo, desc, ruta, raiz, extra='', clase=''):
             f'<title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">'
             f'<meta property="og:site_name" content="{MARCA}"><meta name="theme-color" content="#0F241D"><link rel="icon" href="{raiz}assets/icono.svg" type="image/svg+xml"><link rel="manifest" href="{raiz}manifest.webmanifest"><link rel="apple-touch-icon" href="{raiz}assets/icono-192.png">'
-            f'{GTM}{FUENTES}<link rel="stylesheet" href="{raiz}assets/estilo.css?v={V}">{extra}<script src="{raiz}assets/cookies.js?v={V}" defer></script><script src="{raiz}assets/instalar.js?v={V}" defer></script></head><body{clase}>'
+            f'{GTM}{FUENTES}<link rel="stylesheet" href="{raiz}assets/estilo.css?v={V}">{extra}<script src="{raiz}assets/cookies.js?v={V}" defer></script><script src="{raiz}assets/instalar.js?v={V}" defer></script><script src="{raiz}assets/compartir.js?v={V}" defer></script></head><body{clase}>'
             '<a class="salto" href="#contenido">Saltar al contenido</a>')
 
 
@@ -650,6 +733,13 @@ def herramienta(h):
               '<p class="nota-firma" style="margin:0;font-size:.82rem;color:var(--gris)">Firma en un papel blanco, hazle una foto y súbela: se quita el fondo y queda solo el trazo.</p><label style="font-weight:700;font-size:.84rem">Tamaño de la firma<input type="range" id="tamFirma" min="8" max="50" value="22"></label></div>'
               '<div id="editor" hidden><div class="pagnav"><button class="mini" id="ant" type="button" aria-label="Página anterior">←</button><span id="pagN"></span><button class="mini" id="sig" type="button" aria-label="Página siguiente">→</button><small style="color:var(--gris)">Haz clic donde va la firma</small></div><div class="vista" id="vista"></div></div></div>'
               '<p class="estado" id="estado" role="status"></p><div class="acciones"><button class="boton" id="convertir" type="button" disabled>Firmar y descargar</button></div></div>')
+    elif tipo == 'grabar':
+        voz = h['grabar'] == 'voz'
+        s += ('<div class="zona grabar"><div class="grabadora"><button class="boton grande" id="grabar" type="button">' + ('● Grabar' if voz else '● Empezar a grabar') + '</button><b class="tiempo" id="tiempo">0:00</b></div>'
+              + ('<div class="opciones"><label>Guardar como<select id="salidaVoz"><option value="mp3">MP3</option><option value="original">Formato original (más rápido)</option></select></label></div>' if voz else
+                 '<div class="opciones"><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="micro"> Grabar también mi micrófono</label></div><div id="reproductor" class="reproductor" hidden><video id="vivo" autoplay muted playsinline></video></div>')
+              + ('<audio id="resultado" controls hidden></audio>' if voz else '<video id="resultado" controls playsinline hidden></video>')
+              + '<p class="estado" id="estado" role="status"></p><div class="barra"><i id="barra"></i></div></div>')
     elif tipo == 'gif':
         s += (f'<div class="zona">{zona_archivo}<video id="video" controls muted playsinline hidden style="width:100%;max-height:360px;border-radius:14px;margin-top:10px;background:#000"></video>'
               '<div class="opciones"><label>Inicio (s)<input type="number" id="ini" min="0" step="0.1" value="0" style="width:110px"></label><label>Final (s)<input type="number" id="fin" min="0" step="0.1" value="5" style="width:110px"></label>'
@@ -677,7 +767,7 @@ def herramienta(h):
               f'<b>{h["soltar"]}</b><small>o pulsa para elegir · {h["tipos"]}</small></div><input type="file" id="archivo" accept="{h["acepta"]}"{mult} hidden>'
               f'<div class="opciones">{h["opciones"]}</div><ul class="lista" id="lista"></ul>{gal}{h.get("extra","")}<div class="barra"><i id="barra"></i></div>'
               f'<p class="estado" id="estado" role="status"></p><div class="acciones">{h["botones"]}</div></div>')
-    s += '</div></section>'
+    s += compartir(BASE + h['slug'] + '/', h['h1'] + ' gratis y sin subir tus archivos: ') + '</div></section>'
     gn, gl = grupo_de(h); mismas = [o for o in gl if o is not h] + [o for o in HERR if o['cat'] == h['cat'] and o not in gl]
     rel = '<div class="relacionadas"><h3>Más herramientas de ' + (gn if gn != c[1] else c[1]) + '</h3>' + ''.join(f'<a href="{raiz}{o["slug"]}/"><span>{o["de"]}</span>{o["nav"]}</a>' for o in mismas[:8]) + '</div>'
     s += ('<section class="bloque"><div class="envoltura info"><div><h2>Preguntas frecuentes</h2>' + ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in h['faq']) +
@@ -704,7 +794,8 @@ def portada():
           '<h1>Convierte tus archivos sin subirlos a ningún sitio</h1>'
           f'<p class="sub">{len(HERR)} herramientas para PDF, fotos, vídeo, medidas, monedas y texto. La conversión la hace tu propio navegador: más rápida, sin límites y sin que nadie más vea tus documentos.</p>'
           '<label class="buscar"><span class="salto">Buscar herramienta</span><input type="search" id="buscar" placeholder="¿Qué quieres hacer? Por ejemplo: unir PDF, kilos a libras…" autocomplete="off"></label>'
-          '<div class="chips"><span class="chip ok">Tus archivos no salen de tu dispositivo</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div></div>'
+          '<div class="chips"><span class="chip ok">Tus archivos no salen de tu dispositivo</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div>'
+          + compartir(BASE, f'Conversor AURZANE: {len(HERR)} herramientas gratis para PDF, fotos, vídeo y más, sin subir tus archivos', 'Compartir Conversor AURZANE') + '</div>'
           f'<div class="zona"><div class="soltar" id="soltar" role="button" tabindex="0" aria-label="Suelta un archivo o pulsa para elegir"><span class="ico">{ICONO}</span><b>Suelta aquí cualquier archivo</b>'
           '<small>PDF, Word, Excel, fotos o vídeos: te proponemos qué hacer</small></div><input type="file" id="archivo" multiple hidden><p class="estado" id="estado" role="status"></p></div>'
           f'</div><span class="credito">Foto: {HERO[1]} / Unsplash</span></section>'
