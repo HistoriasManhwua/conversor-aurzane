@@ -1,0 +1,16 @@
+/* Conversor AURZANE: guarda la web en el dispositivo para que funcione sin conexión y se pueda instalar como app */
+const VERSION = 'cv-4-2026-12-28', BASICOS = ["/", "/privacidad/", "/404.html", "/datos/monedas.json", "/unir-pdf/", "/dividir-pdf/", "/comprimir-pdf/", "/pdf-a-jpg/", "/jpg-a-pdf/", "/rotar-pdf/", "/organizar-pdf/", "/word-a-pdf/", "/excel-a-pdf/", "/pdf-a-word/", "/marca-de-agua-pdf/", "/numerar-paginas-pdf/", "/firmar-pdf/", "/heic-a-jpg/", "/comprimir-imagen/", "/redimensionar-imagen/", "/convertir-imagen/", "/mp4-a-mp3/", "/video-a-gif/", "/recortar-audio/", "/convertir-longitud/", "/convertir-peso/", "/convertir-temperatura/", "/convertir-volumen/", "/convertir-area/", "/convertir-velocidad/", "/convertir-tiempo/", "/convertir-bytes/", "/convertir-presion/", "/convertir-energia/", "/convertir-potencia/", "/conversor-de-monedas/", "/numeros-a-letras/", "/mayusculas-minusculas/", "/contador-de-palabras/", "/codificar-base64/", "/assets/comun.js", "/assets/cookies.js", "/assets/estilo.css", "/assets/excel-pdf.js", "/assets/gif.js", "/assets/heic.js", "/assets/icono-192.png", "/assets/icono-512-mask.png", "/assets/icono-512.png", "/assets/icono.svg", "/assets/idiomas.js", "/assets/img.js", "/assets/instalar.js", "/assets/medidas.js", "/assets/mp3-trabajador.js", "/assets/mp3.js", "/assets/numeros.js", "/assets/pdf-a-jpg.js", "/assets/pdf-comprimir.js", "/assets/pdf-dividir.js", "/assets/pdf-firmar.js", "/assets/pdf-marcar.js", "/assets/pdf-organizar.js", "/assets/pdf-unir.js", "/assets/pdf-word.js", "/assets/pdf.js", "/assets/portada.js", "/assets/recortar.js", "/assets/sw-base.js", "/assets/texto.js", "/assets/word-pdf.js", "/vendor/gifenc.js", "/vendor/heic2any.min.js", "/vendor/jszip.min.js", "/vendor/lame.min.js", "/vendor/pdf-lib.min.js", "/vendor/pdf.min.js", "/vendor/pdf.worker.min.js"];
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => Promise.all(BASICOS.map(u => c.add(u).catch(() => 0)))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== VERSION).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET') return;
+  if (u.origin === location.origin) {
+    // páginas y cambio de moneda: primero la red (lo más nuevo), si no hay conexión, lo guardado
+    if (r.mode === 'navigate' || u.pathname.startsWith('/datos/')) return e.respondWith(fetch(r).then(x => { const c = x.clone(); caches.open(VERSION).then(k => k.put(r, c)); return x; }).catch(() => caches.match(r, { ignoreSearch: true }).then(x => x || caches.match('/404.html'))));
+    // código y librerías: lo guardado al momento
+    return e.respondWith(caches.match(r, { ignoreSearch: true }).then(x => x || fetch(r).then(y => { const c = y.clone(); caches.open(VERSION).then(k => k.put(r, c)); return y; })));
+  }
+  // fotos de portada y letras: se guardan al verlas
+  if (/images\.unsplash\.com|fonts\.(googleapis|gstatic)\.com/.test(u.host)) e.respondWith(caches.match(r).then(x => x || fetch(r).then(y => { const c = y.clone(); caches.open(VERSION).then(k => k.put(r, c)); return y; })));
+});

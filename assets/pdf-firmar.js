@@ -14,10 +14,35 @@
     for (var y = 0; y < c.height; y++) for (var i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 10) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     if (x1 <= x0) return null; var o = document.createElement('canvas'); o.width = x1 - x0 + 12; o.height = y1 - y0 + 12; o.getContext('2d').drawImage(c, x0 - 6, y0 - 6, o.width, o.height, 0, 0, o.width, o.height); return o;
   }
+  // Foto de una firma en papel: se calcula el brillo del papel alrededor de cada punto (con sombras y luz desigual)
+  // y solo se queda lo que es claramente más oscuro, el trazo, con bordes suaves y el color de tinta elegido.
+  function limpiarFondo(c, tinta) {
+    var w = c.width, h = c.height, cx = c.getContext('2d'), img = cx.getImageData(0, 0, w, h), d = img.data, g = new Float32Array(w * h), I = new Float64Array((w + 1) * (h + 1));
+    for (var i = 0; i < w * h; i++) g[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2];
+    for (var y = 0; y < h; y++) { var fila = 0; for (var xx = 0; xx < w; xx++) { fila += g[y * w + xx]; I[(y + 1) * (w + 1) + xx + 1] = I[y * (w + 1) + xx + 1] + fila; } }
+    var r = Math.max(8, Math.round(Math.max(w, h) / 30)), col = parseInt(tinta.slice(1), 16), R = col >> 16, G = col >> 8 & 255, B = col & 255;
+    for (var y2 = 0; y2 < h; y2++) for (var x2 = 0; x2 < w; x2++) {
+      var a0 = Math.max(0, x2 - r), a1 = Math.min(w, x2 + r + 1), b0 = Math.max(0, y2 - r), b1 = Math.min(h, y2 + r + 1);
+      var media = (I[b1 * (w + 1) + a1] - I[b0 * (w + 1) + a1] - I[b1 * (w + 1) + a0] + I[b0 * (w + 1) + a0]) / ((a1 - a0) * (b1 - b0));
+      var p = y2 * w + x2, alfa = Math.max(0, Math.min(1, (media * .84 - g[p]) / (media * .22 + 1)));
+      d[p * 4] = R; d[p * 4 + 1] = G; d[p * 4 + 2] = B; d[p * 4 + 3] = Math.round(alfa * 255);
+    }
+    // quitar motas sueltas: puntos sin vecinos con tinta
+    var al = new Uint8Array(w * h); for (var q = 0; q < w * h; q++) al[q] = d[q * 4 + 3] > 60;
+    for (var y3 = 1; y3 < h - 1; y3++) for (var x3 = 1; x3 < w - 1; x3++) { var p3 = y3 * w + x3; if (!al[p3]) continue; var n = al[p3 - 1] + al[p3 + 1] + al[p3 - w] + al[p3 + w] + al[p3 - w - 1] + al[p3 - w + 1] + al[p3 + w - 1] + al[p3 + w + 1]; if (n < 2) d[p3 * 4 + 3] = 0; }
+    for (var q2 = 0; q2 < w * h; q2++) if (d[q2 * 4 + 3] < 40) d[q2 * 4 + 3] = 0;
+    cx.putImageData(img, 0, 0); return c;
+  }
   function usarLienzo() { var c = recortar(lz); if (c) { firma = c; pintar(); CV.estado(est, pdf ? 'Ahora haz clic en la página donde quieres la firma.' : 'Firma lista. Ahora elige el PDF.'); } }
   $('imagenFirma').onchange = function () {
     var fi = this.files[0]; if (!fi) return; var im = new Image();
-    im.onload = function () { var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); firma = c; pintar(); CV.estado(est, 'Firma cargada.'); };
+    im.onload = function () {
+      var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      var limpia = recortar(limpiarFondo(c, $('tinta').value));
+      if (!limpia) return CV.estado(est, 'No se encontró la firma en la foto. Prueba con una foto más cerca, con buena luz y tinta oscura.', true);
+      firma = limpia; x.clearRect(0, 0, lz.width, lz.height); var e = Math.min(lz.width / firma.width, lz.height / firma.height) * .9; x.drawImage(firma, (lz.width - firma.width * e) / 2, (lz.height - firma.height * e) / 2, firma.width * e, firma.height * e);
+      pintar(); CV.estado(est, 'Firma sacada del papel: se quitó el fondo y quedó solo el trazo. ' + (pdf ? 'Haz clic en la página donde va.' : 'Ahora elige el PDF.'));
+    };
     im.src = URL.createObjectURL(fi);
   };
   // vista de la página

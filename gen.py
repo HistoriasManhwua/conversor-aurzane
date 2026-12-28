@@ -347,8 +347,8 @@ def cabeza(titulo, desc, ruta, raiz, extra='', clase=''):
     return (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">'
-            f'<meta property="og:site_name" content="{MARCA}"><meta name="theme-color" content="#0F241D"><link rel="icon" href="{raiz}assets/icono.svg" type="image/svg+xml">'
-            f'{GTM}{FUENTES}<link rel="stylesheet" href="{raiz}assets/estilo.css?v={V}">{extra}<script src="{raiz}assets/cookies.js?v={V}" defer></script></head><body{clase}>'
+            f'<meta property="og:site_name" content="{MARCA}"><meta name="theme-color" content="#0F241D"><link rel="icon" href="{raiz}assets/icono.svg" type="image/svg+xml"><link rel="manifest" href="{raiz}manifest.webmanifest"><link rel="apple-touch-icon" href="{raiz}assets/icono-192.png">'
+            f'{GTM}{FUENTES}<link rel="stylesheet" href="{raiz}assets/estilo.css?v={V}">{extra}<script src="{raiz}assets/cookies.js?v={V}" defer></script><script src="{raiz}assets/instalar.js?v={V}" defer></script></head><body{clase}>'
             '<a class="salto" href="#contenido">Saltar al contenido</a>')
 
 
@@ -359,7 +359,7 @@ def menu(raiz, actual=None):
         cur = ' aria-current="true"' if actual and actual['cat'] == c[0] else ''
         s += (f'<div class="menu cat-{c[0]}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja">' +
               ''.join(f'<a href="{raiz}{h["slug"]}/"' + (' aria-current="page"' if actual is h else '') + f'>{h["nav"]}</a>' for h in hs) + '</div></div>')
-    return s + '</nav></div></header>'
+    return s + '</nav><button class="instalar" id="instalar" type="button" hidden>Instalar app</button></div></header>'
 
 
 def pie(raiz):
@@ -413,8 +413,8 @@ def herramienta(h):
     elif tipo == 'firma':
         s += (f'<div class="zona">{zona_archivo}<div class="firma"><div class="panel"><h3>Tu firma</h3><canvas id="lienzo" aria-label="Dibuja aquí tu firma"></canvas>'
               '<div class="opciones" style="padding:0"><label>Color<select id="tinta"><option value="#10204a">Azul tinta</option><option value="#111111">Negro</option></select></label>'
-              '<label>O sube una imagen<input type="file" id="imagenFirma" accept="image/*"></label></div><button class="boton sec" id="borrarFirma" type="button">Borrar firma</button>'
-              '<label style="font-weight:700;font-size:.84rem">Tamaño de la firma<input type="range" id="tamFirma" min="8" max="50" value="22"></label></div>'
+              '<label>O sube una foto de tu firma en papel<input type="file" id="imagenFirma" accept="image/*" capture="environment"></label></div><button class="boton sec" id="borrarFirma" type="button">Borrar firma</button>'
+              '<p class="nota-firma" style="margin:0;font-size:.82rem;color:var(--gris)">Firma en un papel blanco, hazle una foto y súbela: se quita el fondo y queda solo el trazo.</p><label style="font-weight:700;font-size:.84rem">Tamaño de la firma<input type="range" id="tamFirma" min="8" max="50" value="22"></label></div>'
               '<div id="editor" hidden><div class="pagnav"><button class="mini" id="ant" type="button" aria-label="Página anterior">←</button><span id="pagN"></span><button class="mini" id="sig" type="button" aria-label="Página siguiente">→</button><small style="color:var(--gris)">Haz clic donde va la firma</small></div><div class="vista" id="vista"></div></div></div>'
               '<p class="estado" id="estado" role="status"></p><div class="acciones"><button class="boton" id="convertir" type="button" disabled>Firmar y descargar</button></div></div>')
     elif tipo == 'gif':
@@ -524,6 +524,15 @@ escribir('404.html', no_existe())
 hoy = datetime.date.today().isoformat()
 urls = [BASE] + [BASE + h['slug'] + '/' for h in HERR] + [BASE + 'privacidad/']
 escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+escribir('manifest.webmanifest', json.dumps({'name': 'Conversor AURZANE', 'short_name': 'Conversor', 'description': 'Convierte PDF, Word, Excel, imágenes, audio, vídeo, medidas y monedas gratis y sin subir tus archivos.',
+    'lang': 'es', 'start_url': '/?app=1', 'scope': '/', 'display': 'standalone', 'background_color': '#0F241D', 'theme_color': '#0F241D',
+    'icons': [{'src': '/assets/icono-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icono-512.png', 'sizes': '512x512', 'type': 'image/png'},
+              {'src': '/assets/icono-512-mask.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}, {'src': '/assets/icono.svg', 'sizes': 'any', 'type': 'image/svg+xml'}],
+    'shortcuts': [{'name': h['nav'], 'url': '/' + h['slug'] + '/'} for h in HERR if h['slug'] in ('unir-pdf', 'comprimir-pdf', 'word-a-pdf', 'jpg-a-pdf')],
+    'file_handlers': [{'action': '/', 'accept': {'application/pdf': ['.pdf'], 'image/*': ['.jpg', '.jpeg', '.png', '.heic', '.webp']}}]}, ensure_ascii=False, indent=1))
+archivos = ['/', '/privacidad/', '/404.html', '/datos/monedas.json'] + ['/' + h['slug'] + '/' for h in HERR] + ['/assets/' + f for f in sorted(os.listdir(os.path.join(R, 'assets')))] + ['/vendor/' + f for f in sorted(os.listdir(os.path.join(R, 'vendor')))]
+escribir('sw.js', '/* Conversor AURZANE: guarda la web en el dispositivo para que funcione sin conexión y se pueda instalar como app */\n'
+  f"const VERSION = 'cv-{V}-{hoy}', BASICOS = {json.dumps(archivos)};\n" + open(os.path.join(R, 'assets', 'sw-base.js')).read())
 escribir('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 if DOMINIO: escribir('CNAME', DOMINIO + '\n')
 escribir('.nojekyll', '')

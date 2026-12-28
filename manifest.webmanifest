@@ -1,0 +1,69 @@
+{
+ "name": "Conversor AURZANE",
+ "short_name": "Conversor",
+ "description": "Convierte PDF, Word, Excel, imágenes, audio, vídeo, medidas y monedas gratis y sin subir tus archivos.",
+ "lang": "es",
+ "start_url": "/?app=1",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0F241D",
+ "theme_color": "#0F241D",
+ "icons": [
+  {
+   "src": "/assets/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icono-512-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/assets/icono.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Unir PDF",
+   "url": "/unir-pdf/"
+  },
+  {
+   "name": "Comprimir PDF",
+   "url": "/comprimir-pdf/"
+  },
+  {
+   "name": "Imagen a PDF",
+   "url": "/jpg-a-pdf/"
+  },
+  {
+   "name": "Word a PDF",
+   "url": "/word-a-pdf/"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "/",
+   "accept": {
+    "application/pdf": [
+     ".pdf"
+    ],
+    "image/*": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".heic",
+     ".webp"
+    ]
+   }
+  }
+ ]
+}
