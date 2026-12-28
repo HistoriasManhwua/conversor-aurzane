@@ -7,7 +7,7 @@ DOMINIO = os.environ.get('DOMINIO', 'conversoraurzane.com')
 BASE = f'https://{DOMINIO}/' if DOMINIO else 'https://historiasmanhwua.github.io/conversor-aurzane/'
 MARCA = 'Conversor AURZANE'
 ANIO = datetime.date.today().year
-V = '3'
+V = '4'
 U = 'https://images.unsplash.com/'
 
 # categorías: clave, nombre, subtítulo, foto (Unsplash, real) y autor
@@ -303,6 +303,9 @@ TXT_EXTRA = [
 
 HERR = HERR[:7] + PDF_EXTRA + HERR[7:11] + HERR[11:12] + AV_EXTRA + MED_EXTRA + HERR[12:] + TXT_EXTRA
 
+GTM = ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+       "gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});"
+       "gtag('js',new Date());</script><script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-K3SBHZMZ\"></script>")
 FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
            '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
 ICONO = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>'
@@ -318,7 +321,7 @@ def cabeza(titulo, desc, ruta, raiz, extra='', clase=''):
             f'<title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">'
             f'<meta property="og:site_name" content="{MARCA}"><meta name="theme-color" content="#0F241D"><link rel="icon" href="{raiz}assets/icono.svg" type="image/svg+xml">'
-            f'{FUENTES}<link rel="stylesheet" href="{raiz}assets/estilo.css?v={V}">{extra}</head><body{clase}>'
+            f'{GTM}{FUENTES}<link rel="stylesheet" href="{raiz}assets/estilo.css?v={V}">{extra}<script src="{raiz}assets/cookies.js?v={V}" defer></script></head><body{clase}>'
             '<a class="salto" href="#contenido">Saltar al contenido</a>')
 
 
@@ -470,7 +473,8 @@ def privacidad():
           '<h2>Tus archivos</h2><p>Las conversiones se hacen en tu navegador, con tu propio dispositivo. Los archivos que eliges no se envían a ningún servidor: ni al nuestro ni al de terceros. Cuando cierras la página, desaparecen.</p>'
           '<p>Si sueltas un archivo en la portada, se guarda un momento en el almacenamiento de tu propio navegador para abrirlo en la herramienta adecuada, y se borra en cuanto esa herramienta lo recoge.</p>'
           '<h2>Lo que se carga desde fuera</h2><p>Las fuentes de letra se cargan desde Google Fonts y las fotos de cabecera desde Unsplash. Las bibliotecas que hacen las conversiones (pdf-lib, PDF.js, heic2any, lamejs y JSZip, todas de código abierto) se sirven desde esta misma web.</p>'
-          '<h2>Cuentas, cookies y estadísticas</h2><p>No hay cuentas ni registro. Esta web no instala cookies propias ni herramientas de seguimiento. Si en el futuro se añaden estadísticas o publicidad, se indicará aquí antes.</p>'
+          '<h2>Cuentas, cookies y estadísticas</h2><p>No hay cuentas ni registro. Para saber cuánta gente usa cada herramienta usamos Google Analytics a través de Google Tag Manager, pero solo si lo aceptas en el aviso de cookies. Si lo rechazas, no se guarda ninguna cookie de estadísticas. Analytics nunca recibe tus archivos ni lo que escribes en las herramientas.</p>'
+          '<p>Tu elección, tus favoritos y tus últimas conversiones se guardan en el almacenamiento de tu propio navegador. Para cambiar de opinión sobre las cookies, borra los datos de este sitio en tu navegador y volverá a salir el aviso.</p>'
           f'<h2>Quién está detrás</h2><p>{MARCA} es un proyecto de AURZANE. Contacto: <a href="https://aurzane.com/contacto.html">aurzane.com/contacto</a>.</p></div></section></main>')
     return s + pie('../') + f'<script src="../assets/comun.js?v={V}"></script></body></html>'
 

@@ -202,3 +202,6 @@ details>div{padding:0 20px 16px;color:var(--tinta2)}
 .externas a:hover{background:rgba(255,255,255,.12)}.externas b{font-size:.98rem}.externas small{color:#B9CCC3}
 .azi-btn{bottom:18px!important}.azi-pop{bottom:18px!important}
 @media(max-width:900px){.hero.compacto>.envoltura,.hero.portada>.envoltura,.info{grid-template-columns:1fr}.lateral{position:static}.hero.compacto>.envoltura{padding-bottom:84px}}
+.cookies{position:fixed;right:18px;bottom:18px;z-index:9995;width:min(440px,calc(100vw - 36px));padding:16px 18px;border-radius:18px;background:var(--verde);color:#DCE6E1;border:1px solid rgba(201,162,74,.35);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);font-size:.9rem;--t:#2F6B5A}
+.cookies p{margin:0 0 12px}.cookies a{color:#fff}.cookies div{display:flex;gap:8px;justify-content:flex-end}.cookies .boton{min-height:40px;padding:8px 18px}
+.cookies .boton.sec{background:transparent;color:var(--crema);border-color:rgba(255,255,255,.3)}
