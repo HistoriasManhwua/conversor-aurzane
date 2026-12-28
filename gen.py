@@ -134,6 +134,101 @@ PDF_NUEVAS = [
    faq=[('¿Puedo poner la dirección de una web?', 'Por ahora no: las webs no dejan que otra página las lea. Abre esa web y usa Imprimir y «Guardar como PDF» de tu navegador.')]),
 ]
 
+IMG_NUEVAS = [
+ T('recortar-imagen', 'img', 'Foto', 'Recorte', 'Recortar imagen', 'imagen-editor.js', 'Recortar imagen online gratis: libre, cuadrada, 16:9 o 9:16', 'Recorta una imagen',
+   'Recorta fotos a mano o con proporciones fijas (cuadrada para Instagram, 16:9, 9:16 para historias) viendo el resultado. Gratis y sin subir tus fotos.',
+   'Quédate con la parte que importa.', 'Quita lo que sobra de una foto, déjala cuadrada para el perfil o vertical para una historia.',
+   modo='recortar', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Proporción<select id="proporcion"><option value="libre">Libre</option><option value="1:1">Cuadrada 1:1</option><option value="4:5">Instagram 4:5</option><option value="16:9">Horizontal 16:9</option><option value="9:16">Historia 9:16</option><option value="4:3">4:3</option></select></label><label>Formato<select id="formatoSalida"><option value="auto">Igual que el original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></label>',
+   extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar recorte</button><button class="boton sec" id="deshacer" type="button">Quitar selección</button>',
+   pasos=[('Abre la foto', 'JPG, PNG, WEBP o HEIC del iPhone.'), ('Marca la zona', 'Arrastra sobre la foto; elige una proporción si la necesitas.'), ('Descarga', 'Solo la parte elegida, a resolución completa.')],
+   faq=[('¿Pierde calidad?', 'No: se recorta a la resolución original de la foto.')]),
+ T('rotar-imagen', 'img', 'Foto', 'Girada', 'Girar y voltear', 'imagen-editor.js', 'Girar y voltear imágenes online gratis', 'Gira o voltea una imagen',
+   'Gira una foto 90° a la izquierda o a la derecha, o voltéala como en un espejo, en horizontal o en vertical. Gratis y sin subir tus fotos.',
+   'Gírala o voltéala como un espejo.', 'Endereza una foto que salió de lado o corrige un selfi que se ve al revés.',
+   modo='rotar', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<div class="giros"><button class="boton sec" type="button" data-giro="izq">↺ Izquierda</button><button class="boton sec" type="button" data-giro="der">↻ Derecha</button><button class="boton sec" type="button" data-giro="h">⇋ Voltear</button><button class="boton sec" type="button" data-giro="v">⇵ Voltear vertical</button></div>' + '<label>Formato<select id="formatoSalida"><option value="auto">Igual que el original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label>',
+   extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar</button>',
+   pasos=[('Abre la foto', 'Se muestra al momento.'), ('Gira o voltea', 'Pulsa los botones las veces que haga falta.'), ('Descarga', 'Con la orientación nueva.')],
+   faq=[('¿Por qué un selfi sale al revés?', 'Muchas cámaras frontales guardan la foto como un espejo. Con «Voltear» queda como la ven los demás.')]),
+ T('editar-foto', 'img', 'Foto', 'Ajustada', 'Editar foto', 'imagen-editor.js', 'Editar fotos online gratis: brillo, contraste, color y filtros', 'Edita una foto',
+   'Ajusta brillo, contraste, saturación y temperatura de una foto, o pásala a blanco y negro o sepia, viendo el cambio al momento. Gratis y sin subir tus fotos.',
+   'Brillo, contraste, color y filtros.', 'Aclara una foto oscura, dale más color a un paisaje o pásala a blanco y negro, sin instalar nada.',
+   modo='ajustes', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Brillo<input type="range" id="brillo" min="-100" max="100" value="0"></label><label>Contraste<input type="range" id="contraste" min="-100" max="100" value="0"></label><label>Saturación<input type="range" id="saturacion" min="0" max="200" value="100"></label><label>Temperatura<input type="range" id="temperatura" min="-50" max="50" value="0"></label><label>Filtro<select id="filtro"><option value="ninguno">Ninguno</option><option value="bn">Blanco y negro</option><option value="sepia">Sepia</option><option value="invertir">Negativo</option></select></label>',
+   extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar foto</button><button class="boton sec" id="reiniciar" type="button">Volver al original</button>',
+   pasos=[('Abre la foto', 'Del móvil o del ordenador.'), ('Ajusta', 'Mueve los controles y mira el cambio al instante.'), ('Descarga', 'A resolución completa.')],
+   faq=[('¿Se cambia mi foto original?', 'No. Se descarga una copia editada.')]),
+ T('marca-de-agua-imagen', 'img', 'Foto', 'Marca', 'Marca de agua en fotos', 'imagen-editor.js', 'Poner marca de agua a una foto gratis', 'Pon una marca de agua a tus fotos',
+   'Añade tu nombre, tu marca o «©» a una foto, en una esquina, en el centro o repetida por toda la imagen, con la transparencia que quieras. Gratis y sin subir tus fotos.',
+   'Tu nombre o marca sobre la foto.', 'Protege tus fotos antes de publicarlas, o marca las imágenes de un producto que vendes.',
+   modo='marca', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label style="flex:1 1 200px">Texto<input type="text" id="textoMarca" value="© Tu nombre"></label><label>Posición<select id="posMarca"><option value="aba-der">Abajo a la derecha</option><option value="aba-izq">Abajo a la izquierda</option><option value="arr-der">Arriba a la derecha</option><option value="arr-izq">Arriba a la izquierda</option><option value="centro">En el centro</option><option value="mosaico">Repetida por toda la foto</option></select></label><label>Tamaño<input type="range" id="tamMarca" min="2" max="15" value="5"></label><label>Transparencia<input type="range" id="opMarca" min="10" max="100" value="60"></label><label>Color<input type="color" id="colorMarca" value="#ffffff"></label>',
+   extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar con marca</button>',
+   pasos=[('Abre la foto', 'Se muestra con la marca al momento.'), ('Escribe y coloca', 'Texto, posición, tamaño y transparencia.'), ('Descarga', 'La foto con tu marca.')],
+   faq=[('¿Y en un PDF?', 'Para documentos usa «Marca de agua» en la sección de PDF.')]),
+ T('pixelar-imagen', 'img', 'Foto', 'Tapada', 'Pixelar o tapar', 'imagen-editor.js', 'Pixelar caras y datos en una foto gratis', 'Pixela caras, matrículas o datos',
+   'Tapa caras, matrículas, direcciones o datos personales de una foto pixelando, desenfocando o con un recuadro negro, antes de compartirla. Gratis y sin subir tus fotos.',
+   'Tapa caras, matrículas o datos.', 'Antes de publicar una foto con niños, una matrícula o un documento, tapa lo que nadie más debe ver.',
+   modo='pixelar', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Efecto<select id="efecto"><option value="pixel">Pixelar</option><option value="desenfocar">Desenfocar</option><option value="negro">Recuadro negro</option></select></label><label>Intensidad<input type="range" id="intensidad" min="4" max="30" value="12"></label>',
+   extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar foto</button><button class="boton sec" id="deshacer" type="button">Deshacer la última</button>',
+   pasos=[('Abre la foto', 'Se muestra a buen tamaño.'), ('Arrastra sobre lo que se tapa', 'Puedes marcar tantas zonas como quieras.'), ('Descarga', 'La foto con esas zonas tapadas para siempre.')],
+   faq=[('¿Se puede deshacer el pixelado?', 'No. Lo tapado se borra de la imagen descargada; con la intensidad alta no se puede reconstruir.')]),
+ T('quitar-fondo', 'img', 'Foto', 'Sin fondo', 'Quitar fondo', 'imagen-editor.js', 'Quitar el fondo de una imagen gratis: fondo transparente o blanco', 'Quita el fondo de una imagen',
+   'Quita el fondo blanco o de un color de una foto (productos, logos, firmas, dibujos) y déjalo transparente, blanco o del color que quieras. Gratis y sin subir tus fotos.',
+   'Fondo transparente o de otro color.', 'Para fotos de producto sobre fondo claro, logos, firmas o dibujos: el fondo desaparece y queda un PNG transparente.',
+   modo='fondo', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Tolerancia<input type="range" id="tolerancia" min="2" max="40" value="14"></label><label>Color del fondo<input type="color" id="colorFondo" value="#ffffff"></label><label>Fondo nuevo<select id="nuevoFondo"><option value="transparente">Transparente (PNG)</option><option value="#ffffff">Blanco</option><option value="#000000">Negro</option><option value="#0F241D">Verde AURZANE</option></select></label>',
+   extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar PNG</button>',
+   pasos=[('Abre la imagen', 'El fondo se detecta solo desde los bordes.'), ('Ajusta', 'Toca un trozo del fondo o mueve la tolerancia si queda algo.'), ('Descarga', 'Un PNG con fondo transparente o del color elegido.')],
+   faq=[('¿Sirve con cualquier foto?', 'Funciona muy bien cuando el fondo es liso o de un solo color. Para recortar personas sobre fondos complicados llegará una versión con inteligencia artificial.')]),
+ T('foto-carnet', 'img', 'Foto', 'Carnet', 'Foto de carnet', 'imagen-editor.js', 'Hacer foto de carnet gratis: DNI, NIE, pasaporte y visado, lista para imprimir', 'Haz tu foto de carnet',
+   'Recorta tu foto al tamaño exacto del DNI, NIE y carné de conducir de España (26 × 32 mm), de pasaportes y visados europeos (35 × 45 mm) o de EE. UU., y crea una hoja de 10 × 15 cm para imprimir. Gratis y sin subir tu foto.',
+   'Tamaño exacto y hoja para imprimir.', 'Hazte la foto con el móvil frente a una pared clara y ahórrate el fotomatón: imprime la hoja en cualquier tienda de fotos por unos céntimos.',
+   modo='carnet', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Tamaño<select id="tipoCarnet"><option value="dni">España: DNI, NIE y carné de conducir (26 × 32 mm)</option><option value="ue">Pasaporte y visados europeos (35 × 45 mm)</option><option value="eeuu">EE. UU. (2 × 2 pulgadas)</option></select></label>',
+   extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar foto</button><button class="boton sec" id="hoja" type="button" disabled>Hoja para imprimir 10 × 15</button>',
+   pasos=[('Hazte la foto', 'De frente, con luz de día y fondo claro y liso.'), ('Encuadra', 'Arrastra para que la cara quede centrada, con algo de espacio sobre la cabeza.'), ('Descarga o imprime', 'La foto suelta o una hoja de 10 × 15 cm con varias copias.')],
+   faq=[('¿Me la aceptarán?', 'El tamaño será exacto. Comprueba también las normas de cada trámite: fondo blanco o claro, mirada al frente, sin gafas de sol ni gorra.'), ('¿Dónde imprimo la hoja?', 'En cualquier tienda o máquina de revelado, como una foto normal de 10 × 15 cm. Recorta por las líneas grises.')]),
+ T('unir-imagenes', 'img', 'Fotos', 'Una', 'Unir imágenes', 'img-extra.js', 'Unir fotos en una sola imagen gratis: en fila, en columna o en cuadrícula', 'Une varias fotos en una',
+   'Junta varias fotos en una sola imagen, una al lado de otra, una encima de otra o en cuadrícula tipo collage, con separación y fondo a tu gusto. Gratis y sin subir tus fotos.',
+   'Varias fotos en una sola imagen.', 'Un antes y después, varias capturas de una conversación o un collage para enviar por WhatsApp.',
+   modo='unir', acepta='image/*,.heic,.heif', multiple=True, soltar='Suelta aquí tus fotos', tipos='Dos o más imágenes',
+   opciones='<label>Cómo<select id="direccion"><option value="h">En fila (al lado)</option><option value="v">En columna (debajo)</option><option value="c">Cuadrícula (collage)</option></select></label><label>Separación<select id="separacion"><option value="0">Sin separación</option><option value="12" selected>Fina</option><option value="40">Ancha</option></select></label><label>Fondo<input type="color" id="fondo" value="#ffffff"></label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Unir fotos</button>',
+   pasos=[('Añade las fotos', 'Dos o más, en el orden que quieras (puedes subirlas en la lista).'), ('Elige cómo', 'En fila, en columna o en cuadrícula.'), ('Descarga', 'Una sola imagen JPG.')],
+   faq=[('¿Cambia el tamaño de las fotos?', 'Se igualan en alto (en fila) o en ancho (en columna) para que encajen sin huecos.')]),
+ T('quitar-datos-foto', 'img', 'Foto', 'Sin datos', 'Quitar ubicación y datos', 'img-extra.js', 'Quitar la ubicación GPS y los datos EXIF de una foto gratis', 'Quita la ubicación y los datos ocultos de tus fotos',
+   'Comprueba si tus fotos llevan escondido el sitio exacto donde se hicieron (GPS), la fecha o el modelo del móvil, y guarda copias limpias para compartirlas. Gratis y sin subir tus fotos.',
+   'Borra el GPS y los datos ocultos.', 'Una foto de tu casa puede llevar las coordenadas exactas de dónde vives. Límpiala antes de venderla en internet o publicarla.',
+   modo='exif', acepta='image/*', multiple=True, soltar='Suelta aquí tus fotos', tipos='JPG, PNG o WEBP', opciones='',
+   botones='<button class="boton" id="convertir" type="button" disabled>Quitar datos</button>',
+   pasos=[('Añade las fotos', 'Verás cuáles llevan tu ubicación.'), ('Quita los datos', 'Se guardan copias sin GPS, sin fecha y sin datos de la cámara.'), ('Comparte tranquilo', 'La foto se ve exactamente igual.')],
+   faq=[('¿WhatsApp ya los quita?', 'Al enviar como foto, sí. Pero al enviar como documento, por correo o al subirla a muchas webs de anuncios, los datos van con la foto.')]),
+ T('crear-favicon', 'img', 'Imagen', 'Favicon', 'Crear favicon', 'img-extra.js', 'Crear favicon gratis: favicon.ico e iconos para tu web', 'Crea el favicon de tu web',
+   'Convierte tu logo en favicon.ico y en todos los iconos que necesita una web (16 a 512 px, iPhone y Android), con las instrucciones para ponerlo. Gratis y sin subir tu logo.',
+   'Tu logo en favicon.ico y todos los iconos.', 'El icono pequeño que aparece en la pestaña del navegador y al guardar tu web en el móvil.',
+   modo='favicon', acepta='image/*', multiple=False, soltar='Suelta aquí tu logo', tipos='PNG o JPG, mejor cuadrado', opciones='',
+   botones='<button class="boton" id="convertir" type="button" disabled>Crear favicon</button>',
+   pasos=[('Elige tu logo', 'Mejor cuadrado y de al menos 512 px.'), ('Se crean los iconos', 'favicon.ico y PNG de 16 a 512 px.'), ('Descarga el ZIP', 'Con las líneas que hay que pegar en tu web.')],
+   faq=[('¿Y si mi logo no es cuadrado?', 'Se toma la parte central cuadrada. Para elegir otra parte, recórtalo antes con «Recortar imagen».')]),
+ T('svg-a-png', 'img', 'SVG', 'PNG', 'SVG a PNG', 'img-extra.js', 'Convertir SVG a PNG gratis, en alta resolución', 'Convierte SVG a PNG',
+   'Pasa logos e iconos SVG a PNG con fondo transparente, al tamaño que quieras (hasta 8 veces más grande, sin pixelarse). Gratis y sin subir tus archivos.',
+   'Logos SVG a PNG a cualquier tamaño.', 'Para usar un logo vectorial en Word, PowerPoint, redes sociales o donde no aceptan SVG.',
+   modo='svg', acepta='.svg,image/svg+xml', multiple=True, soltar='Suelta aquí tus SVG', tipos='Archivos .svg',
+   opciones='<label>Tamaño<select id="escala"><option value="1">Original</option><option value="2" selected>× 2</option><option value="4">× 4</option><option value="8">× 8</option></select></label><label>Fondo<select id="fondoSvg"><option value="transparente">Transparente</option><option value="#ffffff">Blanco</option></select></label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Convertir a PNG</button>',
+   pasos=[('Elige los SVG', 'Uno o varios.'), ('Elige el tamaño', 'Al ser vectorial, se amplía sin perder nitidez.'), ('Descarga', 'PNG con fondo transparente.')], faq=[]),
+ T('paleta-de-colores', 'img', 'Foto', 'Colores', 'Paleta de colores', 'img-extra.js', 'Sacar la paleta de colores de una imagen gratis (códigos HEX)', 'Saca los colores de una imagen',
+   'Descubre los colores principales de una foto o un logo con su código HEX, para copiarlos a tu diseño, tu web o tu presentación. Gratis y sin subir la imagen.',
+   'Los colores principales con su código.', 'Para combinar una presentación con tu logo, o copiar los colores de una foto que te gusta.',
+   modo='paleta', acepta='image/*', multiple=False, soltar='Suelta aquí tu imagen', tipos='Foto o logo',
+   opciones='<label>Colores<select id="cuantos"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label>',
+   extra='<div class="paleta" id="paletaRes" hidden></div>', botones='<button class="boton" id="convertir" type="button" disabled>Copiar como CSS</button>',
+   pasos=[('Elige la imagen', 'Una foto, un logo o una captura.'), ('Mira los colores', 'Ordenados de más a menos presentes.'), ('Cópialos', 'Pulsa un color para copiar su código.')], faq=[]),
+ T('imagen-a-texto', 'img', 'Foto', 'Texto', 'Imagen a texto', 'pdf-ocr.js', 'Pasar una imagen a texto gratis (OCR): copia el texto de una foto', 'Saca el texto de una imagen',
+   'Copia el texto de una foto, una captura o un documento fotografiado con reconocimiento de texto (OCR), en español e inglés. Gratis y sin subir la imagen.',
+   'Copia el texto de una foto o captura.', 'Apuntes de la pizarra, una captura de pantalla o un cartel: consigue el texto para copiarlo y editarlo.',
+   acepta='image/*', multiple=False, soltar='Suelta aquí la imagen', tipos='Foto o captura con texto',
+   opciones='<label>Idioma del texto<select id="idioma"><option value="spa">Español</option><option value="eng">Inglés</option><option value="spa+eng">Español e inglés</option></select></label><label>Resultado<select id="salida"><option value="txt" selected>Texto (.txt)</option><option value="pdf">PDF con texto</option></select></label>',
+   botones='', pasos=[('Elige la imagen', 'Cuanto más nítida, mejor.'), ('Se lee el texto', 'En tu navegador, en unos segundos.'), ('Descarga', 'Un .txt o un PDF con el texto que se puede copiar.')],
+   faq=[('¿Lee letra a mano?', 'La letra impresa la lee muy bien; la manuscrita, solo si es clara.')]),
+]
+
 HERR = [
  T('unir-pdf', 'pdf', 'PDF', 'PDF', 'Unir PDF', 'pdf-unir.js', 'Unir PDF gratis: junta varios PDF en uno sin subirlos', 'Une varios PDF en uno',
    'Junta dos o más archivos PDF en un solo documento, en el orden que elijas. Gratis, sin límite y sin subir tus archivos: todo pasa en tu navegador.',
@@ -441,13 +536,19 @@ ICONO = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="cur
 
 _i = [h['slug'] for h in HERR].index('firmar-pdf') + 1
 HERR[_i:_i] = PDF_NUEVAS
+_j = [h['slug'] for h in HERR].index('convertir-imagen') + 1
+HERR[_j:_j] = IMG_NUEVAS
 
 GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf', 'dividir-pdf', 'eliminar-paginas-pdf', 'extraer-paginas-pdf', 'organizar-pdf', 'escanear-a-pdf']),
                   ('Optimizar', 'Menos peso, reparar y leer escaneos', ['comprimir-pdf', 'reparar-pdf', 'ocr-pdf']),
                   ('Convertir a PDF', 'De Word, Excel, fotos o HTML a PDF', ['word-a-pdf', 'excel-a-pdf', 'jpg-a-pdf', 'html-a-pdf']),
                   ('Convertir desde PDF', 'De PDF a Word, PowerPoint, fotos o texto', ['pdf-a-word', 'pdf-a-powerpoint', 'pdf-a-jpg', 'pdf-a-markdown']),
                   ('Editar', 'Escribir, girar, recortar y numerar', ['editar-pdf', 'rellenar-formulario-pdf', 'rotar-pdf', 'recortar-pdf', 'numerar-paginas-pdf', 'marca-de-agua-pdf']),
-                  ('Firmar y proteger', 'Firmas, datos personales y versiones', ['firmar-pdf', 'censurar-pdf', 'comparar-pdf'])]}
+                  ('Firmar y proteger', 'Firmas, datos personales y versiones', ['firmar-pdf', 'censurar-pdf', 'comparar-pdf'])],
+          'img': [('Optimizar', 'Peso, tamaño y formato', ['comprimir-imagen', 'redimensionar-imagen', 'convertir-imagen', 'heic-a-jpg', 'svg-a-png']),
+                  ('Editar', 'Recortar, girar, ajustar y unir', ['recortar-imagen', 'rotar-imagen', 'editar-foto', 'unir-imagenes', 'marca-de-agua-imagen']),
+                  ('Fondo y privacidad', 'Quitar fondo, tapar y limpiar datos', ['quitar-fondo', 'pixelar-imagen', 'quitar-datos-foto']),
+                  ('Crear', 'Carnet, favicon, colores y texto', ['foto-carnet', 'crear-favicon', 'paleta-de-colores', 'imagen-a-texto'])]}
 
 
 HS = {h['slug']: h for h in HERR}
@@ -484,7 +585,7 @@ def menu(raiz, actual=None):
         gs = grupos_de(c[0]); mega = len(gs) > 1
         enl = lambda h: f'<a href="{raiz}{h["slug"]}/"' + (' aria-current="page"' if actual is h else '') + f'>{h["nav"]}</a>'
         cuerpo = (''.join(f'<div class="col"><h5>{n}</h5>' + ''.join(enl(h) for h in l) + '</div>' for n, d, l in gs) if mega else ''.join(enl(h) for h in gs[0][2]))
-        s += f'<div class="menu cat-{c[0]}{" mega" if mega else ""}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja">{cuerpo}</div></div>'
+        s += f'<div class="menu cat-{c[0]}{" mega" if mega else ""}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja"' + (f' style="--cols:{len(gs)}"' if mega else '') + f'>{cuerpo}</div></div>'
     return s + '</nav><button class="instalar" id="instalar" type="button" data-instalar hidden>Instalar app</button></div></header>'
 
 
@@ -616,7 +717,7 @@ def portada():
         cab = (f'<div class="grupo-cab"><span class="foto" style="background-image:url(\'{foto(c[3], 200)}\')" role="img" aria-label="Foto: {c[4]} / Unsplash"></span>'
                f'<div><h2>{c[1]}</h2><p>{c[5]}</p></div><span class="n">{n} herramientas</span></div>')
         if len(gs) > 1:
-            s += (f'<div class="grupo cat-{c[0]}" id="{c[0]}">{cab}<div class="paneles">' + ''.join(f'<div class="panel"><h3>{gn}</h3><p>{gd}</p>' + ''.join(fila(h) for h in l) + '</div>' for gn, gd, l in gs) + '</div></div>')
+            s += (f'<div class="grupo cat-{c[0]}" id="{c[0]}">{cab}<div class="paneles' + (' n4' if len(gs) == 4 else '') + '">' + ''.join(f'<div class="panel"><h3>{gn}</h3><p>{gd}</p>' + ''.join(fila(h) for h in l) + '</div>' for gn, gd, l in gs) + '</div></div>')
         else:
             otras += f'<div class="grupo panel solo cat-{c[0]}" id="{c[0]}">{cab}' + ''.join(fila(h) for h in gs[0][2]) + '</div>'
     s += f'<div class="otras">{otras}</div>'
