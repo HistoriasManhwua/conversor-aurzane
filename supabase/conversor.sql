@@ -90,3 +90,87 @@ begin
 end $$;
 revoke all on function public.conversor_borrar_mis_datos() from public, anon;
 grant execute on function public.conversor_borrar_mis_datos() to authenticated;
+
+-- ============================================================================================
+-- COBROS (preparado para el futuro; hoy nadie paga). Pensado para varios métodos de pago:
+-- tarjeta, Apple Pay, Google Pay, PayPal, Bizum, SEPA… a través de un proveedor (Stripe, PayPal, Redsys) o de las tiendas de apps.
+-- Solo el servidor (webhook del proveedor, con la clave de servicio) escribe aquí; cada persona solo puede LEER lo suyo.
+-- ============================================================================================
+create table if not exists public.conversor_planes (
+  id text primary key check (id ~ '^[a-z0-9_-]{2,30}$'),
+  nombre text not null,
+  descripcion text,
+  precio_mes_cent integer check (precio_mes_cent >= 0),
+  precio_anio_cent integer check (precio_anio_cent >= 0),
+  moneda text not null default 'EUR',
+  ventajas jsonb not null default '[]'::jsonb,
+  limites jsonb not null default '{}'::jsonb,
+  activo boolean not null default false,
+  orden integer not null default 0
+);
+alter table public.conversor_planes enable row level security;
+drop policy if exists "planes: todos leen" on public.conversor_planes;
+create policy "planes: todos leen" on public.conversor_planes for select to anon, authenticated using (true);
+revoke insert, update, delete on public.conversor_planes from anon, authenticated;
+grant select on public.conversor_planes to anon, authenticated;
+insert into public.conversor_planes (id, nombre, descripcion, precio_mes_cent, precio_anio_cent, ventajas, activo, orden) values
+  ('gratis', 'Gratis', 'Todas las herramientas del navegador, sin límites.', 0, 0, '["Más de 100 herramientas", "Sin subir tus archivos", "Favoritas e historial con tu cuenta"]', true, 1),
+  ('pro', 'Pro', 'Para quien convierte a diario o necesita la máxima fidelidad.', null, null, '["Conversión de alta fidelidad en el servidor (Word, Excel, PowerPoint)", "OCR y vídeo más rápidos", "Funciones con IA", "Sin anuncios"]', false, 2)
+on conflict (id) do nothing;
+
+create table if not exists public.conversor_suscripciones (
+  id uuid primary key default gen_random_uuid(),
+  usuario uuid not null references auth.users (id) on delete cascade,
+  plan text not null references public.conversor_planes (id),
+  estado text not null check (estado in ('prueba', 'activa', 'impagada', 'cancelada', 'terminada')),
+  periodo text check (periodo in ('mes', 'anio', 'unico')),
+  proveedor text not null check (proveedor in ('stripe', 'paypal', 'redsys', 'apple', 'google', 'manual')),
+  id_cliente_externo text,
+  id_externo text unique,
+  inicio timestamptz not null default now(),
+  fin timestamptz,
+  cancelar_al_final boolean not null default false,
+  creado timestamptz not null default now(),
+  actualizado timestamptz not null default now()
+);
+create index if not exists conversor_suscripciones_usuario on public.conversor_suscripciones (usuario);
+
+create table if not exists public.conversor_pagos (
+  id uuid primary key default gen_random_uuid(),
+  usuario uuid not null references auth.users (id) on delete cascade,
+  suscripcion uuid references public.conversor_suscripciones (id) on delete set null,
+  proveedor text not null check (proveedor in ('stripe', 'paypal', 'redsys', 'apple', 'google', 'manual')),
+  metodo text check (metodo in ('tarjeta', 'apple_pay', 'google_pay', 'paypal', 'bizum', 'sepa', 'transferencia', 'tienda', 'otro')),
+  importe_cent integer not null check (importe_cent >= 0),
+  moneda text not null default 'EUR',
+  estado text not null check (estado in ('pendiente', 'pagado', 'fallido', 'reembolsado')),
+  id_externo text unique,
+  factura_url text,
+  creado timestamptz not null default now()
+);
+create index if not exists conversor_pagos_usuario on public.conversor_pagos (usuario, creado desc);
+
+alter table public.conversor_suscripciones enable row level security;
+alter table public.conversor_pagos enable row level security;
+drop policy if exists "suscripciones propias: leer" on public.conversor_suscripciones;
+create policy "suscripciones propias: leer" on public.conversor_suscripciones for select to authenticated using (usuario = auth.uid());
+drop policy if exists "pagos propios: leer" on public.conversor_pagos;
+create policy "pagos propios: leer" on public.conversor_pagos for select to authenticated using (usuario = auth.uid());
+revoke all on public.conversor_suscripciones, public.conversor_pagos from anon;
+revoke insert, update, delete on public.conversor_suscripciones, public.conversor_pagos from authenticated;
+grant select on public.conversor_suscripciones, public.conversor_pagos to authenticated;
+
+-- Cuando el proveedor de pago cambia una suscripción, el plan del perfil se actualiza solo
+create or replace function public.conversor_aplicar_suscripcion()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.conversor_perfiles (id) values (new.usuario) on conflict (id) do nothing;
+  if new.estado in ('prueba', 'activa') or (new.estado = 'cancelada' and new.fin > now()) then
+    update public.conversor_perfiles set plan = new.plan, pro_hasta = new.fin, actualizado = now() where id = new.usuario;
+  elsif not exists (select 1 from public.conversor_suscripciones s where s.usuario = new.usuario and s.id <> new.id and s.estado in ('prueba', 'activa')) then
+    update public.conversor_perfiles set plan = 'gratis', pro_hasta = null, actualizado = now() where id = new.usuario;
+  end if;
+  return new;
+end $$;
+drop trigger if exists conversor_suscripcion_cambia on public.conversor_suscripciones;
+create trigger conversor_suscripcion_cambia after insert or update on public.conversor_suscripciones for each row execute function public.conversor_aplicar_suscripcion();
