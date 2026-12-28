@@ -12,6 +12,13 @@
     presion: { u: { Pa: [1, 'pascales'], hPa: [100, 'hectopascales'], kPa: [1000, 'kilopascales'], bar: [1e5, 'bares'], atm: [101325, 'atmósferas'], psi: [6894.757293168, 'psi'], mmHg: [133.322387415, 'milímetros de mercurio'] }, de: 'bar', a: 'psi' },
     energia: { u: { J: [1, 'julios'], kJ: [1000, 'kilojulios'], cal: [4.184, 'calorías'], kcal: [4184, 'kilocalorías'], Wh: [3600, 'vatios hora'], kWh: [3.6e6, 'kilovatios hora'], BTU: [1055.05585262, 'BTU'] }, de: 'kcal', a: 'kJ' },
     potencia: { u: { W: [1, 'vatios'], kW: [1000, 'kilovatios'], CV: [735.49875, 'caballos de vapor (CV)'], hp: [745.69987158227, 'caballos de potencia (hp)'], BTUh: [.29307107, 'BTU por hora'] }, de: 'CV', a: 'kW' },
+    angulo: { u: { deg: [Math.PI / 180, 'grados (°)'], rad: [1, 'radianes'], grad: [Math.PI / 200, 'gradianes'], vuelta: [2 * Math.PI, 'vueltas'], arcmin: [Math.PI / 10800, 'minutos de arco'], arcsec: [Math.PI / 648000, 'segundos de arco'] }, de: 'deg', a: 'rad' },
+    frecuencia: { u: { Hz: [1, 'hercios (Hz)'], kHz: [1e3, 'kilohercios (kHz)'], MHz: [1e6, 'megahercios (MHz)'], GHz: [1e9, 'gigahercios (GHz)'], rpm: [1 / 60, 'revoluciones por minuto'], bpm: [1 / 60, 'pulsaciones por minuto'] }, de: 'MHz', a: 'Hz' },
+    fuerza: { u: { N: [1, 'newtons'], kN: [1000, 'kilonewtons'], kgf: [9.80665, 'kilogramos fuerza'], lbf: [4.4482216152605, 'libras fuerza'], dyn: [1e-5, 'dinas'] }, de: 'kgf', a: 'N' },
+    par: { u: { Nm: [1, 'newton metro (N·m)'], kgfm: [9.80665, 'kilogramo fuerza metro'], lbfft: [1.3558179483314, 'libra fuerza pie (lb·ft)'], lbfin: [.1129848290276, 'libra fuerza pulgada (lb·in)'] }, de: 'Nm', a: 'lbfft' },
+    caudal: { u: { ls: [.001, 'litros por segundo'], lmin: [.001 / 60, 'litros por minuto'], lh: [.001 / 3600, 'litros por hora'], m3h: [1 / 3600, 'metros cúbicos por hora'], m3s: [1, 'metros cúbicos por segundo'], galmin: [.003785411784 / 60, 'galones (EE. UU.) por minuto'] }, de: 'lmin', a: 'm3h' },
+    transferencia: { u: { bps: [1, 'bits por segundo'], kbps: [1e3, 'kilobits por segundo (kbps)'], Mbps: [1e6, 'megabits por segundo (Mbps)'], Gbps: [1e9, 'gigabits por segundo (Gbps)'], KBs: [8e3, 'kilobytes por segundo (KB/s)'], MBs: [8e6, 'megabytes por segundo (MB/s)'], GBs: [8e9, 'gigabytes por segundo (GB/s)'] }, de: 'Mbps', a: 'MBs' },
+    consumo: { u: { l100: [0, 'litros a los 100 km'], kml: [0, 'kilómetros por litro'], mpgus: [0, 'millas por galón (EE. UU.)'], mpguk: [0, 'millas por galón (Reino Unido)'] }, de: 'l100', a: 'mpgus' },
     temperatura: { u: { C: [0, 'grados Celsius (°C)'], F: [0, 'grados Fahrenheit (°F)'], K: [0, 'kelvin (K)'] }, de: 'C', a: 'F' }
   };
   var MON = { EUR: 'euro', USD: 'dólar estadounidense', GBP: 'libra esterlina', JPY: 'yen japonés', CHF: 'franco suizo', CAD: 'dólar canadiense', AUD: 'dólar australiano', NZD: 'dólar neozelandés', CNY: 'yuan chino', HKD: 'dólar de Hong Kong', SGD: 'dólar de Singapur', KRW: 'won surcoreano', INR: 'rupia india', MXN: 'peso mexicano', BRL: 'real brasileño', SEK: 'corona sueca', NOK: 'corona noruega', DKK: 'corona danesa', PLN: 'esloti polaco', CZK: 'corona checa', HUF: 'forinto húngaro', RON: 'leu rumano', TRY: 'lira turca', ZAR: 'rand sudafricano', ILS: 'nuevo séquel', THB: 'bat tailandés', MYR: 'ringit malayo', PHP: 'peso filipino', IDR: 'rupia indonesia', ISK: 'corona islandesa', BGN: 'lev búlgaro' };
@@ -21,6 +28,7 @@
   function conv(v, de, a) {
     if (cual === 'monedas') return v / tasas[de] * tasas[a];
     if (cual === 'temperatura') { var c = de === 'C' ? v : de === 'F' ? (v - 32) * 5 / 9 : v - 273.15; return a === 'C' ? c : a === 'F' ? c * 9 / 5 + 32 : c + 273.15; }
+    if (cual === 'consumo') { var K = { kml: 1, mpgus: .425143707, mpguk: .35400619 }, kml = de === 'l100' ? 100 / v : v * K[de]; return a === 'l100' ? 100 / kml : kml / K[a]; }
     return v * D.u[de][0] / D.u[a][0];
   }
   function bonito(x) { return cual === 'monedas' ? fmt2.format(x) : fmt.format(+x.toPrecision(10)); }
@@ -45,9 +53,10 @@
     pintarFav();
   }
   function tabla(de, a) {
-    var base = cual === 'monedas' ? [1, 5, 10, 20, 50, 100, 200, 500, 1000] : cual === 'temperatura' ? [-40, -10, 0, 10, 20, 25, 30, 37, 40, 100] : [1, 2, 5, 10, 20, 50, 100, 500, 1000];
+    var base = cual === 'monedas' ? [1, 5, 10, 20, 50, 100, 200, 500, 1000] : cual === 'temperatura' ? [-40, -10, 0, 10, 20, 25, 30, 37, 40, 100] : cual === 'consumo' ? [3, 4, 5, 6, 7, 8, 10, 12, 15] : [1, 2, 5, 10, 20, 50, 100, 500, 1000];
     $('tabla').innerHTML = '<thead><tr><th>' + nombre(de) + '</th><th>' + nombre(a) + '</th></tr></thead><tbody>' + base.map(function (v) { return '<tr><td>' + bonito(v) + '</td><td>' + bonito(conv(v, de, a)) + '</td></tr>'; }).join('') + '</tbody>';
-    if (cual !== 'monedas' && cual !== 'temperatura') { var k = D.u[de][0] / D.u[a][0]; $('formula').textContent = 'Fórmula: multiplica por ' + bonito(k) + ' (1 ' + D.u[de][1] + ' = ' + bonito(k) + ' ' + D.u[a][1] + ').'; }
+    if (cual === 'consumo') $('formula').textContent = 'Litros a los 100 km y kilómetros por litro van al revés: 100 ÷ km/l = l/100 km. Una milla por galón (EE. UU.) son 0,4251 km/l.';
+    else if (cual !== 'monedas' && cual !== 'temperatura') { var k = D.u[de][0] / D.u[a][0]; $('formula').textContent = 'Fórmula: multiplica por ' + bonito(k) + ' (1 ' + D.u[de][1] + ' = ' + bonito(k) + ' ' + D.u[a][1] + ').'; }
     else if (cual === 'temperatura') $('formula').textContent = { CF: 'Fórmula: °F = °C × 9/5 + 32', FC: 'Fórmula: °C = (°F − 32) × 5/9', CK: 'Fórmula: K = °C + 273,15', KC: 'Fórmula: °C = K − 273,15', FK: 'Fórmula: K = (°F − 32) × 5/9 + 273,15', KF: 'Fórmula: °F = (K − 273,15) × 9/5 + 32' }[de + a] || 'Es la misma unidad.';
     else $('formula').textContent = '1 ' + de + ' = ' + fmt2.format(conv(1, de, a)) + ' ' + a + ' · 1 ' + a + ' = ' + fmt2.format(conv(1, a, de)) + ' ' + de;
   }

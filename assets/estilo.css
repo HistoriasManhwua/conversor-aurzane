@@ -284,3 +284,10 @@ details>div{padding:0 20px 16px;color:var(--tinta2)}
 .hero .compartir summary{color:var(--crema)}.hero .compartir .ico-c{background:var(--oro);color:var(--verde)}
 .hero .redes a,.hero .redes button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--crema)}
 #compartirArchivo{margin-top:8px}
+.horas{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.horas li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:1px solid var(--linea);background:#fff}
+.horas li.noche{background:linear-gradient(135deg,#13241E,#1E3A31);color:var(--crema);border-color:transparent}.horas li.noche small{color:#AFC3BA}
+.horas .h{font:400 2rem 'Instrument Serif',serif;min-width:3.2ch}.horas li div{display:flex;flex-direction:column;flex:1;min-width:0}.horas small{color:var(--gris);font-size:.8rem}
+.horas .dif{font-weight:800;font-size:.8rem;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ts) 30%,#fff);color:var(--t);white-space:nowrap}.horas li.noche .dif{background:rgba(255,255,255,.1);color:var(--oro)}
+.tabla-scroll{overflow-x:auto;margin:14px 0}.tallas{width:100%;min-width:560px}.tallas th{white-space:nowrap}.tallas tr.marcada td{background:color-mix(in srgb,var(--ts) 45%,#fff);font-weight:800}
+.conv.bases{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.conv.bases{grid-template-columns:1fr}}

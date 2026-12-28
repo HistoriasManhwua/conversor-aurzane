@@ -298,6 +298,49 @@ AV_NUEVAS = [
    faq=[('¿Se envía mi voz a algún sitio?', 'No. La grabación se guarda en tu dispositivo y nadie más la escucha.')]),
 ]
 
+def MED(slug, mag, de, a, nav, titulo, h1, desc, corta):
+    return T(slug, 'med', de, a, nav, 'medidas.js', titulo, h1, desc, corta, 'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag=mag,
+             pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+             faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales y se muestran hasta 10 cifras significativas.'), ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador. No se envían a ningún sitio.')])
+
+
+MED_NUEVAS = [
+ MED('convertir-angulos', 'angulo', '°', 'rad', 'Ángulos', 'Convertir ángulos: grados a radianes y al revés', 'Conversor de ángulos', 'Convierte grados, radianes, gradianes, vueltas y minutos y segundos de arco al instante.', 'Grados, radianes, gradianes…'),
+ MED('convertir-frecuencia', 'frecuencia', 'MHz', 'Hz', 'Frecuencia', 'Convertir frecuencia: Hz, kHz, MHz, GHz y rpm', 'Conversor de frecuencia', 'Convierte hercios, kilohercios, megahercios, gigahercios y revoluciones por minuto.', 'Hz, MHz, GHz y rpm.'),
+ MED('convertir-fuerza', 'fuerza', 'kgf', 'N', 'Fuerza', 'Convertir fuerza: newtons, kilogramos fuerza y libras fuerza', 'Conversor de fuerza', 'Convierte newtons, kilonewtons, kilogramos fuerza, libras fuerza y dinas.', 'Newtons, kgf, libras fuerza…'),
+ MED('convertir-par', 'par', 'N·m', 'lb·ft', 'Par de apriete', 'Convertir par de apriete: N·m a lb·ft y kgf·m', 'Conversor de par de apriete', 'Convierte newton metro, kilogramo fuerza metro y libras pie o pulgada: el par de apriete de tornillos, ruedas y motores.', 'N·m, lb·ft, kgf·m.'),
+ MED('convertir-caudal', 'caudal', 'L/min', 'm³/h', 'Caudal', 'Convertir caudal: litros por minuto, m³/h y galones por minuto', 'Conversor de caudal', 'Convierte litros por segundo, por minuto y por hora, metros cúbicos por hora y galones por minuto.', 'L/min, m³/h, galones…'),
+ MED('convertir-velocidad-internet', 'transferencia', 'Mbps', 'MB/s', 'Velocidad de internet', 'Convertir Mbps a MB/s: velocidad de internet y descargas', 'Conversor de velocidad de internet', 'Convierte megabits por segundo (lo que contratas) en megabytes por segundo (lo que ves al descargar), y kbps, Gbps, KB/s y GB/s.', 'Mbps a MB/s y más.'),
+ MED('convertir-consumo', 'consumo', 'L/100', 'mpg', 'Consumo de combustible', 'Convertir consumo: litros a los 100 km, km/l y millas por galón', 'Conversor de consumo de combustible', 'Convierte litros a los 100 km, kilómetros por litro y millas por galón de EE. UU. y del Reino Unido.', 'L/100 km, km/l y mpg.'),
+ T('convertir-zona-horaria', 'med', 'Hora', 'Hora', 'Zonas horarias', 'dia.js', 'Convertir hora entre países: diferencia horaria con España, América y el mundo', 'Qué hora es en cada país',
+   'Mira la hora en varias ciudades a la vez y convierte una hora concreta (una reunión, un partido, una clase) entre España, Latinoamérica, EE. UU. y el resto del mundo, con el cambio de horario incluido.',
+   'La hora en cada país, con su diferencia.', 'Para quedar con alguien de otro país, saber a qué hora es un partido o una clase en directo, o llamar sin despertar a nadie.',
+   modo='horas', tipo='libre', html='<div class="zona"><div class="opciones"><label>Fecha y hora<input type="datetime-local" id="cuando"></label><label>En<select id="origen"></select></label><button class="boton sec" id="ahora" type="button">Ahora</button></div><ul class="horas" id="zonas"></ul><div class="opciones"><label>Añadir ciudad<select id="nueva"></select></label><button class="boton sec" id="anadir" type="button">Añadir</button></div><p class="estado" id="estado" role="status"></p></div>',
+   pasos=[('Elige fecha y hora', 'O deja «Ahora» para ver la hora actual.'), ('Mira cada ciudad', 'Con la diferencia en horas y si es de noche allí.'), ('Añade las tuyas', 'Se guardan en este navegador para la próxima vez.')],
+   faq=[('¿Tiene en cuenta el cambio de hora?', 'Sí: usa las reglas oficiales de cada país, también el horario de verano en la fecha que elijas.')]),
+ T('conversor-de-tallas', 'med', 'EU', 'US', 'Tallas de ropa y calzado', 'dia.js', 'Equivalencia de tallas: ropa y calzado de Europa, EE. UU., Reino Unido y México', 'Equivalencia de tallas',
+   'Tablas de equivalencia de tallas de calzado, ropa de mujer, ropa de hombre y vaqueros entre España y Europa, EE. UU., Reino Unido, Italia y México. Escribe tu talla y se marca.',
+   'Calzado, ropa y vaqueros entre países.', 'Para comprar en una tienda de otro país sin equivocarte de talla.',
+   modo='tallas', tipo='libre', html='<div class="zona"><div class="opciones"><label>Qué buscas<select id="tipoTalla"><option value="calzado">Calzado</option><option value="mujer">Ropa de mujer</option><option value="hombre">Ropa de hombre (camisas y chaquetas)</option><option value="vaqueros">Vaqueros y pantalones</option></select></label><label>Tu talla<input type="text" id="buscarTalla" placeholder="Por ejemplo 38 o M" autocomplete="off"></label></div><div class="tabla-scroll"><table class="tabla tallas" id="tablaTallas"></table></div><p class="estado" id="estado" role="status"></p></div>',
+   pasos=[('Elige qué buscas', 'Calzado, ropa de mujer, de hombre o vaqueros.'), ('Escribe tu talla', 'En el sistema que conozcas.'), ('Mira la equivalencia', 'Se marca la fila con todas las demás.')],
+   faq=[('¿Es exacto?', 'Son las equivalencias habituales, pero cada marca puede variar media talla. Si la tienda tiene su propia tabla, mírala también; en calzado, lo más fiable es medir el pie en centímetros.')]),
+ T('tazas-a-gramos', 'med', 'Taza', 'g', 'Cocina: tazas a gramos', 'dia.js', 'Convertir tazas a gramos: harina, azúcar, mantequilla y más', 'Tazas a gramos para recetas',
+   'Convierte tazas, cucharadas y cucharaditas a gramos y mililitros según el ingrediente (harina, azúcar, mantequilla, arroz, leche…), para seguir recetas americanas o de internet.',
+   'Tazas y cucharadas a gramos, por ingrediente.', 'Una taza de harina no pesa lo mismo que una de azúcar: aquí lo tienes según lo que vas a medir.',
+   modo='cocina', tipo='libre', html='<div class="zona"><div class="conv"><label>Cantidad<input type="text" id="cantidad" value="1" inputmode="decimal"></label><label>Medida<select id="unidad"></select></label><label>Ingrediente<select id="ingrediente"></select></label></div><div class="contadores" id="resCocina"></div><p class="estado" id="estado" role="status"></p></div>',
+   pasos=[('Escribe la cantidad', 'Admite fracciones como 3/4.'), ('Elige medida e ingrediente', 'Tazas, cucharadas, gramos u onzas.'), ('Mira el resultado', 'En gramos, mililitros, tazas y cucharadas.')],
+   faq=[('¿Qué taza se usa?', 'La taza de cocina estadounidense (236,6 ml), la de casi todas las recetas de internet. Los pesos son aproximados: dependen de cuánto se apriete el ingrediente.')]),
+ T('numeros-romanos', 'med', '2026', 'MMXXVI', 'Números romanos', 'dia.js', 'Convertir números romanos: de romano a número y al revés', 'Conversor de números romanos',
+   'Pasa números a números romanos y números romanos a números, del 1 al 3999, al momento. Comprueba también si un número romano está bien escrito.',
+   'De número a romano y al revés.', 'Para fechas en lápidas y monumentos, capítulos, siglos, tatuajes o deberes del colegio.',
+   modo='romanos', tipo='libre', html='<div class="zona"><div class="conv"><label>Número<input type="text" id="arabigo" inputmode="numeric"></label><label>Romano<input type="text" id="romano" autocapitalize="characters"></label></div><p class="estado salida" id="estado" role="status"></p></div>',
+   pasos=[('Escribe un número', 'O un número romano en la otra casilla.'), ('Mira el resultado', 'Al momento.'), ('Cópialo', 'Del 1 al 3999.')], faq=[]),
+ T('binario-decimal-hexadecimal', 'med', 'Bin', 'Hex', 'Binario y hexadecimal', 'dia.js', 'Convertir binario, decimal, hexadecimal y octal', 'Conversor de bases numéricas',
+   'Convierte números entre binario, octal, decimal y hexadecimal al momento, también números muy grandes.', 'Binario, decimal, hex y octal.', 'Para clases de informática, programación, redes o electrónica.',
+   modo='bases', tipo='libre', html='<div class="zona"><div class="conv bases"><label>Decimal<input type="text" id="dec" inputmode="numeric" autocomplete="off"></label><label>Binario<input type="text" id="bin" inputmode="numeric" autocomplete="off"></label><label>Hexadecimal<input type="text" id="hex" autocomplete="off"></label><label>Octal<input type="text" id="oct" inputmode="numeric" autocomplete="off"></label></div><p class="estado" id="estado" role="status"></p></div>',
+   pasos=[('Escribe en cualquier casilla', 'Decimal, binario, hexadecimal u octal.'), ('Se convierten las demás', 'Al momento, sin límite de tamaño.'), ('Copia el que necesites', '')], faq=[]),
+]
+
 HERR = [
  T('unir-pdf', 'pdf', 'PDF', 'PDF', 'Unir PDF', 'pdf-unir.js', 'Unir PDF gratis: junta varios PDF en uno sin subirlos', 'Une varios PDF en uno',
    'Junta dos o más archivos PDF en un solo documento, en el orden que elijas. Gratis, sin límite y sin subir tus archivos: todo pasa en tu navegador.',
@@ -609,6 +652,8 @@ _j = [h['slug'] for h in HERR].index('convertir-imagen') + 1
 HERR[_j:_j] = IMG_NUEVAS
 _k = [h['slug'] for h in HERR].index('recortar-audio') + 1
 HERR[_k:_k] = AV_NUEVAS
+_m = [h['slug'] for h in HERR].index('conversor-de-monedas')
+HERR[_m:_m] = MED_NUEVAS
 
 GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf', 'dividir-pdf', 'eliminar-paginas-pdf', 'extraer-paginas-pdf', 'organizar-pdf', 'escanear-a-pdf']),
                   ('Optimizar', 'Menos peso, reparar y leer escaneos', ['comprimir-pdf', 'reparar-pdf', 'ocr-pdf']),
@@ -622,7 +667,11 @@ GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf
                   ('Crear', 'Carnet, favicon, colores y texto', ['foto-carnet', 'crear-favicon', 'paleta-de-colores', 'imagen-a-texto'])],
           'av': [('Vídeo', 'Comprimir, recortar, convertir y más', ['comprimir-video', 'recortar-video', 'convertir-video', 'video-vertical', 'rotar-video', 'quitar-audio-video', 'video-a-gif', 'extraer-fotogramas']),
                  ('Audio', 'MP3, convertir, recortar y unir', ['mp4-a-mp3', 'convertir-audio', 'recortar-audio', 'unir-audios']),
-                 ('Grabar', 'Pantalla y voz', ['grabar-pantalla', 'grabadora-de-voz'])]}
+                 ('Grabar', 'Pantalla y voz', ['grabar-pantalla', 'grabadora-de-voz'])],
+          'med': [('Medidas', 'Longitud, peso, volumen y más', ['convertir-longitud', 'convertir-peso', 'convertir-temperatura', 'convertir-volumen', 'convertir-area', 'convertir-velocidad', 'convertir-tiempo']),
+                  ('Ciencia y técnica', 'Energía, presión, datos y más', ['convertir-energia', 'convertir-potencia', 'convertir-presion', 'convertir-fuerza', 'convertir-par', 'convertir-caudal', 'convertir-frecuencia', 'convertir-angulos']),
+                  ('Día a día', 'Dinero, horas, tallas y cocina', ['conversor-de-monedas', 'convertir-zona-horaria', 'conversor-de-tallas', 'tazas-a-gramos', 'convertir-consumo', 'convertir-velocidad-internet']),
+                  ('Números e informática', 'Romanos, binario y datos', ['numeros-romanos', 'binario-decimal-hexadecimal', 'convertir-bytes'])]}
 
 
 HS = {h['slug']: h for h in HERR}
@@ -699,7 +748,7 @@ def herramienta(h):
     ld = f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
     modo = (f' data-modo="{h["modo"]}"' if h.get('modo') else '') + (f' data-mag="{h["mag"]}"' if h.get('mag') else '')
     s = cabeza(h['titulo'], h['desc'], h['slug'] + '/', raiz, ld, f' class="cat-{h["cat"]}"{modo}') + menu(raiz, h)
-    priv = 'Sin enviar nada' if h.get('campo') or h.get('tipo') in ('medida', 'texto') else 'Tus archivos no salen de tu dispositivo'
+    priv = 'Sin enviar nada' if h.get('campo') or h.get('tipo') in ('medida', 'texto', 'libre') else 'Tus archivos no salen de tu dispositivo'
     s += (f'<main id="contenido"><section class="hero compacto" style="background-image:url(\'{foto(c[3])}\')"><div class="envoltura"><div>'
           f'<p class="migas"><a href="{raiz}">Conversor AURZANE</a> / <a href="{raiz}#{h["cat"]}">{c[1]}</a>' + (f' / {grupo_de(h)[0]}' if len(grupos_de(h['cat'])) > 1 else '') + f'</p><h1>{h["h1"]}</h1><p class="sub">{h["sub"]}</p>'
           f'<div class="chips"><span class="chip ok">{priv}</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div></div>'
@@ -733,6 +782,8 @@ def herramienta(h):
               '<p class="nota-firma" style="margin:0;font-size:.82rem;color:var(--gris)">Firma en un papel blanco, hazle una foto y súbela: se quita el fondo y queda solo el trazo.</p><label style="font-weight:700;font-size:.84rem">Tamaño de la firma<input type="range" id="tamFirma" min="8" max="50" value="22"></label></div>'
               '<div id="editor" hidden><div class="pagnav"><button class="mini" id="ant" type="button" aria-label="Página anterior">←</button><span id="pagN"></span><button class="mini" id="sig" type="button" aria-label="Página siguiente">→</button><small style="color:var(--gris)">Haz clic donde va la firma</small></div><div class="vista" id="vista"></div></div></div>'
               '<p class="estado" id="estado" role="status"></p><div class="acciones"><button class="boton" id="convertir" type="button" disabled>Firmar y descargar</button></div></div>')
+    elif tipo == 'libre':
+        s += h['html']
     elif tipo == 'grabar':
         voz = h['grabar'] == 'voz'
         s += ('<div class="zona grabar"><div class="grabadora"><button class="boton grande" id="grabar" type="button">' + ('● Grabar' if voz else '● Empezar a grabar') + '</button><b class="tiempo" id="tiempo">0:00</b></div>'
@@ -772,7 +823,7 @@ def herramienta(h):
     rel = '<div class="relacionadas"><h3>Más herramientas de ' + (gn if gn != c[1] else c[1]) + '</h3>' + ''.join(f'<a href="{raiz}{o["slug"]}/"><span>{o["de"]}</span>{o["nav"]}</a>' for o in mismas[:8]) + '</div>'
     s += ('<section class="bloque"><div class="envoltura info"><div><h2>Preguntas frecuentes</h2>' + ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in h['faq']) +
           '</div><div class="lateral">' + rel + ('<aside class="nota"><h3>Todo pasa en tu navegador</h3><p>Lo que escribes no se envía a ningún servidor: el cálculo se hace al momento en tu dispositivo, también sin conexión una vez abierta la página.</p>'
-          '<p>Tus favoritos y tus últimas conversiones se guardan solo en este navegador. Puedes borrarlos cuando quieras desde los ajustes del navegador.</p></aside>' if h.get('tipo') in ('medida', 'texto') or h.get('campo') else
+          '<p>Tus favoritos y tus últimas conversiones se guardan solo en este navegador. Puedes borrarlos cuando quieras desde los ajustes del navegador.</p></aside>' if h.get('tipo') in ('medida', 'texto', 'libre') or h.get('campo') else
           '<aside class="nota"><h3>Por qué es privado</h3><p>La mayoría de conversores suben tu archivo a sus servidores, lo procesan allí y te lo devuelven. Aquí no: el trabajo lo hace tu propio navegador.</p>'
           '<p>Así es más rápido, funciona con archivos grandes aunque tu conexión sea lenta y nadie más ve tus documentos.</p></aside>') + '</div></div></section></main>')
     s += pie(raiz) + f'<script src="{raiz}assets/comun.js?v={V}"></script>' + ''.join(f'<script src="{raiz}assets/{j}?v={V}"></script>' for j in h["js"].split(',')) + f'<script src="{raiz}assets/idiomas.js?v={V}" defer></script></body></html>'
