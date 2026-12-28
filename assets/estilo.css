@@ -477,3 +477,5 @@ body.menu-movil .hamb span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 @media(max-width:600px){.comparar-ia{grid-template-columns:1fr}}
 .resultado-ia textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--linea)}
 .pestanas{grid-template-columns:repeat(6,minmax(0,1fr))}
+.guia{margin-bottom:26px;padding:22px 24px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--ts) 22%,#fff),#fff);border:1px solid color-mix(in srgb,var(--t) 15%,var(--linea))}
+.guia h2{margin-top:0}.guia h3{margin:16px 0 6px;font-size:1rem}.guia ul{margin:0;padding-left:20px;line-height:1.7}.guia li::marker{color:var(--t)}
