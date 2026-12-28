@@ -3,7 +3,7 @@ Uso: python3 gen.py   (escribe index.html, una carpeta por herramienta, privacid
 import os, json, datetime
 R = os.path.dirname(os.path.abspath(__file__))
 # Cuando el dominio conversoraurzane.com esté comprado y apuntando a GitHub, poner DOMINIO = 'conversoraurzane.com'
-DOMINIO = os.environ.get('DOMINIO', '')
+DOMINIO = os.environ.get('DOMINIO', 'conversoraurzane.com')
 BASE = f'https://{DOMINIO}/' if DOMINIO else 'https://historiasmanhwua.github.io/conversor-aurzane/'
 MARCA = 'Conversor AURZANE'
 ANIO = datetime.date.today().year
