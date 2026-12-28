@@ -16,10 +16,12 @@ CATS = [
   'Todo lo que se hace con un PDF: juntarlo, separarlo, aligerarlo, girarlo o sacarle las imágenes.'),
  ('img', 'Imágenes', 'Fotos, HEIC, tamaño y formato', 'photo-1563693998336-93c10e5d8f91', 'Amel Majanovic',
   'Fotos del móvil listas para enviar o subir a cualquier web: otro formato, otro tamaño o menos peso.'),
- ('av', 'Audio y vídeo', 'Sonido de tus vídeos', 'photo-1628498092395-9949f40ce20d', 'Bluewater Sweden',
-  'Saca el audio de tus vídeos en MP3, sin subirlos ni esperar a que se carguen.'),
- ('txt', 'Texto y números', 'Cantidades en letras', 'photo-1455390582262-044cdead277a', 'Aaron Burden',
-  'Herramientas de escritura para cheques, facturas y documentos.'),
+ ('av', 'Audio y vídeo', 'MP3, GIF y recortes', 'photo-1628498092395-9949f40ce20d', 'Bluewater Sweden',
+  'Saca el audio de tus vídeos, conviértelos en GIF o recorta un audio, sin subir nada.'),
+ ('med', 'Medidas y monedas', 'Unidades, divisas y más', 'photo-1534951009808-766178b47a4f', 'Ibrahim Rifath',
+  'Conversiones instantáneas en los dos sentidos: longitud, peso, temperatura, datos, divisas y más.'),
+ ('txt', 'Texto', 'Letras, mayúsculas y palabras', 'photo-1455390582262-044cdead277a', 'Aaron Burden',
+  'Herramientas de escritura: números en letras, mayúsculas, contar palabras y codificar texto.'),
 ]
 CAT = {c[0]: c for c in CATS}
 HERO = ('photo-1496181133206-80ce9b88a853', 'Kari Shea')
@@ -164,6 +166,143 @@ HERR = [
         ('¿Hasta qué número funciona?', 'Hasta 999 billones, con la escala del español: un billón es un millón de millones.')]),
 ]
 
+PDF_EXTRA = [
+ T('marca-de-agua-pdf', 'pdf', 'PDF', 'Marca', 'Marca de agua', 'pdf-marcar.js', 'Poner marca de agua a un PDF gratis y sin subirlo', 'Pon una marca de agua en un PDF',
+   'Añade un texto como CONFIDENCIAL, BORRADOR o tu nombre en todas las páginas de un PDF, en diagonal o en mosaico. Gratis y sin subir el archivo.',
+   'CONFIDENCIAL, BORRADOR o tu nombre en todas las páginas.', 'Protege un documento antes de enviarlo: si alguien lo reenvía, se sabrá de dónde salió y para qué era.',
+   modo='marca', acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF',
+   opciones='<label style="flex:1 1 220px">Texto<input type="text" id="texto" value="CONFIDENCIAL" maxlength="60"></label><label>Tamaño<select id="tam"><option value="36">Pequeño</option><option value="60" selected>Mediano</option><option value="90">Grande</option></select></label>'
+            '<label>Color<input type="color" id="color" value="#B4361E" style="min-height:44px;width:60px;padding:4px"></label><label>Transparencia <span id="opv">25 %</span><input type="range" id="opacidad" min="8" max="80" value="25"></label>'
+            '<label>Ángulo<select id="angulo"><option value="45" selected>Diagonal</option><option value="0">Horizontal</option><option value="-45">Diagonal inversa</option></select></label>'
+            '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="mosaico"> Repetir en mosaico</label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="negrita" checked> Negrita</label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Poner marca de agua</button>',
+   pasos=[('Elige el PDF', 'Cualquier documento, de una página o de cien.'), ('Escribe la marca', 'Elige texto, color, tamaño y transparencia, en diagonal o repetida.'), ('Descarga', 'La marca aparece en todas las páginas.')],
+   faq=[('¿Se puede quitar la marca después?', 'Con programas de edición de PDF, sí: es una capa de texto. Sirve para avisar y para saber de dónde salió una copia, no como protección absoluta.'),
+        ('¿Admite tildes y la ñ?', 'Sí: CONFIDENCIAL, BORRADOR, COPIA PARA JOSÉ MUÑOZ… se escriben sin problema.')]),
+ T('numerar-paginas-pdf', 'pdf', 'PDF', '1, 2, 3', 'Numerar páginas', 'pdf-marcar.js', 'Numerar páginas de un PDF gratis', 'Numera las páginas de un PDF',
+   'Añade números de página a un PDF («1», «1 de 10» o «Página 1 de 10») abajo o arriba, a la izquierda, al centro o a la derecha. Gratis y sin subir el archivo.',
+   'Añade «Página 1 de 10» abajo o arriba.', 'Para un trabajo de clase, un informe o un documento unido de varias partes que necesita numeración.',
+   modo='numeros', acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF',
+   opciones='<label>Formato<select id="formato"><option value="n">1</option><option value="n-de">1 de 10</option><option value="pagina" selected>Página 1 de 10</option></select></label>'
+            '<label>Posición<select id="posicion"><option value="abajo-centro" selected>Abajo, al centro</option><option value="abajo-der">Abajo, a la derecha</option><option value="abajo-izq">Abajo, a la izquierda</option><option value="arriba-centro">Arriba, al centro</option><option value="arriba-der">Arriba, a la derecha</option></select></label>'
+            '<label>Empezar en el número<input type="number" id="inicio" min="0" value="1" style="width:110px"></label><label>Numerar desde la página<input type="number" id="desde" min="1" value="1" style="width:110px"></label>'
+            '<label>Tamaño<select id="tam"><option value="9">Pequeño</option><option value="11" selected>Normal</option><option value="14">Grande</option></select></label><label>Color<input type="color" id="color" value="#16201C" style="min-height:44px;width:60px;padding:4px"></label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Numerar páginas</button>',
+   pasos=[('Elige el PDF', 'El documento que quieres numerar.'), ('Elige formato y posición', 'Puedes saltarte la portada: numera desde la página 2 y empieza en el 1.'), ('Descarga', 'El PDF numerado, listo para entregar o imprimir.')],
+   faq=[('¿Cómo hago que la portada no lleve número?', 'Pon «Numerar desde la página» en 2. Si quieres que esa segunda página sea la «1», pon también «Empezar en el número» en 0.'),
+        ('¿Tapa el número algo del documento?', 'Se coloca en el margen, a 1 cm del borde. Si tu documento usa ese espacio, prueba arriba en lugar de abajo.')]),
+ T('firmar-pdf', 'pdf', 'PDF', 'Firma', 'Firmar PDF', 'pdf-firmar.js', 'Firmar un PDF gratis: dibuja tu firma y colócala sin subir nada', 'Firma un PDF',
+   'Dibuja tu firma con el dedo o el ratón, o sube una imagen de ella, y colócala en la página que quieras de un PDF. Gratis y sin subir ni el PDF ni tu firma.',
+   'Dibuja tu firma y colócala donde quieras.', 'Para contratos, autorizaciones o formularios que piden firma. Ni el documento ni tu firma salen de tu dispositivo.',
+   tipo='firma', acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí el PDF que vas a firmar', tipos='Un archivo PDF',
+   pasos=[('Dibuja tu firma', 'Con el dedo en el móvil o con el ratón. También puedes subir una foto de tu firma.'), ('Colócala', 'Elige la página y haz clic donde quieres que vaya. Ajusta el tamaño.'), ('Descarga', 'El PDF firmado. Tu firma no se guarda en ningún sitio.')],
+   faq=[('¿Tiene validez legal?', 'Es una firma manuscrita escaneada, como firmar un papel y escanearlo. Para trámites que exigen firma electrónica certificada (con certificado digital) no sirve.'),
+        ('¿Se guarda mi firma?', 'No. Se queda en la página mientras la tienes abierta y desaparece al cerrarla.'),
+        ('¿Puedo subir una foto de mi firma?', 'Sí. Mejor si es sobre papel blanco y con buena luz; si es un PNG con fondo transparente, queda perfecta.')]),
+]
+AV_EXTRA = [
+ T('video-a-gif', 'av', 'Vídeo', 'GIF', 'Vídeo a GIF', 'gif.js', 'Convertir vídeo a GIF gratis: MP4 a GIF sin subirlo', 'Convierte un vídeo en GIF',
+   'Elige un tramo de hasta 20 segundos de un vídeo MP4, MOV o WEBM y conviértelo en un GIF animado, con el tamaño y la fluidez que quieras. Gratis y sin subir el vídeo.',
+   'Un tramo de tu vídeo como GIF animado.', 'Para reacciones, tutoriales cortos o enseñar algo en un correo o una presentación sin necesidad de reproductor.',
+   tipo='gif', acepta='video/*,.mp4,.mov,.webm', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV o WEBM',
+   pasos=[('Elige el vídeo', 'Aparecerá en la página para que lo veas.'), ('Elige el tramo', 'Inicio y final en segundos, hasta 20 s. Ajusta el ancho y los fotogramas por segundo.'), ('Descarga el GIF', 'Lo verás animado antes de guardarlo.')],
+   faq=[('¿Por qué el GIF pesa tanto?', 'El GIF es un formato antiguo que guarda cada fotograma casi entero. Para que pese menos, baja el ancho a 320 px o los fotogramas a 8 por segundo.'),
+        ('¿Tiene sonido?', 'No: el formato GIF no admite sonido.')]),
+ T('recortar-audio', 'av', 'MP3', 'Recorte', 'Recortar audio', 'recortar.js', 'Recortar audio gratis: corta un MP3 o el sonido de un vídeo', 'Recorta un audio',
+   'Corta un trozo de un MP3, WAV, M4A o del sonido de un vídeo viendo la onda, escúchalo y guárdalo en MP3, con fundido si quieres. Gratis y sin subir el archivo.',
+   'Corta un trozo de un MP3 o de un vídeo viendo la onda.', 'Para hacer un tono de llamada, quedarte con la parte buena de una nota de voz o recortar una entrevista.',
+   tipo='recortar', acepta='audio/*,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov', multiple=False, soltar='Suelta aquí tu audio', tipos='MP3, WAV, M4A, OGG, FLAC o un vídeo',
+   pasos=[('Elige el audio', 'Verás su onda: las partes altas son las que más suenan.'), ('Marca el tramo', 'Mueve el inicio y el final y pulsa «Escuchar el tramo» para comprobarlo.'), ('Guarda', 'En MP3 a 192 kbps, con fundido de entrada y salida si lo marcas.')],
+   faq=[('¿Sirve para hacer un tono de llamada?', 'Sí. Recorta unos 30 segundos y marca el fundido para que no empiece ni termine de golpe.'),
+        ('¿Qué formatos abre?', 'Los que tu navegador sabe reproducir: MP3, WAV, M4A y AAC en casi todos; OGG y FLAC en Chrome, Edge y Firefox.')]),
+]
+MED_EXTRA = [
+ T('convertir-longitud', 'med', 'cm', 'in', 'Longitud', 'medidas.js', 'Convertir longitud: cm, metros, pulgadas, pies y millas', 'Conversor de longitud', 'Convierte centímetros, metros, kilómetros, pulgadas, pies, yardas y millas al instante y en los dos sentidos, con tabla de equivalencias.', 'Centímetros, pulgadas, pies, millas…',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='longitud',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-peso', 'med', 'kg', 'lb', 'Peso', 'medidas.js', 'Convertir peso: kilos a libras, gramos y onzas', 'Conversor de peso', 'Convierte kilos, gramos, libras, onzas, toneladas y stones al instante y en los dos sentidos.', 'Kilos, libras, onzas, gramos…',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='peso',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-temperatura', 'med', '°C', '°F', 'Temperatura', 'medidas.js', 'Convertir temperatura: Celsius, Fahrenheit y Kelvin', 'Conversor de temperatura', 'Convierte grados Celsius, Fahrenheit y Kelvin al instante, con la fórmula y una tabla de temperaturas habituales.', 'Celsius, Fahrenheit y Kelvin.',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='temperatura',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-volumen', 'med', 'L', 'gal', 'Volumen', 'medidas.js', 'Convertir volumen: litros, mililitros, galones y tazas', 'Conversor de volumen', 'Convierte litros, mililitros, galones, onzas líquidas, tazas y cucharadas al instante. Ideal para recetas.', 'Litros, galones, tazas, cucharadas…',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='volumen',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-area', 'med', 'm²', 'ft²', 'Área', 'medidas.js', 'Convertir área: metros cuadrados, hectáreas, pies y acres', 'Conversor de área', 'Convierte metros cuadrados, hectáreas, kilómetros cuadrados, pies cuadrados y acres al instante.', 'Metros cuadrados, hectáreas, acres…',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='area',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-velocidad', 'med', 'km/h', 'mph', 'Velocidad', 'medidas.js', 'Convertir velocidad: km/h, mph, m/s y nudos', 'Conversor de velocidad', 'Convierte kilómetros por hora, millas por hora, metros por segundo y nudos al instante.', 'km/h, mph, m/s y nudos.',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='velocidad',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-tiempo', 'med', 'h', 'min', 'Tiempo', 'medidas.js', 'Convertir tiempo: segundos, minutos, horas, días y años', 'Conversor de tiempo', 'Convierte segundos, minutos, horas, días, semanas, meses y años al instante.', 'Segundos, minutos, horas, días…',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='tiempo',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-bytes', 'med', 'GB', 'MB', 'Datos', 'medidas.js', 'Convertir bytes: KB, MB, GB y TB (y KiB, MiB, GiB)', 'Conversor de bytes y datos', 'Convierte bits, bytes, KB, MB, GB y TB, y también KiB, MiB y GiB, para entender cuánto ocupa de verdad un archivo o un disco.', 'KB, MB, GB, TB y bits.',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='datos',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-presion', 'med', 'bar', 'psi', 'Presión', 'medidas.js', 'Convertir presión: bar, psi, atmósferas y pascales', 'Conversor de presión', 'Convierte bares, psi, atmósferas, pascales y milímetros de mercurio al instante. Útil para neumáticos y meteorología.', 'Bar, psi, atmósferas…',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='presion',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-energia', 'med', 'kcal', 'kJ', 'Energía', 'medidas.js', 'Convertir energía: calorías, kcal, julios y kWh', 'Conversor de energía', 'Convierte kilocalorías, calorías, julios, kilojulios, vatios hora, kilovatios hora y BTU al instante.', 'Calorías, julios, kWh…',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='energia',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('convertir-potencia', 'med', 'CV', 'kW', 'Potencia', 'medidas.js', 'Convertir potencia: CV a kW, caballos y vatios', 'Conversor de potencia', 'Convierte caballos de vapor (CV), caballos de potencia (hp), kilovatios, vatios y BTU/h al instante.', 'CV, hp, kW y vatios.',
+   'Escribe en cualquiera de las dos casillas: el resultado sale al momento, en los dos sentidos.', tipo='medida', mag='potencia',
+   pasos=[('Escribe la cantidad', 'Con coma o punto para los decimales.'), ('Elige las unidades', 'Con ⇄ las intercambias de un toque.'), ('Copia o comparte', 'El enlace guarda la conversión: quien lo abra verá la misma.')],
+   faq=[('¿Es exacto?', 'Sí. Se usan los factores oficiales del Sistema Internacional y se muestran hasta 10 cifras significativas.'),
+        ('¿Se guardan mis conversiones?', 'Las últimas y tus favoritas se guardan solo en este navegador, para que las tengas a mano. No se envían a ningún sitio.')]),
+ T('conversor-de-monedas', 'med', 'EUR', 'USD', 'Monedas', 'medidas.js', 'Conversor de monedas: euro, dólar, libra, peso mexicano y más', 'Conversor de monedas',
+   'Convierte euros, dólares, libras, yenes, pesos mexicanos, reales y más de 30 divisas con los tipos de referencia del Banco Central Europeo, actualizados cada día.',
+   'Euro, dólar, libra, peso mexicano y 30 divisas más.', 'Con los tipos de cambio de referencia del Banco Central Europeo, que se actualizan solos cada día laborable.', tipo='medida', mag='monedas',
+   pasos=[('Escribe la cantidad', 'En cualquiera de las dos casillas.'), ('Elige las monedas', 'Más de 30 divisas. Con ⇄ las intercambias.'), ('Mira la tabla', 'Equivalencias habituales para hacerte una idea rápida.')],
+   faq=[('¿De dónde salen los tipos de cambio?', 'Son los tipos de referencia que publica el Banco Central Europeo cada día laborable hacia las 16:00 (hora de Fráncfort). La fecha aparece bajo el conversor.'),
+        ('¿Es lo que me cobrará el banco?', 'No exactamente. Bancos y casas de cambio aplican su propio margen y comisiones, así que el cambio real suele ser algo peor.'),
+        ('¿Por qué no está el peso colombiano, argentino o chileno?', 'El Banco Central Europeo no publica esas divisas. Estamos buscando una fuente oficial gratuita para añadirlas.')]),
+]
+TXT_EXTRA = [
+ T('mayusculas-minusculas', 'txt', 'Abc', 'ABC', 'Mayúsculas y minúsculas', 'texto.js', 'Convertir texto a mayúsculas, minúsculas o tipo título', 'Cambia mayúsculas y minúsculas',
+   'Pasa un texto a MAYÚSCULAS, minúsculas, Tipo Título o Tipo oración, quita tildes o espacios de más, al instante. Gratis y sin enviar el texto a ningún sitio.',
+   'MAYÚSCULAS, minúsculas, Tipo título y más.', 'Para arreglar un texto escrito con el bloqueo de mayúsculas, poner títulos bien o limpiar un texto copiado.', tipo='texto', modo='mayusculas',
+   pasos=[('Pega el texto', 'O escríbelo directamente.'), ('Elige el cambio', 'Mayúsculas, minúsculas, título, oración, sin tildes o sin espacios de más.'), ('Cópialo', 'Con un toque, o descárgalo en un .txt.')],
+   faq=[('¿Qué es «Tipo título»?', 'Pone en mayúscula la primera letra de cada palabra, salvo artículos y preposiciones cortas (de, la, y, en…), como en «El Señor de los Anillos».'),
+        ('¿Y «Tipo oración»?', 'Todo en minúsculas salvo la primera letra de cada frase, como se escribe normalmente.')]),
+ T('contador-de-palabras', 'txt', 'Texto', '123', 'Contar palabras', 'texto.js', 'Contador de palabras y caracteres online gratis', 'Cuenta palabras y caracteres',
+   'Cuenta palabras, caracteres con y sin espacios, frases y párrafos de un texto al instante, con el tiempo de lectura y las palabras que más repites.',
+   'Palabras, caracteres, frases y tiempo de lectura.', 'Para trabajos con límite de palabras, publicaciones con límite de caracteres o para ver qué palabras repites demasiado.', tipo='texto', modo='contar',
+   pasos=[('Pega el texto', 'El recuento se actualiza mientras escribes.'), ('Mira los datos', 'Palabras, caracteres, frases, párrafos y tiempo de lectura.'), ('Revisa repeticiones', 'Las palabras que más usas, para variar el vocabulario.')],
+   faq=[('¿Cuenta igual que Word?', 'Prácticamente igual: cuenta como palabra cada grupo de letras o números separado por espacios o signos.'),
+        ('¿Cómo se calcula el tiempo de lectura?', 'Con una velocidad media de 200 palabras por minuto.')]),
+ T('codificar-base64', 'txt', 'Texto', 'Base64', 'Base64 y URL', 'texto.js', 'Codificar y decodificar Base64 y URL online', 'Codifica y decodifica Base64 y URL',
+   'Codifica un texto en Base64 o para usarlo en una URL, y descodifícalo, con soporte para tildes y emojis. Al instante y sin enviar el texto a ningún sitio.',
+   'Codifica y descodifica Base64 y texto para URL.', 'Para desarrolladores y para entender enlaces o datos codificados que aparecen en correos y webs.', tipo='texto', modo='codificar',
+   pasos=[('Pega el texto', 'Normal o ya codificado.'), ('Elige la operación', 'Codificar o descodificar, en Base64 o para URL.'), ('Cópialo', 'El resultado sustituye al texto.')],
+   faq=[('¿Base64 es una forma de cifrar?', 'No. Cualquiera puede descodificarlo: sirve para transportar datos, no para protegerlos.'),
+        ('¿Funciona con tildes y emojis?', 'Sí, el texto se codifica en UTF-8 antes de pasar a Base64.')]),
+]
+
+HERR = HERR[:7] + PDF_EXTRA + HERR[7:11] + HERR[11:12] + AV_EXTRA + MED_EXTRA + HERR[12:] + TXT_EXTRA
+
 FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
            '<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
 ICONO = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>'
@@ -212,12 +351,51 @@ def herramienta(h):
               'operatingSystem': 'Cualquiera (navegador)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'inLanguage': 'es',
               'publisher': {'@type': 'Organization', 'name': 'AURZANE', 'url': 'https://aurzane.com/'}}
     ld = f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
-    modo = f' data-modo="{h["modo"]}"' if h.get('modo') else ''
+    modo = (f' data-modo="{h["modo"]}"' if h.get('modo') else '') + (f' data-mag="{h["mag"]}"' if h.get('mag') else '')
     s = cabeza(h['titulo'], h['desc'], h['slug'] + '/', raiz, ld, f' class="cat-{h["cat"]}"{modo}') + menu(raiz, h)
     s += (f'<main id="contenido"><section class="hero" style="background-image:url(\'{foto(c[3])}\')"><div class="envoltura">'
           f'<p class="migas"><a href="{raiz}">Conversor AURZANE</a> / {c[1]}</p><h1>{h["h1"]}</h1><p class="sub">{h["sub"]}</p>'
-          + ('<span class="priv">Al momento, sin enviar nada</span>' if h.get('campo') else '<span class="priv">Tus archivos no salen de tu dispositivo</span>'))
-    if h.get('campo'):
+          + ('<span class="priv">Al momento, sin enviar nada</span>' if h.get('campo') or h.get('tipo') in ('medida', 'texto') else '<span class="priv">Tus archivos no salen de tu dispositivo</span>'))
+    tipo = h.get('tipo')
+    zona_archivo = (f'<div class="soltar" id="soltar" role="button" tabindex="0" aria-label="{h.get("soltar","")} o pulsa para elegir"><span class="ico">{ICONO}</span>'
+                    f'<b>{h.get("soltar","")}</b><small>o pulsa para elegir · {h.get("tipos","")}</small></div><input type="file" id="archivo" accept="{h.get("acepta","")}" hidden>')
+    if tipo == 'medida':
+        mon = h['mag'] == 'monedas'
+        s += ('<div class="zona"><div class="conv"><label>Cantidad<input type="text" id="va" inputmode="decimal" autocomplete="off"></label><label>De<select id="ua"></select></label>'
+              '<button class="cambiar" id="cambiar" type="button" aria-label="Intercambiar unidades">⇄</button>'
+              '<label>Resultado<input type="text" id="vb" inputmode="decimal" autocomplete="off"></label><label>A<select id="ub"></select></label></div>'
+              '<div class="resultado"><p class="salida" id="frase" aria-live="polite"></p><p class="formula" id="formula"></p>' + ('<p class="formula" id="fecha"></p>' if mon else '') + '</div>'
+              '<div class="acciones"><button class="boton" id="copiar" type="button">Copiar resultado</button><button class="boton sec" id="compartir" type="button">Compartir enlace</button><button class="boton sec" id="fav" type="button" aria-pressed="false">☆ Añadir a favoritos</button></div>'
+              '<p class="estado" id="estado" role="status"></p>'
+              '<div class="tres"><div><h3>Equivalencias</h3><table class="tabla" id="tabla"></table></div><div><h3>Tus favoritos</h3><ul class="mis" id="favs"></ul></div><div><h3>Últimas conversiones</h3><ul class="mis" id="hist"></ul></div></div></div>')
+    elif tipo == 'texto':
+        m = h['modo']
+        bot = {'mayusculas': [('may', 'MAYÚSCULAS'), ('min', 'minúsculas'), ('tit', 'Tipo Título'), ('ora', 'Tipo oración'), ('acentos', 'Quitar tildes'), ('espacios', 'Quitar espacios de más'), ('alt', 'aLtErNaR')],
+               'contar': [], 'codificar': [('b64e', 'Codificar Base64'), ('b64d', 'Descodificar Base64'), ('urle', 'Codificar URL'), ('urld', 'Descodificar URL')]}[m]
+        s += ('<div class="zona"><label class="area">Tu texto<textarea id="texto" rows="9" placeholder="Escribe o pega aquí tu texto">' + ('' if m != 'mayusculas' else 'escribe o pega aquí tu texto y elige un cambio') + '</textarea></label>'
+              + ('<div class="acciones">' + ''.join(f'<button class="boton sec" type="button" data-op="{k}">{t}</button>' for k, t in bot) + '</div>' if bot else '')
+              + '<div class="contadores">' + ''.join(f'<div><b id="c-{k}">0</b><span>{t}</span></div>' for k, t in [('pal', 'palabras'), ('car', 'caracteres'), ('sin', 'sin espacios'), ('fra', 'frases'), ('par', 'párrafos'), ('lec', 'min de lectura')]) + '</div>'
+              + ('<div style="padding:6px 10px"><h3>Palabras que más repites</h3><ul class="mis dens" id="densidad"></ul></div>' if m == 'contar' else '')
+              + '<div class="acciones"><button class="boton" id="copiar" type="button">Copiar texto</button><button class="boton sec" id="bajarTxt" type="button">Descargar .txt</button><button class="boton sec" id="vaciar" type="button">Vaciar</button></div><p class="estado" id="estado" role="status"></p></div>')
+    elif tipo == 'firma':
+        s += (f'<div class="zona">{zona_archivo}<div class="firma"><div class="panel"><h3>Tu firma</h3><canvas id="lienzo" aria-label="Dibuja aquí tu firma"></canvas>'
+              '<div class="opciones" style="padding:0"><label>Color<select id="tinta"><option value="#10204a">Azul tinta</option><option value="#111111">Negro</option></select></label>'
+              '<label>O sube una imagen<input type="file" id="imagenFirma" accept="image/*"></label></div><button class="boton sec" id="borrarFirma" type="button">Borrar firma</button>'
+              '<label style="font-weight:700;font-size:.84rem">Tamaño de la firma<input type="range" id="tamFirma" min="8" max="50" value="22"></label></div>'
+              '<div id="editor" hidden><div class="pagnav"><button class="mini" id="ant" type="button" aria-label="Página anterior">←</button><span id="pagN"></span><button class="mini" id="sig" type="button" aria-label="Página siguiente">→</button><small style="color:var(--gris)">Haz clic donde va la firma</small></div><div class="vista" id="vista"></div></div></div>'
+              '<p class="estado" id="estado" role="status"></p><div class="acciones"><button class="boton" id="convertir" type="button" disabled>Firmar y descargar</button></div></div>')
+    elif tipo == 'gif':
+        s += (f'<div class="zona">{zona_archivo}<video id="video" controls muted playsinline hidden style="width:100%;max-height:360px;border-radius:14px;margin-top:10px;background:#000"></video>'
+              '<div class="opciones"><label>Inicio (s)<input type="number" id="ini" min="0" step="0.1" value="0" style="width:110px"></label><label>Final (s)<input type="number" id="fin" min="0" step="0.1" value="5" style="width:110px"></label>'
+              '<label>Ancho<select id="ancho"><option value="320">320 px (ligero)</option><option value="480" selected>480 px</option><option value="640">640 px</option></select></label>'
+              '<label>Fluidez<select id="fps"><option value="8">8 fotogramas/s</option><option value="12" selected>12 fotogramas/s</option><option value="15">15 fotogramas/s</option></select></label></div>'
+              '<ul class="lista" id="lista"></ul><div class="barra"><i id="barra"></i></div><p class="estado" id="estado" role="status"></p><div class="acciones"><button class="boton" id="convertir" type="button" disabled>Crear GIF</button></div></div>')
+    elif tipo == 'recortar':
+        s += (f'<div class="zona">{zona_archivo}<div id="editor" hidden style="padding:10px"><canvas class="onda" id="onda"></canvas><p id="dur" style="font-weight:700;margin:8px 0 0"></p>'
+              '<div class="rango"><label style="font-weight:700;font-size:.84rem">Inicio<input type="range" id="ini" min="0" value="0" style="width:100%"></label><label style="font-weight:700;font-size:.84rem">Final<input type="range" id="fin" min="0" value="0" style="width:100%"></label></div>'
+              '<div class="acciones" style="padding:0"><button class="boton sec" id="escuchar" type="button">Escuchar el tramo</button><label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="fundido" checked> Fundido de entrada y salida</label></div></div>'
+              '<div class="barra"><i id="barra"></i></div><p class="estado" id="estado" role="status"></p><div class="acciones"><button class="boton" id="convertir" type="button" disabled>Recortar y guardar</button></div></div>')
+    elif h.get('campo'):
         s += ('<div class="zona"><div class="opciones"><label style="flex:1 1 260px">Número o cantidad<input type="text" id="numero" inputmode="decimal" value="1250,75" autocomplete="off"></label>'
               '<label>Moneda<select id="moneda"><option value="">Sin moneda</option><option value="eur" selected>Euros</option><option value="mxn">Pesos mexicanos</option><option value="cop">Pesos colombianos</option>'
               '<option value="ars">Pesos argentinos</option><option value="clp">Pesos chilenos</option><option value="usd">Dólares</option><option value="pen">Soles</option></select></label>'
@@ -236,8 +414,10 @@ def herramienta(h):
     s += f'</div><span class="credito">Foto: {c[4]} / Unsplash</span></section>'
     s += '<section class="bloque blanco"><div class="envoltura"><h2>Cómo funciona</h2><div class="pasos">' + ''.join(f'<div class="paso"><h3>{a}</h3><p>{b}</p></div>' for a, b in h['pasos']) + '</div></div></section>'
     s += ('<section class="bloque"><div class="envoltura dos"><div><h2>Preguntas frecuentes</h2>' + ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in h['faq']) +
-          '</div><aside class="nota"><h3>Por qué es privado</h3><p>La mayoría de conversores suben tu archivo a sus servidores, lo procesan allí y te lo devuelven. Aquí no: el trabajo lo hace tu propio navegador.</p>'
-          '<p>Así es más rápido, funciona con archivos grandes aunque tu conexión sea lenta y nadie más ve tus documentos.</p></aside></div></section>')
+          '</div>' + ('<aside class="nota"><h3>Todo pasa en tu navegador</h3><p>Lo que escribes no se envía a ningún servidor: el cálculo se hace al momento en tu dispositivo, también sin conexión una vez abierta la página.</p>'
+          '<p>Tus favoritos y tus últimas conversiones se guardan solo en este navegador. Puedes borrarlos cuando quieras desde los ajustes del navegador.</p></aside>' if h.get('tipo') in ('medida', 'texto') or h.get('campo') else
+          '<aside class="nota"><h3>Por qué es privado</h3><p>La mayoría de conversores suben tu archivo a sus servidores, lo procesan allí y te lo devuelven. Aquí no: el trabajo lo hace tu propio navegador.</p>'
+          '<p>Así es más rápido, funciona con archivos grandes aunque tu conexión sea lenta y nadie más ve tus documentos.</p></aside>') + '</div></section>')
     mismas = [o for o in HERR if o['cat'] == h['cat'] and o is not h]
     otras = mismas + [o for o in HERR if o['cat'] != h['cat']][:max(0, 6 - len(mismas))]
     s += f'<section class="bloque blanco"><div class="envoltura"><h2>Otras herramientas</h2><div class="herr">{"".join(tarjeta(o, raiz) for o in otras[:6])}</div></div></section></main>'

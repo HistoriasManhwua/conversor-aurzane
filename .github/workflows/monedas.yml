@@ -1,0 +1,19 @@
+name: Tipos de cambio (BCE)
+on:
+  schedule:
+    - cron: '41 15 * * 1-5'   # el BCE publica hacia las 16:00 de Fráncfort
+  workflow_dispatch:
+  push:
+    paths: ['datos/actualizar_monedas.py', '.github/workflows/monedas.yml']
+permissions:
+  contents: write
+jobs:
+  monedas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 datos/actualizar_monedas.py
+      - run: |
+          git config user.name "aurzane-bot"; git config user.email "bot@aurzane.com"
+          git add datos/monedas.json
+          git diff --cached --quiet || { git commit -qm "Tipos de cambio del BCE"; git push -q; }
