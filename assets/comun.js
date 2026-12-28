@@ -7,6 +7,7 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     C.ultimo = { blob: blob, nombre: nombre }; if (C.alBajar) C.alBajar(blob, nombre);
+    try { document.dispatchEvent(new CustomEvent('cv:descarga', { detail: { nombre: nombre, peso: blob.size } })); } catch (e) { }
   };
   C.base = function (n) { return n.replace(/\.[^.]+$/, ''); };
   C.cargar = function (src) {
