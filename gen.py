@@ -7,13 +7,13 @@ DOMINIO = os.environ.get('DOMINIO', 'conversoraurzane.com')
 BASE = f'https://{DOMINIO}/' if DOMINIO else 'https://historiasmanhwua.github.io/conversor-aurzane/'
 MARCA = 'Conversor AURZANE'
 ANIO = datetime.date.today().year
-V = '4'
+V = '5'
 U = 'https://images.unsplash.com/'
 
 # categorías: clave, nombre, subtítulo, foto (Unsplash, real) y autor
 CATS = [
  ('pdf', 'PDF', 'Unir, dividir, comprimir y más', 'photo-1612367980327-7454a7276aa7', 'Kelly Sikkema',
-  'Todo lo que se hace con un PDF: juntarlo, separarlo, aligerarlo, girarlo o sacarle las imágenes.'),
+  'Todo lo que se hace con un PDF: ordenarlo, aligerarlo, pasarlo a Word, PowerPoint o fotos, editarlo, firmarlo y proteger tus datos.'),
  ('img', 'Imágenes', 'Fotos, HEIC, tamaño y formato', 'photo-1563693998336-93c10e5d8f91', 'Amel Majanovic',
   'Fotos del móvil listas para enviar o subir a cualquier web: otro formato, otro tamaño o menos peso.'),
  ('av', 'Audio y vídeo', 'MP3, GIF y recortes', 'photo-1628498092395-9949f40ce20d', 'Bluewater Sweden',
@@ -33,6 +33,107 @@ def T(slug, cat, de, a, nav, js, titulo, h1, desc, corta, sub, **k):
 
 
 PDF_ACEPTA = 'application/pdf,.pdf'
+PDF_NUEVAS = [
+ T('eliminar-paginas-pdf', 'pdf', 'PDF', 'Menos', 'Eliminar páginas', 'pdf-organizar.js', 'Eliminar páginas de un PDF gratis y sin subirlo', 'Elimina páginas de un PDF',
+   'Quita las páginas que sobran de un PDF viéndolas en miniatura: hojas en blanco, anexos o portadas. Gratis y sin subir el archivo.',
+   'Quita las páginas que sobran.', 'Borra hojas en blanco, anexos o páginas repetidas viendo cada una en miniatura antes de guardar.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF', galeria=True, opciones='',
+   botones='<button class="boton" id="convertir" type="button" disabled>Guardar PDF</button><button class="boton sec" id="todas" type="button" disabled hidden>Girar todas</button>',
+   pasos=[('Abre el PDF', 'Verás todas las páginas en miniatura.'), ('Pulsa ✕', 'En cada página que quieras quitar.'), ('Guarda', 'Se crea un PDF nuevo sin esas páginas.')],
+   faq=[('¿Se cambia mi archivo original?', 'No. Se descarga un PDF nuevo; el original queda igual.'), ('¿Puedo también reordenar?', 'Sí, con las flechas de cada miniatura, o con «Organizar PDF».')]),
+ T('extraer-paginas-pdf', 'pdf', 'PDF', 'Páginas', 'Extraer páginas', 'pdf-dividir.js', 'Extraer páginas de un PDF gratis: guarda solo las que necesitas', 'Extrae páginas de un PDF',
+   'Saca las páginas que necesitas de un PDF a un archivo nuevo, escribiendo cuáles (1-3, 7, 10-). Gratis y sin subir el archivo.',
+   'Guarda solo las páginas que necesitas.', 'Envía solo el capítulo, la factura o la hoja firmada que hace falta, sin mandar el documento entero.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF',
+   opciones='<select id="modo" hidden><option value="juntas" selected>juntas</option></select><label id="rangosL" style="flex:1 1 240px">Páginas que quieres<input type="text" id="rangos" value="1-3" placeholder="Por ejemplo 1-3, 5, 8-"></label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Extraer páginas</button>',
+   pasos=[('Elige el PDF', 'Verás cuántas páginas tiene.'), ('Escribe las páginas', 'Por ejemplo «2, 5-7» o «10-» (de la 10 al final).'), ('Descarga', 'Un PDF nuevo solo con esas páginas.')],
+   faq=[('¿Puedo sacar cada página en un archivo aparte?', 'Sí, con «Dividir PDF», que también lo guarda todo en un ZIP.'), ('¿Pierde calidad?', 'No. Las páginas se copian tal cual, con su texto y sus enlaces.')]),
+ T('recortar-pdf', 'pdf', 'PDF', 'Recorte', 'Recortar PDF', 'pdf-recortar.js', 'Recortar PDF gratis: quita márgenes o deja solo una parte de la página', 'Recorta las páginas de un PDF',
+   'Quita márgenes, bandas negras de un escaneo o deja solo una parte de la página, marcándola con el ratón. Gratis y sin subir el archivo.',
+   'Quita márgenes o deja solo una zona.', 'Elimina los bordes negros de un escaneo, los márgenes enormes de un libro o deja solo el recibo dentro de la página.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF',
+   opciones='<label>Aplicar a<select id="alcance"><option value="todas">Todas las páginas</option><option value="esta">Solo esta página</option></select></label>',
+   extra='<div id="editor" hidden><div class="pagnav"><button class="mini" id="ant" type="button" aria-label="Página anterior">←</button><span id="pagN"></span><button class="mini" id="sig" type="button" aria-label="Página siguiente">→</button><small style="color:var(--gris)">{}</small></div><div class="vista" id="vista"></div></div>'.format('Arrastra para marcar lo que se queda'), botones='<button class="boton" id="convertir" type="button" disabled>Recortar y guardar</button>',
+   pasos=[('Abre el PDF', 'Se muestra la primera página.'), ('Marca la zona', 'Arrastra con el ratón o el dedo sobre lo que quieres conservar.'), ('Guarda', 'Se recortan todas las páginas o solo esa.')],
+   faq=[('¿Se pierde lo recortado?', 'Queda oculto en el PDF. Si lo que quieres es que desaparezca de verdad, por privacidad, usa «Censurar PDF».'), ('¿Baja la calidad?', 'No. No se vuelve a comprimir nada.')]),
+ T('editar-pdf', 'pdf', 'PDF', 'Editado', 'Editar PDF', 'pdf-editar.js', 'Editar PDF gratis: añade texto, imágenes y corrige sobre el documento', 'Edita un PDF',
+   'Escribe texto en cualquier parte de un PDF, añade imágenes o logos y tapa con blanco lo que quieras corregir. Gratis y sin subir el archivo.',
+   'Añade texto, imágenes y correcciones.', 'Rellena un documento que no tiene campos, pon tu logo, añade una fecha o corrige un dato tapándolo y escribiendo encima.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF',
+   opciones='<label>Añadir<select id="herramienta"><option value="texto">Texto</option><option value="blanco">Recuadro blanco (tapar)</option><option value="imagen">Imagen</option></select></label><label>Tamaño<select id="tamTexto"><option>9</option><option>11</option><option selected>12</option><option>14</option><option>18</option><option>24</option></select></label><label>Color<input type="color" id="colorTexto" value="#111111"></label><label>Imagen<input type="file" id="imagenEditar" accept="image/png,image/jpeg"></label>',
+   extra='<div id="editor" hidden><div class="pagnav"><button class="mini" id="ant" type="button" aria-label="Página anterior">←</button><span id="pagN"></span><button class="mini" id="sig" type="button" aria-label="Página siguiente">→</button><small style="color:var(--gris)">{}</small></div><div class="vista" id="vista"></div></div>'.format('Haz clic en la página para añadir'), botones='<button class="boton" id="convertir" type="button" disabled>Guardar PDF</button>',
+   pasos=[('Abre el PDF', 'Se muestra la página para editar.'), ('Añade', 'Elige texto, imagen o recuadro blanco y haz clic donde va. Arrastra para moverlo.'), ('Guarda', 'Los cambios quedan dentro del PDF.')],
+   faq=[('¿Puedo cambiar el texto que ya tiene el PDF?', 'Se tapa con un recuadro blanco y se escribe el nuevo encima. Editar el texto original letra a letra llegará con la versión de alta fidelidad.'), ('¿Sirve para firmar?', 'Para firmar, usa «Firmar PDF»: puedes dibujar tu firma o subir una foto de ella en papel.')]),
+ T('rellenar-formulario-pdf', 'pdf', 'Formulario', 'PDF', 'Formularios PDF', 'pdf-formulario.js', 'Rellenar formularios PDF gratis online, sin imprimir', 'Rellena un formulario PDF',
+   'Rellena los campos de un formulario PDF (solicitudes, matrículas, impresos oficiales) desde el navegador y guárdalo, sin imprimir ni subir el archivo.',
+   'Rellena los campos de un formulario.', 'Solicitudes, impresos de la administración o matrículas: escribe en cada campo, marca las casillas y guárdalo listo para enviar.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu formulario PDF', tipos='Un PDF con campos',
+   opciones='<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="fijar"> Fijar el formulario (que ya no se pueda cambiar)</label>',
+   extra='<div class="campos" id="campos" hidden></div>', botones='<button class="boton" id="convertir" type="button" disabled>Guardar PDF</button>',
+   pasos=[('Abre el formulario', 'Se listan todos sus campos.'), ('Rellena', 'Texto, casillas y listas, cada uno con su nombre.'), ('Guarda', 'Descarga el PDF relleno, editable o fijado.')],
+   faq=[('¿Y si mi PDF no tiene campos?', 'Usa «Editar PDF» para escribir encima en cualquier sitio.'), ('¿Qué es fijar el formulario?', 'Convierte las respuestas en parte de la página, para que nadie las pueda cambiar después.')]),
+ T('censurar-pdf', 'pdf', 'PDF', 'Censurado', 'Censurar PDF', 'pdf-censurar.js', 'Censurar PDF gratis: tapa datos personales de verdad', 'Censura datos de un PDF',
+   'Tapa nombres, DNI, correos, teléfonos o cuentas en un PDF de forma que desaparezcan del archivo, no solo que se vean negros. Gratis y sin subir el archivo.',
+   'Tapa datos personales de verdad.', 'Antes de enviar un contrato, una nómina o un informe, borra los datos que nadie más debe ver. Lo tapado deja de existir en el archivo.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF',
+   opciones='<label style="flex:1 1 260px">Buscar y tapar estas palabras<input type="text" id="palabras" placeholder="Por ejemplo: García, Calle Mayor"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="auto" checked> También DNI, NIE, correos, teléfonos e IBAN</label><button class="boton sec" id="buscarTapar" type="button">Buscar y tapar</button>',
+   extra='<div id="editor" hidden><div class="pagnav"><button class="mini" id="ant" type="button" aria-label="Página anterior">←</button><span id="pagN"></span><button class="mini" id="sig" type="button" aria-label="Página siguiente">→</button><small style="color:var(--gris)">{}</small></div><div class="vista" id="vista"></div></div>'.format('Arrastra para tapar a mano'), botones='<button class="boton" id="convertir" type="button" disabled>Censurar y guardar</button>',
+   pasos=[('Abre el PDF', 'Se muestra la primera página.'), ('Marca lo que se tapa', 'Busca palabras y datos automáticos, o arrastra sobre la página.'), ('Guarda', 'Las páginas censuradas se rehacen para que el texto de debajo desaparezca.')],
+   faq=[('¿Por qué no basta con un recuadro negro?', 'Porque el texto sigue debajo: se puede copiar o buscar. Aquí las páginas censuradas se vuelven imagen y el texto tapado deja de existir.'), ('¿Se pierde algo?', 'En las páginas censuradas el resto del texto ya no se puede seleccionar. Las páginas sin censura se quedan igual.')]),
+ T('comparar-pdf', 'pdf', 'PDF', 'Cambios', 'Comparar PDF', 'pdf-parrafos.js,pdf-comparar.js', 'Comparar dos PDF gratis: ve qué cambió entre versiones', 'Compara dos PDF',
+   'Compara dos versiones de un documento y ve, palabra a palabra, qué se añadió y qué se quitó. Gratis y sin subir los archivos.',
+   'Ve qué cambió entre dos versiones.', 'Revisa un contrato que te devolvieron, compara dos versiones de un trabajo o comprueba qué cambió en unas bases.',
+   acepta=PDF_ACEPTA, multiple=True, soltar='Suelta aquí los dos PDF', tipos='La versión anterior y la nueva', opciones='',
+   extra='<div class="dif" id="resultadoDif" hidden></div>', botones='<button class="boton" id="convertir" type="button" disabled>Comparar</button>',
+   pasos=[('Elige los dos PDF', 'Primero el anterior y después el nuevo.'), ('Compara', 'Se lee el texto de los dos.'), ('Revisa', 'En verde lo añadido y en rojo tachado lo que se quitó.')],
+   faq=[('¿Compara también imágenes?', 'No, compara el texto, que es donde suelen estar los cambios importantes.'), ('¿Funciona con escaneos?', 'Primero pásalos por «OCR PDF» para que tengan texto.')]),
+ T('ocr-pdf', 'pdf', 'Escaneo', 'Texto', 'OCR PDF', 'pdf-ocr.js', 'OCR PDF gratis: convierte un escaneo en texto que se puede buscar', 'Saca el texto de un escaneo (OCR)',
+   'Reconoce el texto de un PDF escaneado o una foto y crea un PDF donde puedes buscar, seleccionar y copiar, o un .txt. En español e inglés, sin subir el archivo.',
+   'Haz que un escaneo tenga texto.', 'Apuntes fotografiados, contratos escaneados o capturas: conviértelos en un PDF donde puedes buscar palabras y copiar el texto.',
+   acepta='application/pdf,.pdf,image/*', multiple=False, soltar='Suelta aquí tu escaneo', tipos='PDF escaneado o foto',
+   opciones='<label>Idioma del texto<select id="idioma"><option value="spa">Español</option><option value="eng">Inglés</option><option value="spa+eng">Español e inglés</option></select></label><label>Resultado<select id="salida"><option value="pdf">PDF con texto</option><option value="txt">Solo el texto (.txt)</option></select></label>',
+   botones='', pasos=[('Elige el escaneo', 'Un PDF escaneado o una foto de un documento.'), ('Se lee el texto', 'Página a página, en tu navegador. Puede tardar unos segundos por página.'), ('Descarga', 'Un PDF igual que el original pero con texto, o un .txt.')],
+   faq=[('¿Se sube mi documento?', 'No. El reconocimiento se hace en tu navegador. Solo se descarga una vez el programa de lectura, unos 5 MB.'), ('¿Qué tan bien lee?', 'Muy bien en texto impreso y fotos nítidas. La letra a mano se lee peor.')]),
+ T('reparar-pdf', 'pdf', 'PDF', 'Reparado', 'Reparar PDF', 'pdf-reparar.js', 'Reparar PDF dañado gratis: abre un PDF que da error', 'Repara un PDF dañado',
+   'Intenta recuperar un PDF que da error al abrirlo o está dañado: rehace su estructura y, si no se puede, rescata cada página. Gratis y sin subir el archivo.',
+   'Recupera un PDF que da error.', 'Una descarga cortada, un correo que dañó el adjunto o un PDF que tu programa no quiere abrir: prueba a rescatarlo.',
+   acepta='application/pdf,.pdf,*/*', multiple=False, soltar='Suelta aquí el PDF dañado', tipos='Un archivo PDF', opciones='', botones='',
+   pasos=[('Elige el PDF', 'El que da error al abrirlo.'), ('Se repara', 'Primero se rehace su estructura; si no basta, se rescata cada página.'), ('Descarga', 'Un PDF nuevo que se puede abrir.')],
+   faq=[('¿Siempre funciona?', 'No siempre: si al archivo le falta casi todo, no hay nada que rescatar. Pero arregla la mayoría de errores comunes.')]),
+ T('escanear-a-pdf', 'pdf', 'Fotos', 'PDF', 'Escanear a PDF', 'pdf-escanear.js', 'Escanear documentos a PDF con el móvil, gratis', 'Escanea documentos a PDF',
+   'Haz fotos de documentos con el móvil y conviértelas en un PDF limpio: papel blanco, letra nítida y sin sombras. Gratis y sin subir las fotos.',
+   'Fotos de documentos a un PDF limpio.', 'DNI, facturas, apuntes o recibos: hazles una foto y sale un PDF que parece escaneado, listo para enviar.',
+   acepta='image/*', multiple=True, soltar='Suelta aquí las fotos', tipos='Fotos JPG, PNG o HEIC',
+   opciones='<label>Acabado<select id="filtro"><option value="doc">Documento (papel blanco)</option><option value="bn">Blanco y negro</option><option value="color">Color original</option></select></label><label class="boton sec" style="cursor:pointer;flex-direction:row;align-items:center">📷 Hacer foto<input type="file" id="camara" accept="image/*" capture="environment" hidden></label>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Crear PDF</button>',
+   pasos=[('Haz las fotos', 'Con la cámara o eligiendo fotos que ya tienes, una por hoja.'), ('Elige el acabado', 'Documento quita las sombras y deja el papel blanco.'), ('Descarga', 'Un solo PDF con todas las hojas en tamaño A4.')],
+   faq=[('¿Cómo salen mejor?', 'Con buena luz, el papel entero en la foto y el móvil paralelo a la hoja.'), ('¿Puedo buscar el texto después?', 'Pásalo después por «OCR PDF» y tendrá texto que se puede buscar y copiar.')]),
+ T('pdf-a-powerpoint', 'pdf', 'PDF', 'PowerPoint', 'PDF a PowerPoint', 'pdf-ppt.js', 'Convertir PDF a PowerPoint gratis: cada página una diapositiva', 'Convierte PDF a PowerPoint',
+   'Pasa un PDF a una presentación de PowerPoint (.pptx): cada página se convierte en una diapositiva en alta resolución. Gratis y sin subir el archivo.',
+   'Cada página, una diapositiva.', 'Presenta un PDF en clase o en una reunión, o añádele diapositivas tuyas, sin rehacerlo desde cero.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF',
+   opciones='<label>Calidad<select id="calidad"><option value="1">Normal</option><option value="1.5" selected>Alta</option><option value="2">Máxima</option></select></label>', botones='',
+   pasos=[('Elige el PDF', 'Una presentación exportada, apuntes o un informe.'), ('Se crean las diapositivas', 'Una por página, del mismo tamaño que el PDF.'), ('Abre el .pptx', 'En PowerPoint, Google Slides o Keynote.')],
+   faq=[('¿Puedo editar el texto?', 'Cada diapositiva es la página como imagen, para que se vea exacta. Puedes añadir textos y diapositivas nuevas encima. La versión con texto editable llegará con la alta fidelidad.')]),
+ T('pdf-a-markdown', 'pdf', 'PDF', 'Markdown', 'PDF a Markdown', 'pdf-parrafos.js,pdf-md.js', 'Convertir PDF a Markdown gratis: texto limpio para Notion, Obsidian o IA', 'Convierte PDF a Markdown',
+   'Pasa el texto de un PDF a Markdown, con sus títulos, negritas y listas, para Notion, Obsidian, GitHub o para dárselo a una IA. Gratis y sin subir el archivo.',
+   'Texto limpio con títulos y listas.', 'Llévate el contenido de un PDF a tus notas, a una wiki o a un asistente de IA sin copiar y pegar página a página.',
+   acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un PDF con texto', opciones='',
+   extra='<textarea class="vistamd" id="vistaMd" rows="14" hidden aria-label="Resultado en Markdown"></textarea>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Descargar .md</button><button class="boton sec" id="copiar" type="button" disabled>Copiar</button>',
+   pasos=[('Elige el PDF', 'Uno con texto, no un escaneo.'), ('Revisa', 'Verás el resultado y lo puedes retocar.'), ('Llévatelo', 'Cópialo o descarga el archivo .md.')],
+   faq=[('¿Qué es Markdown?', 'Texto normal con marcas sencillas: # para títulos, ** para negritas y - para listas. Lo entienden Notion, Obsidian, GitHub y las IA.')]),
+ T('html-a-pdf', 'pdf', 'HTML', 'PDF', 'HTML a PDF', 'html-pdf.js', 'Convertir HTML a PDF gratis: pega el código o sube el archivo', 'Convierte HTML a PDF',
+   'Convierte código HTML o un archivo .html en un PDF con el motor de tu navegador: texto seleccionable y enlaces que funcionan. Gratis y sin subir nada.',
+   'Código o archivo HTML a PDF.', 'Para guardar un correo en HTML, una plantilla, un informe generado por un programa o una página que hiciste tú.',
+   acepta='.html,.htm,text/html', multiple=False, soltar='Suelta aquí un .html', tipos='Archivo .html o pega el código abajo',
+   opciones='<label>Tamaño<select id="tam"><option value="A4">A4</option><option value="letter">Carta</option><option value="A4 landscape">A4 horizontal</option></select></label><label>Márgenes<select id="margen"><option value="15mm">Normales</option><option value="8mm">Estrechos</option><option value="0">Sin márgenes</option></select></label>',
+   extra='<label class="area">Código HTML<textarea id="html" rows="8" placeholder="&lt;h1&gt;Hola&lt;/h1&gt;"></textarea></label>', botones='<button class="boton" id="convertir" type="button" disabled>Crear PDF</button>',
+   pasos=[('Pega el código', 'O suelta un archivo .html.'), ('Elige el tamaño', 'A4, carta u horizontal.'), ('Guarda como PDF', 'En la ventana de impresión, elige «Guardar como PDF».')],
+   faq=[('¿Puedo poner la dirección de una web?', 'Por ahora no: las webs no dejan que otra página las lea. Abre esa web y usa Imprimir y «Guardar como PDF» de tu navegador.')]),
+]
+
 HERR = [
  T('unir-pdf', 'pdf', 'PDF', 'PDF', 'Unir PDF', 'pdf-unir.js', 'Unir PDF gratis: junta varios PDF en uno sin subirlos', 'Une varios PDF en uno',
    'Junta dos o más archivos PDF en un solo documento, en el orden que elijas. Gratis, sin límite y sin subir tus archivos: todo pasa en tu navegador.',
@@ -187,7 +288,7 @@ PDF_EXTRA = [
    faq=[('¿Se ven las fórmulas?', 'Se ve el resultado de cada fórmula, tal como lo guardó Excel la última vez.'),
         ('¿Y los colores y gráficos?', 'Por ahora se pasan los datos en una tabla limpia, sin los colores de las celdas ni los gráficos.'),
         ('¿Qué pasa si la tabla es muy ancha?', 'Se reduce para que quepa en el ancho de la página. Para tablas muy anchas, usa la orientación horizontal.')]),
- T('pdf-a-word', 'pdf', 'PDF', 'Word', 'PDF a Word', 'pdf-word.js', 'Convertir PDF a Word gratis: pasa un PDF a .docx editable', 'Convierte PDF a Word',
+ T('pdf-a-word', 'pdf', 'PDF', 'Word', 'PDF a Word', 'pdf-parrafos.js,pdf-word.js', 'Convertir PDF a Word gratis: pasa un PDF a .docx editable', 'Convierte PDF a Word',
    'Pasa un PDF a un documento de Word (.docx) editable, con sus párrafos, títulos y negritas. Gratis y sin subir el archivo.',
    'Un PDF a .docx para editar el texto.', 'Para corregir o reutilizar el texto de un PDF sin tener que copiarlo a mano.',
    acepta=PDF_ACEPTA, multiple=False, soltar='Suelta aquí tu PDF', tipos='Un archivo PDF con texto', opciones='', botones='',
@@ -338,6 +439,30 @@ FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel
 ICONO = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>'
 
 
+_i = [h['slug'] for h in HERR].index('firmar-pdf') + 1
+HERR[_i:_i] = PDF_NUEVAS
+
+GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf', 'dividir-pdf', 'eliminar-paginas-pdf', 'extraer-paginas-pdf', 'organizar-pdf', 'escanear-a-pdf']),
+                  ('Optimizar', 'Menos peso, reparar y leer escaneos', ['comprimir-pdf', 'reparar-pdf', 'ocr-pdf']),
+                  ('Convertir a PDF', 'De Word, Excel, fotos o HTML a PDF', ['word-a-pdf', 'excel-a-pdf', 'jpg-a-pdf', 'html-a-pdf']),
+                  ('Convertir desde PDF', 'De PDF a Word, PowerPoint, fotos o texto', ['pdf-a-word', 'pdf-a-powerpoint', 'pdf-a-jpg', 'pdf-a-markdown']),
+                  ('Editar', 'Escribir, girar, recortar y numerar', ['editar-pdf', 'rellenar-formulario-pdf', 'rotar-pdf', 'recortar-pdf', 'numerar-paginas-pdf', 'marca-de-agua-pdf']),
+                  ('Firmar y proteger', 'Firmas, datos personales y versiones', ['firmar-pdf', 'censurar-pdf', 'comparar-pdf'])]}
+
+
+HS = {h['slug']: h for h in HERR}
+
+
+def grupos_de(cat):
+    if cat in GRUPOS: return [(n, d, [HS[x] for x in l]) for n, d, l in GRUPOS[cat]]
+    c = CAT[cat]; return [(c[1], c[2], [h for h in HERR if h['cat'] == cat])]
+
+
+def grupo_de(h):
+    for n, d, l in grupos_de(h['cat']):
+        if h in l: return n, l
+
+
 def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 def foto(fid, w=1600): return f'{U}{fid}?auto=format&fit=crop&w={w}&q=70'
 
@@ -353,20 +478,27 @@ def cabeza(titulo, desc, ruta, raiz, extra='', clase=''):
 
 
 def menu(raiz, actual=None):
-    s = f'<header class="cab"><div class="envoltura"><a class="marca" href="{raiz}">Conversor <b>AURZANE</b></a><nav class="nav" aria-label="Herramientas">'
+    s = f'<header class="cab"><div class="envoltura"><a class="marca" href="{raiz}"><img src="{raiz}assets/icono.svg" alt="" width="34" height="34">Conversor <b>AURZANE</b></a><nav class="nav" aria-label="Herramientas">'
     for c in CATS:
-        hs = [h for h in HERR if h['cat'] == c[0]]
         cur = ' aria-current="true"' if actual and actual['cat'] == c[0] else ''
-        s += (f'<div class="menu cat-{c[0]}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja">' +
-              ''.join(f'<a href="{raiz}{h["slug"]}/"' + (' aria-current="page"' if actual is h else '') + f'>{h["nav"]}</a>' for h in hs) + '</div></div>')
-    return s + '</nav><button class="instalar" id="instalar" type="button" hidden>Instalar app</button></div></header>'
+        gs = grupos_de(c[0]); mega = len(gs) > 1
+        enl = lambda h: f'<a href="{raiz}{h["slug"]}/"' + (' aria-current="page"' if actual is h else '') + f'>{h["nav"]}</a>'
+        cuerpo = (''.join(f'<div class="col"><h5>{n}</h5>' + ''.join(enl(h) for h in l) + '</div>' for n, d, l in gs) if mega else ''.join(enl(h) for h in gs[0][2]))
+        s += f'<div class="menu cat-{c[0]}{" mega" if mega else ""}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja">{cuerpo}</div></div>'
+    return s + '</nav><button class="instalar" id="instalar" type="button" data-instalar hidden>Instalar app</button></div></header>'
 
 
 def pie(raiz):
-    s = f'<footer class="pie"><div class="envoltura"><div><span class="marca">Conversor <b>AURZANE</b></span><p style="margin:10px 0 0">Conversores gratis que funcionan en tu navegador. Tus archivos no salen de tu dispositivo.</p><p style="margin:8px 0 0">Un proyecto de <a href="https://aurzane.com/" style="display:inline">AURZANE</a>, {ANIO}</p></div>'
-    for c in CATS:
-        s += f'<div><h4>{c[1]}</h4>' + ''.join(f'<a href="{raiz}{h["slug"]}/">{h["nav"]}</a>' for h in HERR if h['cat'] == c[0]) + ('<a href="' + raiz + 'privacidad/">Privacidad</a>' if c[0] == 'txt' else '') + '</div>'
-    return s + '</div></footer>'
+    pop = ['unir-pdf', 'comprimir-pdf', 'word-a-pdf', 'pdf-a-word', 'jpg-a-pdf', 'heic-a-jpg', 'mp4-a-mp3', 'conversor-de-monedas']
+    s = (f'<footer class="pie"><div class="envoltura"><div class="pie-marca"><span class="marca"><img src="{raiz}assets/icono.svg" alt="" width="30" height="30">Conversor <b>AURZANE</b></span>'
+         '<p>Conversores gratis que funcionan en tu navegador. Tus archivos no salen de tu dispositivo.</p>'
+         '<button class="instalar" type="button" data-instalar hidden>Instalar la app</button></div>'
+         '<div><h4>Más usadas</h4>' + ''.join(f'<a href="{raiz}{x}/">{HS[x]["nav"]}</a>' for x in pop) + '</div>'
+         '<div><h4>Categorías</h4>' + ''.join(f'<a href="{raiz}#{c[0]}">{c[1]}</a>' for c in CATS) + f'<a href="{raiz}#herramientas">Todas las herramientas</a></div>'
+         '<div><h4>Legal</h4>' + f'<a href="{raiz}privacidad/">Privacidad</a><a href="{raiz}privacidad/#cookies">Cookies</a><a href="https://aurzane.com/aviso-legal.html">Aviso legal</a></div>'
+         '<div><h4>AURZANE</h4><a href="https://aurzane.com/">Inicio de AURZANE</a><a href="https://live.aurzane.com/">Calculadoras</a><a href="https://mind.aurzane.com/">MIND</a><a href="https://aurzane.com/contacto.html">Contacto</a></div>'
+         f'</div><div class="envoltura pie-bajo"><span>© {ANIO} Conversor AURZANE · Un proyecto de AURZANE</span><span>{len(HERR)} herramientas gratis, sin registro</span></div></footer>')
+    return s
 
 
 def tarjeta(h, raiz):
@@ -385,7 +517,7 @@ def herramienta(h):
     s = cabeza(h['titulo'], h['desc'], h['slug'] + '/', raiz, ld, f' class="cat-{h["cat"]}"{modo}') + menu(raiz, h)
     priv = 'Sin enviar nada' if h.get('campo') or h.get('tipo') in ('medida', 'texto') else 'Tus archivos no salen de tu dispositivo'
     s += (f'<main id="contenido"><section class="hero compacto" style="background-image:url(\'{foto(c[3])}\')"><div class="envoltura"><div>'
-          f'<p class="migas"><a href="{raiz}">Conversor AURZANE</a> / {c[1]}</p><h1>{h["h1"]}</h1><p class="sub">{h["sub"]}</p>'
+          f'<p class="migas"><a href="{raiz}">Conversor AURZANE</a> / <a href="{raiz}#{h["cat"]}">{c[1]}</a>' + (f' / {grupo_de(h)[0]}' if len(grupos_de(h['cat'])) > 1 else '') + f'</p><h1>{h["h1"]}</h1><p class="sub">{h["sub"]}</p>'
           f'<div class="chips"><span class="chip ok">{priv}</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div></div>'
           '<ol class="pasos-mini" aria-label="Cómo funciona">' + ''.join(f'<li><div><b>{p}</b><span>{q}</span></div></li>' for p, q in h['pasos']) + '</ol>'
           f'</div><span class="credito">Foto: {c[4]} / Unsplash</span></section><section class="trabajo"><div class="envoltura">')
@@ -442,17 +574,17 @@ def herramienta(h):
         gal = '<div class="galeria" id="galeria"></div>' if h.get('galeria') else ''
         s += (f'<div class="zona"><div class="soltar" id="soltar" role="button" tabindex="0" aria-label="{h["soltar"]} o pulsa para elegir"><span class="ico">{ICONO}</span>'
               f'<b>{h["soltar"]}</b><small>o pulsa para elegir · {h["tipos"]}</small></div><input type="file" id="archivo" accept="{h["acepta"]}"{mult} hidden>'
-              f'<div class="opciones">{h["opciones"]}</div><ul class="lista" id="lista"></ul>{gal}<div class="barra"><i id="barra"></i></div>'
+              f'<div class="opciones">{h["opciones"]}</div><ul class="lista" id="lista"></ul>{gal}{h.get("extra","")}<div class="barra"><i id="barra"></i></div>'
               f'<p class="estado" id="estado" role="status"></p><div class="acciones">{h["botones"]}</div></div>')
     s += '</div></section>'
-    mismas = [o for o in HERR if o['cat'] == h['cat'] and o is not h]
-    rel = '<div class="relacionadas"><h3>Más herramientas de ' + c[1] + '</h3>' + ''.join(f'<a href="{raiz}{o["slug"]}/"><span>{o["de"]}</span>{o["nav"]}</a>' for o in mismas[:8]) + '</div>'
+    gn, gl = grupo_de(h); mismas = [o for o in gl if o is not h] + [o for o in HERR if o['cat'] == h['cat'] and o not in gl]
+    rel = '<div class="relacionadas"><h3>Más herramientas de ' + (gn if gn != c[1] else c[1]) + '</h3>' + ''.join(f'<a href="{raiz}{o["slug"]}/"><span>{o["de"]}</span>{o["nav"]}</a>' for o in mismas[:8]) + '</div>'
     s += ('<section class="bloque"><div class="envoltura info"><div><h2>Preguntas frecuentes</h2>' + ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in h['faq']) +
           '</div><div class="lateral">' + rel + ('<aside class="nota"><h3>Todo pasa en tu navegador</h3><p>Lo que escribes no se envía a ningún servidor: el cálculo se hace al momento en tu dispositivo, también sin conexión una vez abierta la página.</p>'
           '<p>Tus favoritos y tus últimas conversiones se guardan solo en este navegador. Puedes borrarlos cuando quieras desde los ajustes del navegador.</p></aside>' if h.get('tipo') in ('medida', 'texto') or h.get('campo') else
           '<aside class="nota"><h3>Por qué es privado</h3><p>La mayoría de conversores suben tu archivo a sus servidores, lo procesan allí y te lo devuelven. Aquí no: el trabajo lo hace tu propio navegador.</p>'
           '<p>Así es más rápido, funciona con archivos grandes aunque tu conexión sea lenta y nadie más ve tus documentos.</p></aside>') + '</div></div></section></main>')
-    s += pie(raiz) + f'<script src="{raiz}assets/comun.js?v={V}"></script><script src="{raiz}assets/{h["js"]}?v={V}"></script><script src="{raiz}assets/idiomas.js?v={V}" defer></script></body></html>'
+    s += pie(raiz) + f'<script src="{raiz}assets/comun.js?v={V}"></script>' + ''.join(f'<script src="{raiz}assets/{j}?v={V}"></script>' for j in h["js"].split(',')) + f'<script src="{raiz}assets/idiomas.js?v={V}" defer></script></body></html>'
     return s
 
 
@@ -473,15 +605,21 @@ def portada():
           '<label class="buscar"><span class="salto">Buscar herramienta</span><input type="search" id="buscar" placeholder="¿Qué quieres hacer? Por ejemplo: unir PDF, kilos a libras…" autocomplete="off"></label>'
           '<div class="chips"><span class="chip ok">Tus archivos no salen de tu dispositivo</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div></div>'
           f'<div class="zona"><div class="soltar" id="soltar" role="button" tabindex="0" aria-label="Suelta un archivo o pulsa para elegir"><span class="ico">{ICONO}</span><b>Suelta aquí cualquier archivo</b>'
-          '<small>PDF, fotos o vídeos: te proponemos qué hacer</small></div><input type="file" id="archivo" multiple hidden><p class="estado" id="estado" role="status"></p></div>'
+          '<small>PDF, Word, Excel, fotos o vídeos: te proponemos qué hacer</small></div><input type="file" id="archivo" multiple hidden><p class="estado" id="estado" role="status"></p></div>'
           f'</div><span class="credito">Foto: {HERO[1]} / Unsplash</span></section>'
           '<section class="bloque" id="herramientas"><div class="envoltura"><p class="sinres" id="sinres" hidden>No hay ninguna herramienta con esas palabras. Prueba con «PDF», «foto» o «kilos».</p>')
+    fila = lambda h: (f'<a class="pieza" href="{h["slug"]}/" data-q="{esc((h["nav"] + " " + h["h1"] + " " + h["corta"] + " " + h["de"] + " " + h["a"]).lower())}">'
+                      f'<span class="fmt"><span>{h["de"]}</span><span>{h["a"]}</span></span><span class="txt"><b>{h["nav"]}</b><small>{h["corta"]}</small></span></a>')
+    otras = ''
     for c in CATS:
-        hs = [h for h in HERR if h['cat'] == c[0]]
-        s += (f'<div class="grupo cat-{c[0]}"><div class="grupo-cab"><span class="foto" style="background-image:url(\'{foto(c[3], 200)}\')" role="img" aria-label="Foto: {c[4]} / Unsplash"></span>'
-              f'<div><h2>{c[1]}</h2><p>{c[5]}</p></div><span class="n">{len(hs)} herramientas</span></div><div class="mosaico">'
-              + ''.join(f'<a class="pieza" href="{h["slug"]}/" data-q="{esc((h["nav"] + " " + h["h1"] + " " + h["corta"] + " " + h["de"] + " " + h["a"]).lower())}"><span class="fmt"><span>{h["de"]}</span>a<span>{h["a"]}</span></span><b>{h["nav"]}</b><small>{h["corta"]}</small></a>' for h in hs)
-              + '</div></div>')
+        gs = grupos_de(c[0]); n = sum(len(l) for _, _, l in gs)
+        cab = (f'<div class="grupo-cab"><span class="foto" style="background-image:url(\'{foto(c[3], 200)}\')" role="img" aria-label="Foto: {c[4]} / Unsplash"></span>'
+               f'<div><h2>{c[1]}</h2><p>{c[5]}</p></div><span class="n">{n} herramientas</span></div>')
+        if len(gs) > 1:
+            s += (f'<div class="grupo cat-{c[0]}" id="{c[0]}">{cab}<div class="paneles">' + ''.join(f'<div class="panel"><h3>{gn}</h3><p>{gd}</p>' + ''.join(fila(h) for h in l) + '</div>' for gn, gd, l in gs) + '</div></div>')
+        else:
+            otras += f'<div class="grupo panel solo cat-{c[0]}" id="{c[0]}">{cab}' + ''.join(fila(h) for h in gs[0][2]) + '</div>'
+    s += f'<div class="otras">{otras}</div>'
     s += ('</div></section><section class="bloque verde"><div class="envoltura"><div class="info" style="align-items:center"><div><h2 style="color:var(--crema)">Por qué usar este conversor</h2><div class="ventajas" style="grid-template-columns:1fr">'
           '<div class="ventaja cat-av"><h3>Privado de verdad</h3><p>Tus archivos no se suben. Sirve para documentos personales, fotos familiares o contratos sin miedo a que acaben en un servidor ajeno.</p></div>'
           '<div class="ventaja cat-img"><h3>Sin límites ni esperas</h3><p>Ni número máximo de archivos, ni tamaño máximo, ni cola. Tampoco hay que esperar a que se suba un vídeo de 500 MB.</p></div>'
@@ -530,7 +668,7 @@ escribir('manifest.webmanifest', json.dumps({'name': 'Conversor AURZANE', 'short
               {'src': '/assets/icono-512-mask.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}, {'src': '/assets/icono.svg', 'sizes': 'any', 'type': 'image/svg+xml'}],
     'shortcuts': [{'name': h['nav'], 'url': '/' + h['slug'] + '/'} for h in HERR if h['slug'] in ('unir-pdf', 'comprimir-pdf', 'word-a-pdf', 'jpg-a-pdf')],
     'file_handlers': [{'action': '/', 'accept': {'application/pdf': ['.pdf'], 'image/*': ['.jpg', '.jpeg', '.png', '.heic', '.webp']}}]}, ensure_ascii=False, indent=1))
-archivos = ['/', '/privacidad/', '/404.html', '/datos/monedas.json'] + ['/' + h['slug'] + '/' for h in HERR] + ['/assets/' + f for f in sorted(os.listdir(os.path.join(R, 'assets')))] + ['/vendor/' + f for f in sorted(os.listdir(os.path.join(R, 'vendor')))]
+archivos = ['/', '/privacidad/', '/404.html', '/datos/monedas.json'] + ['/' + h['slug'] + '/' for h in HERR] + ['/assets/' + f for f in sorted(os.listdir(os.path.join(R, 'assets'))) if f != 'sw-base.js'] + ['/vendor/' + f for f in sorted(os.listdir(os.path.join(R, 'vendor'))) if os.path.isfile(os.path.join(R, 'vendor', f))]
 escribir('sw.js', '/* Conversor AURZANE: guarda la web en el dispositivo para que funcione sin conexión y se pueda instalar como app */\n'
   f"const VERSION = 'cv-{V}-{hoy}', BASICOS = {json.dumps(archivos)};\n" + open(os.path.join(R, 'assets', 'sw-base.js')).read())
 escribir('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')

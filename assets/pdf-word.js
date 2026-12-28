@@ -7,32 +7,10 @@
     const lib = await CV.pdfjs(), pdf = await lib.getDocument({ data: await f.arrayBuffer() }).promise; let cuerpo = '', total = 0;
     for (let p = 1; p <= pdf.numPages; p++) {
       CV.estado(est, 'Leyendo página ' + p + ' de ' + pdf.numPages + '…'); $('barra').style.width = (p / pdf.numPages * 90) + '%';
-      const pag = await pdf.getPage(p), tc = await pag.getTextContent(), vw = pag.getViewport({ scale: 1 }).width;
-      const it = tc.items.filter(function (i) { return i.str !== undefined; }).map(function (i) { return { s: i.str, x: i.transform[4], y: i.transform[5], h: Math.hypot(i.transform[2], i.transform[3]) || i.height, w: i.width, b: /bold|black|heavy|semibold/i.test((tc.styles[i.fontName] || {}).fontFamily + ' ' + i.fontName), fin: i.hasEOL }; });
-      // líneas: mismo y (con tolerancia), ordenadas de arriba abajo y de izquierda a derecha
-      const lineas = []; it.sort(function (a, b) { return b.y - a.y || a.x - b.x; });
-      it.forEach(function (i) { if (!i.s.trim() && !i.fin) { const u = lineas[lineas.length - 1]; if (u) u.t.push(i); return; } const u = lineas[lineas.length - 1]; if (u && Math.abs(u.y - i.y) < Math.max(2, i.h * .4)) u.t.push(i); else lineas.push({ y: i.y, h: i.h, t: [i] }); });
-      lineas.forEach(function (l) { l.t.sort(function (a, b) { return a.x - b.x; }); l.h = Math.max(...l.t.map(function (i) { return i.h || 0; })); l.x = l.t[0].x; l.fin = l.t[l.t.length - 1].x + l.t[l.t.length - 1].w; });
-      const tams = lineas.map(function (l) { return Math.round(l.h); }).sort(function (a, b) { return a - b; }), normal = tams[Math.floor(tams.length / 2)] || 11;
-      // párrafos: se juntan líneas seguidas con el mismo tamaño y poca separación
-      const pars = [];
-      lineas.forEach(function (l, k) {
-        const prev = lineas[k - 1], u = pars[pars.length - 1], salto = prev ? prev.y - l.y : 0;
-        const sigue = u && prev && Math.abs(prev.h - l.h) < 1 && salto < l.h * 1.75 && !(prev.fin < vw * .6 && /[.:!?]$/.test(prev.t.map(function (i) { return i.s; }).join('').trim()));
-        if (sigue) u.l.push(l); else pars.push({ l: [l], h: l.h, centro: Math.abs((l.x + l.fin) / 2 - vw / 2) < vw * .05 && l.fin - l.x < vw * .6 });
-      });
+      const pars = await CV.parrafosPagina(await pdf.getPage(p));
       pars.forEach(function (pa) {
-        const titulo = pa.h > normal * 1.25, runs = [];
-        pa.l.forEach(function (l, k) {
-          l.t.forEach(function (i, j) {
-            let s = i.s; const ant = l.t[j - 1]; if (ant && i.x - (ant.x + ant.w) > i.h * .2 && !/\s$/.test(ant.s) && !/^\s/.test(s)) s = ' ' + s;
-            const u = runs[runs.length - 1]; if (u && u.b === i.b) u.t += s; else runs.push({ t: s, b: i.b });
-          });
-          if (k < pa.l.length - 1) { const u = runs[runs.length - 1]; if (/-$/.test(u.t)) u.t = u.t.slice(0, -1); else u.t += ' '; }
-        });
-        const texto = runs.map(function (r) { return r.t; }).join('').trim(); if (!texto) return; total++;
-        const estilo = titulo ? '<w:pStyle w:val="' + (pa.h > normal * 1.7 ? 'Ttulo1' : 'Ttulo2') + '"/>' : '';
-        cuerpo += '<w:p><w:pPr>' + estilo + (pa.centro ? '<w:jc w:val="center"/>' : '') + '</w:pPr>' + runs.map(function (r) { return '<w:r><w:rPr>' + (r.b && !titulo ? '<w:b/>' : '') + (titulo ? '' : '<w:sz w:val="' + Math.round(Math.min(Math.max(pa.h, 8), 28) * 2) + '"/>') + '</w:rPr><w:t xml:space="preserve">' + xml(r.t) + '</w:t></w:r>'; }).join('') + '</w:p>';
+        total++; const titulo = pa.nivel > 0, estilo = titulo ? '<w:pStyle w:val="' + (pa.nivel === 1 ? 'Ttulo1' : 'Ttulo2') + '"/>' : '';
+        cuerpo += '<w:p><w:pPr>' + estilo + (pa.centro ? '<w:jc w:val="center"/>' : '') + '</w:pPr>' + pa.runs.map(function (r) { return '<w:r><w:rPr>' + (r.b && !titulo ? '<w:b/>' : '') + (titulo ? '' : '<w:sz w:val="' + Math.round(Math.min(Math.max(pa.h, 8), 28) * 2) + '"/>') + '</w:rPr><w:t xml:space="preserve">' + xml(r.t) + '</w:t></w:r>'; }).join('') + '</w:p>';
       });
       if (p < pdf.numPages) cuerpo += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
     }
