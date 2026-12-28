@@ -48,5 +48,30 @@
       });
     })['catch'](function () { return null; });
   };
+  /* PDF: pdf-lib para crear y editar, pdf.js para dibujar las páginas */
+  C.pdflib = function () { return C.cargar(C.raiz + 'vendor/pdf-lib.min.js'); };
+  C.pdfjs = function () {
+    return C.cargar(C.raiz + 'vendor/pdf.min.js').then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = C.raiz + 'vendor/pdf.worker.min.js'; return pdfjsLib; });
+  };
+  C.esPdf = function (f) { return f.type === 'application/pdf' || /\.pdf$/i.test(f.name); };
+  C.zip = function (archivos, nombre) {   // archivos: [{n, b}]
+    return C.cargar(C.raiz + 'vendor/jszip.min.js').then(function () { var z = new JSZip(); archivos.forEach(function (a) { z.file(a.n, a.b); }); return z.generateAsync({ type: 'blob' }); })
+      .then(function (b) { C.bajar(b, nombre); });
+  };
+  /* dibuja una página de un PDF de pdf.js en un lienzo, a la escala pedida */
+  C.dibujar = function (pag, escala, rot) {
+    var vp = pag.getViewport({ scale: escala, rotation: ((pag.rotate || 0) + (rot || 0)) % 360 }), c = document.createElement('canvas');
+    c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    return pag.render({ canvasContext: x, viewport: vp }).promise.then(function () { return c; });
+  };
+  C.aBlob = function (c, tipo, q) { return new Promise(function (ok) { c.toBlob(ok, tipo, q); }); };
+  /* menús de la cabecera: también se abren tocando (móvil) y se cierran con Escape */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.menu>button');
+    [].forEach.call(document.querySelectorAll('.menu.abierto'), function (m) { if (!b || m !== b.parentNode) { m.classList.remove('abierto'); m.firstElementChild.setAttribute('aria-expanded', 'false'); } });
+    if (b) { var m = b.parentNode, ab = m.classList.toggle('abierto'); b.setAttribute('aria-expanded', ab); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') [].forEach.call(document.querySelectorAll('.menu.abierto'), function (m) { m.classList.remove('abierto'); }); });
   C.estado = function (el, txt, error) { el.textContent = txt; el.classList.toggle('error', !!error); };
 })();
