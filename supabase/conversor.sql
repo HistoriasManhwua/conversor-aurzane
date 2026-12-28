@@ -1,5 +1,5 @@
--- Conversor AURZANE: tablas de cuentas (mismo proyecto de Supabase que AURZANE, así la misma cuenta vale para las dos webs).
--- Todo lleva el prefijo conversor_ para no mezclarse con las tablas de AURZANE. Se puede ejecutar varias veces sin romper nada.
+-- Conversor AURZANE: tablas de cuentas, en su propio proyecto de Supabase (Conversoraurzane, UE), separado de AURZANE.
+-- Todo lleva el prefijo conversor_. Se puede ejecutar varias veces sin romper nada.
 -- Los archivos NUNCA se guardan: solo qué herramienta se usó, cuándo y un detalle corto sin nombres de archivo.
 
 -- 1) Perfil del Conversor: plan (gratis o pro, para el cobro futuro, separado de AURZANE) y preferencias
@@ -79,7 +79,7 @@ end $$;
 drop trigger if exists conversor_historial_recortar on public.conversor_historial;
 create trigger conversor_historial_recortar after insert on public.conversor_historial for each row execute function public.conversor_recortar_historial();
 
--- Borra todos los datos del Conversor de la persona (su cuenta de AURZANE sigue existiendo)
+-- Borra los datos del Conversor de la persona (favoritas, historial y preferencias)
 create or replace function public.conversor_borrar_mis_datos()
 returns void language plpgsql security definer set search_path = public as $$
 begin

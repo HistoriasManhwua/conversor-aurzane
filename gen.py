@@ -745,19 +745,42 @@ def menu(raiz, actual=None):
         enl = lambda h: f'<a href="{raiz}{h["slug"]}/"' + (' aria-current="page"' if actual is h else '') + f'>{h["nav"]}</a>'
         cuerpo = (''.join(f'<div class="col"><h5>{n}</h5>' + ''.join(enl(h) for h in l) + '</div>' for n, d, l in gs) if mega else ''.join(enl(h) for h in gs[0][2]))
         s += f'<div class="menu cat-{c[0]}{" mega" if mega else ""}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja"' + (f' style="--cols:{len(gs)}"' if mega else '') + f'>{cuerpo}</div></div>'
-    return s + '</nav><button class="instalar" id="instalar" type="button" data-instalar hidden>Instalar app</button><a class="entrar" id="entrar" href="{raiz}cuenta/">Entrar</a></div></header>'
+    return s + '</nav><a class="entrar" id="entrar" href="{raiz}cuenta/">Entrar</a></div></header>'
+
+
+REDES_SOCIALES = [   # Rellena el enlace de cada perfil: los que estén vacíos no se muestran
+    ('Instagram', '', '#C13584'), ('TikTok', '', '#111111'), ('YouTube', 'https://www.youtube.com/channel/UCVt-98jePhAj4QreHyuumBQ', '#E62117'),
+    ('Facebook', '', '#1877F2'), ('X', '', '#111111'), ('LinkedIn', '', '#0A66C2')]
+
+
+def bloque_app():
+    ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    pc, mv = ic('M3 4h18v12H3zM8 20h8M12 16v4'), ic('M7 2h10v20H7zM11 18h2')
+    plataformas = [('windows', pc, 'Windows', 'Ordenador', 'Abre esta web con Chrome o Edge y pulsa «Instalar». Queda en el menú Inicio y en el escritorio, y funciona sin conexión.'),
+                   ('mac', pc, 'Mac', 'Ordenador', 'Con Chrome o Edge: pulsa «Instalar». Con Safari: menú Archivo, «Añadir al Dock».'),
+                   ('android', mv, 'Android', 'Móvil y tablet', 'Con Chrome: pulsa «Instalar», o menú ⋮ y «Añadir a pantalla de inicio».'),
+                   ('iphone', mv, 'iPhone y iPad', 'Móvil y tablet', 'Con Safari: botón Compartir y «Añadir a pantalla de inicio».')]
+    return ('<div class="app-bloque"><div class="app-txt"><h4>Llévatelo como app</h4><p>Gratis, sin tiendas y sin anuncios. Funciona también sin conexión.</p></div><div class="app-botones">'
+            + ''.join(f'<details class="app-plat" data-plat="{k}"><summary>{i}<span><small>{sub}</small><b>{n}</b></span></summary><div><p>{t}</p><button class="boton" type="button" data-instalar hidden>Instalar ahora</button></div></details>' for k, i, n, sub, t in plataformas)
+            + '</div></div>')
+
+
+def bloque_redes():
+    activas = [r for r in REDES_SOCIALES if r[1]]
+    if not activas: return ''
+    return ('<div class="redes-pie"><span>Síguenos</span>' + ''.join(f'<a href="{u}" target="_blank" rel="noopener" style="--red:{c}" aria-label="{n} de AURZANE"><i></i>{n}</a>' for n, u, c in activas) + '</div>')
 
 
 def pie(raiz):
     pop = ['unir-pdf', 'comprimir-pdf', 'word-a-pdf', 'pdf-a-word', 'jpg-a-pdf', 'heic-a-jpg', 'mp4-a-mp3', 'conversor-de-monedas']
     s = (f'<footer class="pie"><div class="envoltura"><div class="pie-marca"><span class="marca"><img src="{raiz}assets/icono.svg" alt="" width="30" height="30">Conversor <b>AURZANE</b></span>'
          '<p>Conversores gratis que funcionan en tu navegador. Tus archivos no salen de tu dispositivo.</p>'
-         '<button class="instalar" type="button" data-instalar hidden>Instalar la app</button></div>'
+         '</div>'
          '<div><h4>Más usadas</h4>' + ''.join(f'<a href="{raiz}{x}/">{HS[x]["nav"]}</a>' for x in pop) + '</div>'
          '<div><h4>Categorías</h4>' + ''.join(f'<a href="{raiz}#{c[0]}">{c[1]}</a>' for c in CATS) + f'<a href="{raiz}#herramientas">Todas las herramientas</a></div>'
          '<div><h4>Legal</h4>' + f'<a href="{raiz}privacidad/">Privacidad</a><a href="{raiz}privacidad/#cookies">Cookies</a><a href="{raiz}terminos/">Términos de uso</a><a href="{raiz}aviso-legal/">Aviso legal</a><a href="{raiz}cuenta/">Mi espacio</a></div>'
          '<div><h4>AURZANE</h4><a href="https://aurzane.com/">Inicio de AURZANE</a><a href="https://live.aurzane.com/">Calculadoras</a><a href="https://mind.aurzane.com/">MIND</a><a href="https://aurzane.com/contacto.html">Contacto</a></div>'
-         f'</div><div class="envoltura pie-bajo"><span>© {ANIO} Conversor AURZANE · Un proyecto de AURZANE</span><span>{redondo(len(HERR))} herramientas gratis, sin registro</span></div></footer>')
+         f'</div><div class="envoltura pie-app">{bloque_app()}</div><div class="envoltura pie-bajo">{bloque_redes()}<span>© {ANIO} Conversor AURZANE · Un proyecto de AURZANE</span><span>{redondo(len(HERR))} herramientas gratis, sin registro</span></div></footer>')
     return s
 
 
@@ -923,9 +946,9 @@ def privacidad():
          '<h2>Responsable</h2>' + TITULAR +
          '<h2>Tus archivos</h2><p>Las conversiones se hacen en tu navegador. Los archivos que eliges no se envían a ningún servidor: ni al nuestro ni al de terceros. Cuando cierras la página, desaparecen. Si sueltas un archivo en la portada, se guarda un momento en el almacenamiento de tu propio navegador para abrirlo en la herramienta adecuada, y se borra en cuanto esa herramienta lo recoge.</p>'
          '<p>Hay dos excepciones, que la propia herramienta avisa: el <b>dictado por voz</b> usa el reconocimiento de voz de tu navegador (Google en Chrome, Apple en Safari), y las funciones de «alta fidelidad» que lleguen más adelante subirán el archivo a nuestro servidor solo para convertirlo y lo borrarán al momento.</p>'
-         '<h2>Si creas una cuenta</h2><p>La cuenta es la misma que la de AURZANE (si ya tienes una, sirve). Guardamos:</p><ul><li>Tu correo, tu nombre si lo das y la fecha de alta, para que puedas entrar.</li><li>Tus herramientas favoritas y tus preferencias.</li><li>Tu historial de uso: qué herramienta usaste, cuándo, y el tipo y peso del resultado. <b>Nunca el archivo ni su nombre.</b> Se guardan como mucho las 300 últimas entradas y puedes desactivarlo o borrarlo cuando quieras.</li><li>Tu plan (gratis o, en el futuro, Pro).</li></ul>'
+         '<h2>Si creas una cuenta</h2><p>La cuenta es opcional. Puedes crearla con tu correo o entrar con tu cuenta de Google. Guardamos:</p><ul><li>Tu correo, tu nombre si lo das y la fecha de alta, para que puedas entrar.</li><li>Tus herramientas favoritas y tus preferencias.</li><li>Tu historial de uso: qué herramienta usaste, cuándo, y el tipo y peso del resultado. <b>Nunca el archivo ni su nombre.</b> Se guardan como mucho las 300 últimas entradas y puedes desactivarlo o borrarlo cuando quieras.</li><li>Tu plan (gratis o, en el futuro, Pro).</li></ul>'
          '<p>Base legal: el contrato de uso del servicio que aceptas al crear la cuenta (art. 6.1.b del RGPD). Conservamos los datos mientras tengas la cuenta; desde «Mi espacio» puedes borrar en cualquier momento todos tus datos del Conversor.</p>'
-         '<p>Las cuentas se gestionan con <b>Supabase</b> (Supabase Inc.), que actúa como encargado del tratamiento con garantías del RGPD (cláusulas contractuales tipo). No vendemos ni cedemos tus datos a nadie.</p>'
+         '<p>Las cuentas se gestionan con <b>Supabase</b> (Supabase Inc.), con los datos en servidores de la Unión Europea (Irlanda), como encargado del tratamiento con garantías del RGPD. Si entras con Google, Google nos facilita tu nombre y tu correo. Si algún día contratas un plan de pago, el pago lo procesa directamente la pasarela elegida (por ejemplo Stripe o PayPal): nosotros nunca vemos ni guardamos los datos de tu tarjeta. No vendemos ni cedemos tus datos a nadie.</p>'
          '<h2 id="cookies">Cookies y almacenamiento</h2><p>Para saber cuánta gente usa cada herramienta usamos Google Analytics a través de Google Tag Manager, <b>solo si lo aceptas</b> en el aviso de cookies. Si lo rechazas, no se guarda ninguna cookie de estadísticas. Analytics nunca recibe tus archivos ni lo que escribes.</p>'
          '<p>En el almacenamiento de tu navegador se guardan: tu elección sobre las cookies, tus favoritas, tus últimas conversiones de medidas y, si entras con tu cuenta, tu sesión. Son necesarios para que la web funcione como esperas. Para cambiar de opinión sobre las cookies, borra los datos de este sitio en tu navegador y volverá a salir el aviso.</p>'
          '<h2>Lo que se carga desde fuera</h2><p>Las letras se cargan desde Google Fonts y las fotos de cabecera desde Unsplash. Las bibliotecas que hacen las conversiones son de código abierto y se sirven desde esta misma web.</p>'
@@ -938,7 +961,7 @@ def terminos():
     c = ('<h2>Qué es el Conversor</h2><p>Conversor AURZANE es un conjunto de herramientas gratuitas para convertir y editar archivos, medidas y textos que funcionan en tu navegador. Al usarlo aceptas estas condiciones.</p>'
          '<h2>Uso permitido</h2><p>Puedes usar las herramientas para fines personales y profesionales. No puedes usarlas para actividades ilegales, para tratar contenidos de los que no tengas derechos cuando la ley lo exija, ni para intentar dañar, saturar o copiar el servicio de forma automatizada.</p>'
          '<p>Tú eres responsable de los archivos que conviertes y de tener derecho a usarlos. Como los archivos no salen de tu dispositivo, no los vemos ni los revisamos.</p>'
-         '<h2>Cuenta</h2><p>La cuenta es opcional y es la misma que la de AURZANE. Debes dar datos verdaderos y cuidar tu contraseña. Para crear una cuenta debes tener al menos 14 años, la edad mínima en España para dar tu consentimiento. Puedes borrar tus datos del Conversor desde «Mi espacio» cuando quieras.</p>'
+         '<h2>Cuenta</h2><p>La cuenta es opcional. Debes dar datos verdaderos y cuidar tu contraseña. Para crear una cuenta debes tener al menos 14 años, la edad mínima en España para dar tu consentimiento. Puedes borrar tus datos del Conversor desde «Mi espacio» cuando quieras.</p>'
          '<h2>Gratis hoy, Pro en el futuro</h2><p>Todas las herramientas actuales son gratuitas. En el futuro podrá existir un plan de pago (Pro) con ventajas adicionales, separado de los planes de AURZANE. Si llega, se anunciará con antelación, sus condiciones y precio se mostrarán antes de contratar y las herramientas gratuitas de hoy seguirán siéndolo.</p>'
          '<h2>Sin garantías</h2><p>Hacemos lo posible para que las conversiones sean correctas, pero las herramientas se ofrecen «tal cual». Guarda siempre tu archivo original. Los resultados de medidas, monedas, tallas y similares son orientativos: comprueba los datos importantes en la fuente oficial. Las tasas de cambio son las de referencia del Banco Central Europeo y no son las de tu banco.</p>'
          '<h2>Propiedad intelectual</h2><p>El diseño, los textos y el código propio de la web pertenecen a su titular. Las bibliotecas de código abierto que usamos mantienen sus licencias (MIT, Apache 2.0, MPL 2.0 y similares).</p>'
@@ -957,27 +980,49 @@ def aviso_legal():
 
 
 def cuenta():
-    c = ('<div class="cuenta" id="vEntrar" hidden><div class="cuenta-caja"><div class="pestanas-form" role="tablist"><button type="button" role="tab" data-form="entrar" aria-selected="true">Entrar</button><button type="button" role="tab" data-form="crear" aria-selected="false">Crear cuenta</button></div>'
-         '<p class="ya-aurzane">¿Ya tienes cuenta en AURZANE? Es la misma: entra con ella.</p>'
-         '<button class="boton sec ancho" id="google" type="button">Continuar con Google</button><div class="separa"><span>o con tu correo</span></div>'
-         '<form id="formCuenta" class="form-cuenta"><label id="campoNombre" hidden>Tu nombre<input type="text" id="nombre" autocomplete="name"></label>'
-         '<label>Correo<input type="email" id="correo" required autocomplete="email"></label><label>Contraseña<input type="password" id="clave" required minlength="8" autocomplete="current-password"></label>'
-         '<label id="legalCrear" class="acepto" hidden><input type="checkbox" id="acepto"> Acepto los <a href="../terminos/" target="_blank" style="display:inline">términos de uso</a> y la <a href="../privacidad/" target="_blank" style="display:inline">privacidad</a></label>'
-         '<button class="boton ancho" id="enviar" type="submit">Entrar</button></form>'
-         '<div class="enlaces-cuenta"><button type="button" class="link" id="enlace">Entrar sin contraseña (enlace al correo)</button><button type="button" class="link" id="olvide">He olvidado mi contraseña</button></div></div>'
-         '<div class="cuenta-ventajas"><h2>Para qué sirve la cuenta</h2><ul><li><b>Tus favoritas</b> en todos tus dispositivos.</li><li><b>Tu historial</b>: qué convertiste y cuándo (nunca tus archivos).</li><li><b>Una sola cuenta</b> para el Conversor y AURZANE.</li><li><b>Todo sigue siendo gratis</b> y sin cuenta también funciona.</li></ul></div></div>'
-         '<div id="vNueva" hidden><div class="cuenta-caja"><h2>Elige tu nueva contraseña</h2><form id="formNueva" class="form-cuenta"><label>Contraseña nueva<input type="password" id="nuevaClave" required minlength="8" autocomplete="new-password"></label><button class="boton ancho" type="submit">Guardar contraseña</button></form></div></div>'
-         '<div id="vPanel" hidden><div class="panel-cab"><div><h2 id="saludo">Tu espacio</h2><p id="miCorreo"></p></div><button class="boton sec" id="salir" type="button">Cerrar sesión</button></div>'
-         '<div class="panel-rejilla"><div class="tarjeta-plan"><small>Tu plan</small><b id="planNombre">Gratis</b><p id="planTexto"></p><p class="pro-pronto">Pro llegará más adelante con límites más altos, conversiones de alta fidelidad en el servidor y funciones con IA. Las herramientas de hoy seguirán siendo gratis.</p></div>'
-         '<div class="bloque-panel"><h3>Tus favoritas</h3><div class="mosaico" id="listaFavs"></div></div>'
-         '<div class="bloque-panel"><h3>Tu historial</h3><ul class="historial" id="listaHist"></ul><button class="boton sec" id="borrarHist" type="button">Borrar historial</button></div>'
-         '<div class="bloque-panel"><h3>Preferencias</h3><label class="pref"><input type="checkbox" id="prefHistorial" checked> Guardar mi historial de uso</label><label class="pref"><input type="checkbox" id="prefPortada" checked> Mostrar mis favoritas en la portada</label>'
-         '<details class="zona-peligro"><summary>Borrar mis datos</summary><p>Borra tus favoritas, tu historial y tus preferencias del Conversor. Tu cuenta de AURZANE sigue existiendo; para borrarla del todo, escribe a hola@aurzane.com.</p><button class="boton sec" id="borrarDatos" type="button">Borrar mis datos del Conversor</button></details></div></div></div>'
-         '<p class="estado" id="estadoCuenta" role="status" aria-live="polite"></p>')
-    s = pagina_texto('cuenta/', 'Mi espacio', f'Entra en {MARCA} con tu cuenta de AURZANE para guardar tus favoritas y tu historial.', 'Mi espacio', 'Tus favoritas, tu historial y tus preferencias, en todos tus dispositivos.', c)
-    s = s.replace('<div class="envoltura texto">', '<div class="envoltura">', 1)
-    return s.replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"', 1).replace('</body>', '<script src="../assets/herr.js?v=' + V + '"></script><script src="../assets/cuenta-pagina.js?v=' + V + '"></script></body>', 1)
-
+    raiz = '../'
+    ico = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    I = {'inicio': 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z', 'fav': 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
+         'hist': 'M12 7v5l3 2M21 12a9 9 0 1 1-3-6.7M21 4v4h-4', 'plan': 'M3 7h18v10H3zM3 11h18M7 15h3', 'ajustes': 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.5-1.5.2-2-3-1-1 2h-2l-1-2-3 1 .2 2L5 8.2 3 8 2 11l2 1v0l-2 1 1 3 2-.2 1.5 1.5-.2 2 3 1 1-2h2l1 2 3-1-.2-2 1.5-1.5 2 .2 1-3z'}
+    c = ('<main id="contenido" class="cuenta-main">'
+         # ---------- entrar ----------
+         '<section class="acceso" id="vEntrar" hidden><div class="acceso-arte"><div class="brillo"></div><div class="arte-txt"><img src="../assets/icono.svg" alt="" width="64" height="64"><h1>Tu espacio en Conversor AURZANE</h1>'
+         '<p>Guarda tus herramientas favoritas, recupera lo que convertiste y llévalo a todos tus dispositivos.</p>'
+         '<ul class="ventajas-acceso"><li><b>Favoritas</b><span>Tus herramientas a un toque, en el móvil y en el ordenador.</span></li><li><b>Historial</b><span>Qué convertiste y cuándo. Nunca tus archivos.</span></li><li><b>Siempre gratis</b><span>La cuenta es opcional: todo sigue funcionando sin ella.</span></li></ul></div></div>'
+         '<div class="acceso-form"><div class="tarjeta-acceso"><div class="pestanas-form" role="tablist"><button type="button" role="tab" data-form="entrar" aria-selected="true">Entrar</button><button type="button" role="tab" data-form="crear" aria-selected="false">Crear cuenta</button></div>'
+         '<h2 id="tituloForm">Bienvenido de nuevo</h2><p class="sub-form" id="subForm">Entra con Google en un clic o con tu correo.</p>'
+         '<button class="btn-google" id="google" type="button"><span class="g" aria-hidden="true">G</span>Continuar con Google</button><div class="separa"><span>o con tu correo</span></div>'
+         '<form id="formCuenta" class="form-cuenta" novalidate><label id="campoNombre" hidden><span>Tu nombre</span><input type="text" id="nombre" autocomplete="name" placeholder="Cómo te llamas"></label>'
+         '<label><span>Correo</span><input type="email" id="correo" required autocomplete="email" placeholder="tu@correo.com"></label>'
+         '<label><span>Contraseña</span><div class="clave-wrap"><input type="password" id="clave" required minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><button type="button" class="ver" id="verClave" aria-label="Mostrar contraseña">Ver</button></div></label>'
+         '<div class="medidor" id="medidor" hidden><i></i><small></small></div>'
+         '<label id="legalCrear" class="acepto" hidden><input type="checkbox" id="acepto"> <span>Acepto los <a href="../terminos/" target="_blank">términos de uso</a> y la <a href="../privacidad/" target="_blank">privacidad</a></span></label>'
+         '<button class="btn-principal" id="enviar" type="submit">Entrar</button></form>'
+         '<div class="enlaces-cuenta"><button type="button" class="link" id="enlace">Entrar con un enlace al correo, sin contraseña</button><button type="button" class="link" id="olvide">He olvidado mi contraseña</button></div>'
+         '<p class="estado" id="estadoCuenta" role="status" aria-live="polite"></p></div><p class="seguro">Conexión cifrada. Tu contraseña va directa al servicio de cuentas y nadie más la ve.</p></div></section>'
+         # ---------- nueva contraseña ----------
+         '<section class="acceso solo" id="vNueva" hidden><div class="acceso-form"><div class="tarjeta-acceso"><h2>Elige tu nueva contraseña</h2><form id="formNueva" class="form-cuenta"><label><span>Contraseña nueva</span><input type="password" id="nuevaClave" required minlength="8" autocomplete="new-password"></label><button class="btn-principal" type="submit">Guardar contraseña</button></form></div></div></section>'
+         # ---------- panel ----------
+         '<section class="tablero" id="vPanel" hidden><aside class="lado"><div class="yo"><span class="avatar" id="avatar">·</span><div><b id="saludo">Tu espacio</b><small id="miCorreo"></small></div></div>'
+         '<nav class="lado-nav" aria-label="Mi espacio">'
+         + ''.join(f'<button type="button" data-sec="{k}"' + (' aria-current="page"' if k == 'resumen' else '') + f'>{ico(I[i])}<span>{t}</span></button>' for k, i, t in [('resumen', 'inicio', 'Resumen'), ('favoritas', 'fav', 'Favoritas'), ('historial', 'hist', 'Historial'), ('plan', 'plan', 'Plan y pagos'), ('ajustes', 'ajustes', 'Ajustes')])
+         + '</nav><span class="chip-plan" id="chipPlan">Plan Gratis</span><button class="link salir" id="salir" type="button">Cerrar sesión</button></aside>'
+         '<div class="secciones">'
+         '<div class="sec" data-sec="resumen"><div class="bienvenida"><div><h1 id="hola">Hola</h1><p>Esto es lo que has hecho con el Conversor.</p></div><a class="btn-principal corto" href="../">Abrir una herramienta</a></div>'
+         '<div class="cifras"><div><b id="cMes">0</b><span>conversiones este mes</span></div><div><b id="cTotal">0</b><span>conversiones guardadas</span></div><div><b id="cHerr">0</b><span>herramientas distintas</span></div><div><b id="cFav">0</b><span>favoritas</span></div></div>'
+         '<div class="dos-col"><div class="caja-t"><h3>Sigue donde lo dejaste</h3><div class="ultimas" id="ultimas"></div></div><div class="caja-t pro-caja"><small>Próximamente</small><h3>Conversor Pro</h3><p>Conversión de alta fidelidad en el servidor para Word, Excel y PowerPoint, OCR y vídeo más rápidos, funciones con IA y sin anuncios.</p><button class="btn-principal corto" type="button" data-ir="plan">Ver el plan</button></div></div></div>'
+         '<div class="sec" data-sec="favoritas" hidden><h2>Tus favoritas</h2><p class="sub-sec">Pulsa «☆ Guardar en favoritas» en cualquier herramienta para tenerla aquí.</p><div class="mosaico" id="listaFavs"></div></div>'
+         '<div class="sec" data-sec="historial" hidden><div class="cab-sec"><div><h2>Tu historial</h2><p class="sub-sec">Solo la herramienta, la fecha y el tipo y peso del resultado. Nunca tus archivos ni sus nombres.</p></div><button class="boton sec" id="borrarHist" type="button">Borrar historial</button></div><ul class="historial" id="listaHist"></ul></div>'
+         '<div class="sec" data-sec="plan" hidden><h2>Plan y pagos</h2><div class="planes" id="planes"></div>'
+         '<div class="caja-t"><h3>Formas de pago</h3><p class="sub-sec">Cuando llegue Pro podrás pagar como prefieras. El pago lo procesa directamente la pasarela: nunca vemos ni guardamos los datos de tu tarjeta.</p><div class="metodos">'
+         + ''.join(f'<span>{m}</span>' for m in ['Tarjeta de débito o crédito', 'Apple Pay', 'Google Pay', 'PayPal', 'Bizum', 'Domiciliación SEPA'])
+         + '</div></div><div class="caja-t"><h3>Tus pagos y facturas</h3><ul class="historial" id="listaPagos"><li class="vacio">Aún no has hecho ningún pago.</li></ul></div></div>'
+         '<div class="sec" data-sec="ajustes" hidden><h2>Ajustes</h2><div class="caja-t"><h3>Preferencias</h3><label class="interruptor"><input type="checkbox" id="prefHistorial" checked><span></span>Guardar mi historial de uso</label><label class="interruptor"><input type="checkbox" id="prefPortada" checked><span></span>Mostrar mis favoritas en la portada</label></div>'
+         '<div class="caja-t"><h3>Tu cuenta</h3><p class="sub-sec" id="datosCuenta"></p><button class="boton sec" id="cambiarClave" type="button">Cambiar contraseña</button></div>'
+         '<div class="caja-t peligro"><h3>Borrar mis datos</h3><p class="sub-sec">Borra tus favoritas, tu historial y tus preferencias. Para borrar también la cuenta, escribe a hola@aurzane.com.</p><button class="boton sec" id="borrarDatos" type="button">Borrar mis datos</button></div></div>'
+         '<p class="estado" id="estadoPanel" role="status" aria-live="polite"></p></div></section></main>')
+    s = cabeza(f'Mi espacio | {MARCA}', f'Entra en {MARCA} para guardar tus favoritas y tu historial.', 'cuenta/', raiz, '<meta name="robots" content="noindex">', ' class="cat-txt pag-cuenta"') + menu(raiz) + c
+    return s + pie(raiz) + f'<script src="{raiz}assets/comun.js?v={V}"></script><script src="{raiz}assets/herr.js?v={V}"></script><script src="{raiz}assets/cuenta-pagina.js?v={V}"></script></body></html>'
 
 def no_existe():
     s = cabeza(f'Página no encontrada | {MARCA}', 'La página que buscas no existe.', '404.html', BASE, '', ' class="cat-pdf"') + menu(BASE)

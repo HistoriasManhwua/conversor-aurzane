@@ -1,7 +1,7 @@
-/* Cuenta AURZANE en el Conversor (Supabase, el mismo proyecto que AURZANE: la misma cuenta vale para las dos webs).
+/* Cuenta del Conversor AURZANE (Supabase, proyecto propio del Conversor, separado de AURZANE para llevar sus propios cobros).
    En cada página solo se mira si hay sesión guardada; la biblioteca de Supabase se carga cuando de verdad hace falta. */
 (function () {
-  var URLSB = 'https://chtfpqwrrarfdjcivlad.supabase.co', CLAVE = 'sb_publishable___1v6VjDew0l8uGfMyb9Nw_YyCLTPPw', LLAVE = 'sb-chtfpqwrrarfdjcivlad-auth-token';
+  var URLSB = 'https://rgagkjhojtwcpyihelsg.supabase.co', CLAVE = 'sb_publishable_HqJ387SRxM5dWAJ_uWtCGA_nZv3rex7', LLAVE = 'sb-rgagkjhojtwcpyihelsg-auth-token';
   var raiz = (document.querySelector('link[rel=manifest]') || { getAttribute: function () { return '/manifest.webmanifest'; } }).getAttribute('href').replace('manifest.webmanifest', '');
   var sb = null, cargando = null;
   function haySesion() { try { var v = JSON.parse(localStorage.getItem(LLAVE) || 'null'); return v && v.user ? v.user : null; } catch (e) { return null; } }
