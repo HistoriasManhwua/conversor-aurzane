@@ -14,14 +14,16 @@ U = 'https://images.unsplash.com/'
 CATS = [
  ('pdf', 'PDF', 'Unir, dividir, comprimir y más', 'photo-1612367980327-7454a7276aa7', 'Kelly Sikkema',
   'Todo lo que se hace con un PDF: ordenarlo, aligerarlo, pasarlo a Word, PowerPoint o fotos, editarlo, firmarlo y proteger tus datos.'),
- ('img', 'Imágenes', 'Fotos, HEIC, tamaño y formato', 'photo-1563693998336-93c10e5d8f91', 'Amel Majanovic',
-  'Fotos del móvil listas para enviar o subir a cualquier web: otro formato, otro tamaño o menos peso.'),
- ('av', 'Audio y vídeo', 'MP3, GIF y recortes', 'photo-1628498092395-9949f40ce20d', 'Bluewater Sweden',
-  'Saca el audio de tus vídeos, conviértelos en GIF o recorta un audio, sin subir nada.'),
+ ('img', 'Imágenes', 'Editar, fondo, carnet y más', 'photo-1563693998336-93c10e5d8f91', 'Amel Majanovic',
+  'Comprime, recorta, edita y quita el fondo de tus fotos, haz tu foto de carnet o crea un favicon, sin subirlas a ningún sitio.'),
+ ('av', 'Audio y vídeo', 'Comprimir, recortar y grabar', 'photo-1628498092395-9949f40ce20d', 'Bluewater Sweden',
+  'Comprime, recorta y convierte vídeos, pásalos a vertical para redes, saca el audio, une audios o graba tu pantalla y tu voz.'),
  ('med', 'Medidas y monedas', 'Unidades, divisas y más', 'photo-1534951009808-766178b47a4f', 'Ibrahim Rifath',
   'Conversiones instantáneas en los dos sentidos: longitud, peso, temperatura, datos, divisas y más.'),
  ('txt', 'Texto', 'Escribir, voz, QR y código', 'photo-1455390582262-044cdead277a', 'Aaron Burden',
-  'Herramientas de escritura: números en letras, mayúsculas, contar palabras y codificar texto.'),
+  'Escribe y corrige, escucha y dicta, crea códigos QR y contraseñas, y herramientas para programar.'),
+ ('ia', 'IA', 'Transcribir, traducir, resumir', 'photo-1788835363012-bcac6ca7a8f7', 'MARCO',
+  'Inteligencia artificial que funciona en tu propio dispositivo: transcribe audios, crea subtítulos, traduce y resume documentos y amplía fotos.'),
 ]
 CAT = {c[0]: c for c in CATS}
 HERO = ('photo-1496181133206-80ce9b88a853', 'Kari Shea')
@@ -170,10 +172,10 @@ IMG_NUEVAS = [
    extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar foto</button><button class="boton sec" id="deshacer" type="button">Deshacer la última</button>',
    pasos=[('Abre la foto', 'Se muestra a buen tamaño.'), ('Arrastra sobre lo que se tapa', 'Puedes marcar tantas zonas como quieras.'), ('Descarga', 'La foto con esas zonas tapadas para siempre.')],
    faq=[('¿Se puede deshacer el pixelado?', 'No. Lo tapado se borra de la imagen descargada; con la intensidad alta no se puede reconstruir.')]),
- T('quitar-fondo', 'img', 'Foto', 'Sin fondo', 'Quitar fondo', 'imagen-editor.js', 'Quitar el fondo de una imagen gratis: fondo transparente o blanco', 'Quita el fondo de una imagen',
+ T('quitar-fondo', 'img', 'Foto', 'Sin fondo', 'Quitar fondo', 'imagen-editor.js,ia.js', 'Quitar el fondo de una imagen gratis: fondo transparente o blanco', 'Quita el fondo de una imagen',
    'Quita el fondo de una foto: de personas con inteligencia artificial, o de productos, logos y firmas sobre fondo liso. Déjalo transparente, blanco o del color que quieras. Gratis y sin subir tus fotos.',
    'Fondo transparente o de otro color.', 'Recorta a una persona con IA para un perfil, un CV o un montaje, o deja un producto o un logo sobre fondo transparente.',
-   modo='fondo', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Método<select id="metodo"><option value="ia">Automático con IA (personas)</option><option value="color">Color liso (productos, logos, firmas)</option></select></label><label>Tolerancia<input type="range" id="tolerancia" min="2" max="40" value="14"></label><label>Color del fondo<input type="color" id="colorFondo" value="#ffffff"></label><label>Fondo nuevo<select id="nuevoFondo"><option value="transparente">Transparente (PNG)</option><option value="#ffffff">Blanco</option><option value="#000000">Negro</option><option value="#0F241D">Verde AURZANE</option></select></label>',
+   modo='fondo', acepta='image/*,.heic,.heif', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG, WEBP o HEIC', opciones='<label>Método<select id="metodo"><option value="ia2">IA avanzada: personas con pelo y detalles finos</option><option value="ia">IA rápida (personas)</option><option value="color">Color liso (productos, logos, firmas)</option></select></label><label>Tolerancia<input type="range" id="tolerancia" min="2" max="40" value="14"></label><label>Color del fondo<input type="color" id="colorFondo" value="#ffffff"></label><label>Fondo nuevo<select id="nuevoFondo"><option value="transparente">Transparente (PNG)</option><option value="#ffffff">Blanco</option><option value="#000000">Negro</option><option value="#0F241D">Verde AURZANE</option></select></label>',
    extra='<div id="editorImg" class="editorimg" hidden><div class="lienzo-img"><canvas id="vistaImg" aria-label="Vista previa"></canvas><div id="marcoSel" class="marcosel" hidden></div></div><p class="medida" id="medida"></p></div>', botones='<button class="boton" id="convertir" type="button" disabled>Descargar PNG</button>',
    pasos=[('Abre la imagen', 'Con personas, la IA las detecta sola.'), ('Ajusta', 'Para productos o logos elige «Color liso» y toca el fondo si queda algo.'), ('Descarga', 'Un PNG con fondo transparente o del color elegido.')],
    faq=[('¿Qué método elijo?', 'Para fotos de personas, «Automático con IA», que funciona con cualquier fondo. Para productos, logos, firmas o dibujos sobre un fondo liso, «Color liso», que deja bordes más finos.'), ('¿Se sube mi foto para la IA?', 'No. El modelo de inteligencia artificial (de Google, de código abierto) se descarga una vez y trabaja dentro de tu navegador.')]),
@@ -358,6 +360,46 @@ TXT_NUEVAS = [
  T('formatear-json', 'txt', 'JSON', 'JSON', 'Formatear JSON', 'texto2.js', 'Formatear y validar JSON online', 'Formatea y valida JSON', 'Ordena un JSON con sangría para leerlo, compáctalo en una línea, y comprueba si es válido y en qué línea está el error.', 'Ordenar, compactar y validar.', 'Para programación y para revisar respuestas de una API.', modo='json', tipo='libre', html='<div class="zona"><label class="area">Tu JSON<textarea id="texto" rows="8" placeholder="Escribe o pega aquí tu texto"></textarea></label><div class="opciones"><label>Sangría<select id="sangria"><option value="2">2 espacios</option><option value="4">4 espacios</option><option value="\t">Tabulador</option></select></label><button class="boton sec" id="formatear" type="button">Formatear</button><button class="boton sec" id="minificar" type="button">Compactar</button></div><label class="area">Resultado<textarea id="salida" rows="8" readonly></textarea></label><div class="acciones"><button class="boton" id="copiarSalida" type="button">Copiar resultado</button><button class="boton sec" id="bajarSalida" type="button">Descargar</button></div><p class="estado" id="estado" role="status"></p></div>', pasos=[('Pega el JSON', ''), ('Formatea o compacta', 'Y mira si es válido.'), ('Copia', '')], faq=[]),
  T('csv-a-json', 'txt', 'CSV', 'JSON', 'CSV y JSON', 'texto2.js', 'Convertir CSV a JSON y JSON a CSV online', 'Convierte CSV a JSON y al revés', 'Pasa tablas CSV (de Excel o Google Sheets) a JSON, y JSON a CSV listo para abrir en Excel.', 'Tablas CSV a JSON y al revés.', 'Para mover datos entre Excel y una web, una app o una base de datos.', modo='csvjson', tipo='libre', html='<div class="zona"><label class="area">Tu CSV o JSON<textarea id="texto" rows="8" placeholder="Escribe o pega aquí tu texto"></textarea></label><div class="opciones"><label>Separador<select id="sep"><option value="auto">Automático</option><option value=",">Coma</option><option value=";">Punto y coma</option><option value="\t">Tabulador</option></select></label><button class="boton sec" id="aJson" type="button">CSV a JSON</button><button class="boton sec" id="aCsv" type="button">JSON a CSV</button></div><label class="area">Resultado<textarea id="salida" rows="8" readonly></textarea></label><div class="acciones"><button class="boton" id="copiarSalida" type="button">Copiar resultado</button><button class="boton sec" id="bajarSalida" type="button">Descargar</button></div><p class="estado" id="estado" role="status"></p></div>', pasos=[('Pega los datos', 'CSV con títulos en la primera fila, o JSON.'), ('Convierte', ''), ('Descarga', '')], faq=[]),
  T('generador-slug', 'txt', 'Título', 'url', 'URL amigable (slug)', 'texto2.js', 'Crear URL amigable (slug) a partir de un título', 'Crea una URL amigable', 'Convierte títulos en direcciones web limpias, sin tildes, eñes ni espacios, para tu web o tu blog.', 'Títulos a direcciones web limpias.', 'Para las direcciones de las entradas de un blog o las páginas de una tienda.', modo='slug', tipo='libre', html='<div class="zona"><label class="area">Títulos (uno por línea)<textarea id="texto" rows="8" placeholder="Escribe o pega aquí tu texto"></textarea></label><div class="opciones"><label>Separador<select id="sepSlug"><option value="-">Guion (-)</option><option value="_">Guion bajo (_)</option></select></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="quitarCortas"> Quitar palabras cortas (de, la, el…)</label></div><label class="area">Resultado<textarea id="salida" rows="8" readonly></textarea></label><div class="acciones"><button class="boton" id="copiarSalida" type="button">Copiar resultado</button><button class="boton sec" id="bajarSalida" type="button">Descargar</button></div><p class="estado" id="estado" role="status"></p></div>', pasos=[('Escribe el título', ''), ('Elige opciones', ''), ('Copia', '')], faq=[]),
+]
+
+IA_NUEVAS = [
+ T('transcribir-audio', 'ia', 'Audio', 'Texto', 'Transcribir audio y vídeo', 'ia.js', 'Transcribir audio a texto gratis con IA: notas de voz, clases y reuniones', 'Transcribe audio y vídeo a texto',
+   'Pasa a texto notas de voz, clases, entrevistas, reuniones o vídeos con la IA Whisper, en español y casi 100 idiomas, sin subir el archivo y sin límite de minutos.',
+   'Notas de voz, clases y reuniones a texto.', 'Whisper es uno de los mejores modelos de reconocimiento de voz que existen. Aquí funciona dentro de tu navegador: tu audio nunca sale de tu dispositivo.',
+   modo='transcribir', acepta='audio/*,video/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.mp4,.mov', multiple=False, soltar='Suelta aquí tu audio o vídeo', tipos='MP3, M4A, WAV, OPUS, MP4, MOV…',
+   opciones='<label>Idioma<select id="idioma"><option value="spanish">Español</option><option value="english">Inglés</option><option value="portuguese">Portugués</option><option value="french">Francés</option><option value="italian">Italiano</option><option value="german">Alemán</option><option value="auto">Detectar solo</option></select></label><label>Calidad<select id="calidad"><option value="tiny">Rápida (40 MB)</option><option value="base" selected>Equilibrada (80 MB)</option><option value="small">Máxima (250 MB)</option></select></label><label>Resultado<select id="tarea"><option value="transcribir">En su idioma</option><option value="traducir">Traducido al inglés</option></select></label>',
+   extra='<div class="resultado-ia" hidden><label class="area">Texto<textarea id="salida" rows="10"></textarea></label></div>',
+   botones='<button class="boton" id="copiarSalida" type="button">Copiar texto</button><button class="boton sec" id="bajarTxt" type="button">.txt</button><button class="boton sec" id="bajarSrt" type="button">Subtítulos .srt</button><button class="boton sec" id="bajarVtt" type="button">.vtt</button>',
+   pasos=[('Elige el audio', 'Una nota de voz de WhatsApp, una clase grabada o un vídeo.'), ('Elige idioma y calidad', 'La primera vez se descarga el modelo y queda guardado.'), ('Copia o descarga', 'En texto o como subtítulos con tiempos.')],
+   faq=[('¿Se sube mi audio?', 'No. El modelo de IA se descarga una vez a tu navegador y la transcripción se hace en tu dispositivo.'), ('¿Cuánto tarda?', 'Con un ordenador con tarjeta gráfica, mucho menos que la duración del audio. En móviles antiguos puede ir lento: usa la calidad «Rápida».'), ('¿Es exacta?', 'Muy buena con voz clara. Revisa nombres propios y palabras técnicas.')]),
+ T('generar-subtitulos', 'ia', 'Vídeo', 'SRT', 'Crear subtítulos', 'ia.js', 'Generar subtítulos automáticos con IA gratis: SRT y VTT para tus vídeos', 'Crea subtítulos automáticos',
+   'Crea subtítulos SRT o VTT con tiempos para tus vídeos de YouTube, TikTok, Reels o clases, con la IA Whisper, sin subir el vídeo.', 'Subtítulos SRT y VTT automáticos.', 'Los vídeos con subtítulos se ven más y se entienden sin sonido. Súbelos después a YouTube o a tu editor de vídeo.',
+   modo='subtitulos', acepta='audio/*,video/*,.mp4,.mov,.webm,.mkv,.mp3,.m4a,.wav', multiple=False, soltar='Suelta aquí tu vídeo', tipos='MP4, MOV, WEBM o audio',
+   opciones='<label>Idioma<select id="idioma"><option value="spanish">Español</option><option value="english">Inglés</option><option value="portuguese">Portugués</option><option value="french">Francés</option><option value="auto">Detectar solo</option></select></label><label>Calidad<select id="calidad"><option value="tiny">Rápida</option><option value="base" selected>Equilibrada</option><option value="small">Máxima</option></select></label>',
+   extra='<div class="resultado-ia" hidden><label class="area">Subtítulos (puedes corregirlos aquí)<textarea id="salida" rows="12"></textarea></label></div>',
+   botones='<button class="boton" id="bajarSrt" type="button">Descargar .srt</button><button class="boton sec" id="bajarVtt" type="button">.vtt</button><button class="boton sec" id="bajarTxt" type="button">Solo texto</button><button class="boton sec" id="copiarSalida" type="button">Copiar</button>',
+   pasos=[('Elige el vídeo', 'De cualquier duración.'), ('La IA escucha', 'Y escribe cada frase con su tiempo.'), ('Descarga el .srt', 'Súbelo a YouTube, CapCut, Premiere o DaVinci.')], faq=[('¿Funciona en YouTube?', 'Sí: en YouTube Studio, Subtítulos, «Subir archivo» y elige el .srt.')]),
+ T('traducir-documentos', 'ia', 'Texto', 'Idioma', 'Traducir texto y documentos', 'ia.js', 'Traducir documentos y textos con IA gratis: PDF, Word y texto', 'Traduce textos y documentos',
+   'Traduce textos, PDF y documentos de Word entre español, inglés, francés, alemán, italiano y más, con IA que funciona en tu dispositivo.', 'PDF, Word o texto a otro idioma.', 'Para entender un documento en otro idioma, traducir un correo o preparar un texto para tu trabajo, sin enviar el documento a nadie.',
+   modo='traducir', acepta='.pdf,.docx,.txt,application/pdf,text/plain', multiple=False, soltar='Suelta aquí un PDF, Word o .txt', tipos='o escribe el texto abajo',
+   opciones='<label>De<select id="origen"><option value="auto">Detectar</option><option value="es">Español</option><option value="en">Inglés</option><option value="fr">Francés</option><option value="de">Alemán</option><option value="it">Italiano</option><option value="pt">Portugués</option></select></label><label>A<select id="destino"><option value="en">Inglés</option><option value="es" selected>Español</option><option value="fr">Francés</option><option value="de">Alemán</option><option value="it">Italiano</option><option value="pt">Portugués</option></select></label>',
+   extra='<label class="area">Texto<textarea id="texto" rows="8" placeholder="Escribe, pega o suelta un documento arriba"></textarea></label><div class="resultado-ia" hidden><label class="area">Traducción<textarea id="salida" rows="10"></textarea></label></div>',
+   botones='<button class="boton" id="traducir" type="button">Traducir</button><button class="boton sec" id="copiarSalida" type="button">Copiar traducción</button>',
+   pasos=[('Escribe o carga', 'Texto, PDF o Word.'), ('Elige los idiomas', 'O deja que lo detecte.'), ('Copia la traducción', '')], faq=[('¿Qué IA usa?', 'Si tu navegador es Chrome actualizado, su traductor integrado, que funciona en tu dispositivo. Si no, el modelo abierto Opus-MT de la Universidad de Helsinki, también en tu dispositivo.')]),
+ T('resumir-texto', 'ia', 'Texto', 'Resumen', 'Resumir texto y PDF', 'ia.js', 'Resumir textos y PDF con IA gratis: puntos clave en segundos', 'Resume un texto o un PDF',
+   'Saca los puntos clave de un texto, un artículo, apuntes o un PDF en segundos, en el largo que quieras, sin subir el documento.', 'Los puntos clave en segundos.', 'Para estudiar, preparar una reunión o decidir si un documento largo merece la pena.',
+   modo='resumir', acepta='.pdf,.docx,.txt,application/pdf,text/plain', multiple=False, soltar='Suelta aquí un PDF, Word o .txt', tipos='o pega el texto abajo',
+   opciones='<label>Largo<select id="largo"><option value="short">Corto</option><option value="medium" selected>Medio</option><option value="long">Largo</option></select></label><label>Estilo<select id="tipoRes"><option value="key-points">Puntos clave</option><option value="tldr">En pocas líneas</option><option value="teaser">Introducción</option></select></label><label>Motor<select id="motorRes"><option value="auto">IA del navegador si la hay</option><option value="local">Frases clave del texto</option></select></label>',
+   extra='<label class="area">Texto<textarea id="texto" rows="8" placeholder="Pega aquí el texto o suelta un documento arriba"></textarea></label><div class="resultado-ia" hidden><label class="area">Resumen<textarea id="salida" rows="8"></textarea></label></div>',
+   botones='<button class="boton" id="resumir" type="button">Resumir</button><button class="boton sec" id="copiarSalida" type="button">Copiar resumen</button>',
+   pasos=[('Pega o carga el texto', 'Al menos un par de párrafos.'), ('Elige largo y estilo', ''), ('Copia el resumen', '')], faq=[('¿Qué IA usa?', 'En Chrome actualizado para ordenador, la IA integrada de Google (Gemini Nano), que funciona en tu dispositivo. En otros navegadores, un sistema que elige las frases más importantes del propio texto.')]),
+ T('ampliar-imagen', 'ia', 'Foto', '×4', 'Ampliar imagen con IA', 'ia.js', 'Ampliar y mejorar la resolución de una imagen con IA gratis', 'Amplía una imagen con IA',
+   'Duplica o cuadruplica la resolución de una foto con IA (Swin2SR), recuperando detalle en vez de pixelarla. Gratis y sin subir la imagen.', 'Más resolución sin pixelar.', 'Para imprimir una foto pequeña, mejorar una imagen antigua o una captura de poca calidad.',
+   modo='ampliar', acepta='image/*', multiple=False, soltar='Suelta aquí tu imagen', tipos='JPG, PNG o WEBP',
+   opciones='<label>Aumento<select id="factor"><option value="2">× 2 (más fiel)</option><option value="4">× 4 (fotos reales)</option></select></label><label>Tamaño de entrada<select id="maxEntrada"><option value="512">Hasta 512 px (rápido)</option><option value="768" selected>Hasta 768 px</option><option value="1024">Hasta 1024 px (lento)</option></select></label>',
+   extra='<div class="comparar-ia" id="comparar" hidden><figure><img id="antes" alt="Antes"><figcaption>Antes</figcaption></figure><figure><img id="despues" alt="Después"><figcaption>Con IA</figcaption></figure></div>',
+   botones='<button class="boton" id="convertir" type="button" disabled>Ampliar con IA</button>',
+   pasos=[('Elige la foto', 'Mejor pequeña: la IA trabaja en tu dispositivo.'), ('Elige el aumento', '× 2 o × 4.'), ('Descarga', 'En PNG, con el antes y el después.')], faq=[('¿Funciona en el móvil?', 'Sí, pero en móviles normales usa fotos de hasta 512 px. En un ordenador con tarjeta gráfica es mucho más rápido.')]),
 ]
 
 HERR = [
@@ -674,6 +716,7 @@ HERR[_k:_k] = AV_NUEVAS
 _m = [h['slug'] for h in HERR].index('conversor-de-monedas')
 HERR[_m:_m] = MED_NUEVAS
 HERR += TXT_NUEVAS
+HERR += IA_NUEVAS
 
 GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf', 'dividir-pdf', 'eliminar-paginas-pdf', 'extraer-paginas-pdf', 'organizar-pdf', 'escanear-a-pdf']),
                   ('Optimizar', 'Menos peso, reparar y leer escaneos', ['comprimir-pdf', 'reparar-pdf', 'ocr-pdf']),
@@ -695,7 +738,10 @@ GRUPOS = {'pdf': [('Organizar', 'Juntar, separar y ordenar páginas', ['unir-pdf
           'txt': [('Escribir y corregir', 'Mayúsculas, contar, comparar y limpiar', ['mayusculas-minusculas', 'contador-de-palabras', 'comparar-textos', 'buscar-y-reemplazar', 'limpiar-texto', 'ordenar-lineas', 'numeros-a-letras']),
                   ('Voz y estilo', 'Escuchar, dictar y letras bonitas', ['texto-a-voz', 'dictado-voz-a-texto', 'letras-bonitas', 'generador-lorem-ipsum']),
                   ('Códigos y seguridad', 'QR, contraseñas y huellas', ['generador-codigo-qr', 'leer-codigo-qr', 'generador-de-contrasenas', 'generador-hash']),
-                  ('Programación', 'JSON, CSV, Base64 y más', ['formatear-json', 'csv-a-json', 'codificar-base64', 'generador-uuid', 'generador-slug'])]}
+                  ('Programación', 'JSON, CSV, Base64 y más', ['formatear-json', 'csv-a-json', 'codificar-base64', 'generador-uuid', 'generador-slug'])],
+          'ia': [('Voz y vídeo', 'Transcribir y subtitular', ['transcribir-audio', 'generar-subtitulos']),
+                 ('Textos', 'Traducir y resumir', ['traducir-documentos', 'resumir-texto']),
+                 ('Imagen', 'Ampliar, recortar y leer', ['ampliar-imagen', 'quitar-fondo', 'imagen-a-texto'])]}
 
 
 HS = {h['slug']: h for h in HERR}
@@ -738,14 +784,15 @@ def cabeza(titulo, desc, ruta, raiz, extra='', clase=''):
 
 
 def menu(raiz, actual=None):
-    s = f'<header class="cab"><div class="envoltura"><a class="marca" href="{raiz}"><img src="{raiz}assets/icono.svg" alt="" width="34" height="34">Conversor <b>AURZANE</b></a><nav class="nav" aria-label="Herramientas">'
+    s = f'<header class="cab"><div class="envoltura"><a class="marca" href="{raiz}"><img src="{raiz}assets/icono.svg" alt="" width="34" height="34">Conversor <b>AURZANE</b></a><nav class="nav" id="nav" aria-label="Herramientas">'
     for c in CATS:
         cur = ' aria-current="true"' if actual and actual['cat'] == c[0] else ''
         gs = grupos_de(c[0]); mega = len(gs) > 1
         enl = lambda h: f'<a href="{raiz}{h["slug"]}/"' + (' aria-current="page"' if actual is h else '') + f'>{h["nav"]}</a>'
         cuerpo = (''.join(f'<div class="col"><h5>{n}</h5>' + ''.join(enl(h) for h in l) + '</div>' for n, d, l in gs) if mega else ''.join(enl(h) for h in gs[0][2]))
         s += f'<div class="menu cat-{c[0]}{" mega" if mega else ""}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja"' + (f' style="--cols:{len(gs)}"' if mega else '') + f'>{cuerpo}</div></div>'
-    return s + '</nav><a class="entrar" id="entrar" href="{raiz}cuenta/">Entrar</a></div></header>'
+    s += f'<a class="nav-registro" href="{raiz}cuenta/#crear">Crear cuenta gratis</a>'
+    return s + '</nav><div class="auth" id="auth"><a class="btn-sesion" id="entrar" href="{raiz}cuenta/">Iniciar sesión</a><a class="btn-registro" id="registro" href="{raiz}cuenta/#crear">Registrarse</a></div><button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir el menú"><span></span><span></span><span></span></button></div></header>'
 
 
 REDES_SOCIALES = [   # Rellena el enlace de cada perfil: los que estén vacíos no se muestran
@@ -893,7 +940,7 @@ def portada():
     s = cabeza(t, d, '', './', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', ' class="cat-img"') + menu('./')
     s += (f'<main id="contenido"><section class="hero portada" style="background-image:url(\'{foto(HERO[0])}\')"><div class="envoltura"><div>'
           '<h1>Convierte tus archivos sin subirlos a ningún sitio</h1>'
-          f'<p class="sub">Más de {redondo(len(HERR))[:-1]} herramientas para PDF, fotos, vídeo, medidas, monedas y texto. La conversión la hace tu propio navegador: más rápida, sin límites y sin que nadie más vea tus documentos.</p>'
+          f'<p class="sub">Más de {redondo(len(HERR))[:-1]} herramientas para PDF, fotos, vídeo, medidas, texto e IA. La conversión la hace tu propio navegador: más rápida, sin límites y sin que nadie más vea tus documentos.</p>'
           '<label class="buscar"><span class="salto">Buscar herramienta</span><input type="search" id="buscar" placeholder="¿Qué quieres hacer? Por ejemplo: unir PDF, kilos a libras…" autocomplete="off"></label>'
           '<div class="chips"><span class="chip ok">Tus archivos no salen de tu dispositivo</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div>'
           + compartir(BASE, f'Conversor AURZANE: más de {redondo(len(HERR))[:-1]} herramientas gratis para PDF, fotos, vídeo y más, sin subir tus archivos', 'Compartir Conversor AURZANE') + '</div>'

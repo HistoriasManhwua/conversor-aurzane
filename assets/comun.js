@@ -74,6 +74,12 @@
     [].forEach.call(document.querySelectorAll('.menu.abierto'), function (m) { if (!b || m !== b.parentNode) { m.classList.remove('abierto'); m.firstElementChild.setAttribute('aria-expanded', 'false'); } });
     if (b) { var m = b.parentNode, ab = m.classList.toggle('abierto'); b.setAttribute('aria-expanded', ab); }
   });
+  // menú del móvil: botón de tres rayas que abre el menú completo, con cada categoría desplegable
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest && e.target.closest('#hamb'); if (!h) return;
+    var ab = document.body.classList.toggle('menu-movil'); h.setAttribute('aria-expanded', ab); h.setAttribute('aria-label', ab ? 'Cerrar el menú' : 'Abrir el menú');
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { document.body.classList.remove('menu-movil'); var h = document.getElementById('hamb'); if (h) h.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') [].forEach.call(document.querySelectorAll('.menu.abierto'), function (m) { m.classList.remove('abierto'); }); });
   C.estado = function (el, txt, error) { el.textContent = txt; el.classList.toggle('error', !!error); };
 })();

@@ -444,3 +444,36 @@ details>div{padding:0 20px 16px;color:var(--tinta2)}
 .redes-pie a{display:inline-flex!important;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--crema);text-decoration:none;font-weight:700;font-size:.84rem}
 .redes-pie a i{width:10px;height:10px;border-radius:50%;background:var(--red)}.redes-pie a:hover{border-color:var(--red);background:rgba(255,255,255,.06)}
 .cuenta-main [hidden],.pie [hidden]{display:none!important}
+/* v8: cabecera con dos filas, botones de sesión y menú del móvil */
+.cab .envoltura{flex-wrap:wrap;row-gap:0}
+.cab .marca{order:1}.auth{order:2;margin-left:auto;display:flex;gap:8px;align-items:center}.hamb{order:3}
+.cab .nav{order:4;width:100%;margin-left:0;justify-content:space-between;padding:2px 0 8px;border-top:1px solid rgba(201,162,74,.14)}
+.btn-sesion,.btn-registro{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:999px;font:800 .85rem 'Manrope',sans-serif;text-decoration:none;white-space:nowrap}
+.btn-sesion{color:var(--crema);border:1px solid rgba(201,162,74,.5)}.btn-sesion:hover{background:rgba(255,255,255,.08)}
+.btn-registro{background:var(--oro);color:var(--verde)}.btn-registro:hover{background:#E2BE63}
+.btn-registro .ini{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--verde);color:var(--oro);font-size:.75rem}
+.entrar{display:none}
+.hamb{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:1px solid rgba(201,162,74,.45);border-radius:12px;background:transparent;cursor:pointer;padding:0 11px}
+.hamb span{display:block;height:2px;border-radius:2px;background:var(--crema);transition:transform .2s,opacity .2s}
+body.menu-movil .hamb span:nth-child(1){transform:translateY(7px) rotate(45deg)}body.menu-movil .hamb span:nth-child(2){opacity:0}body.menu-movil .hamb span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1060px){
+  .cab .envoltura{min-height:62px;flex-wrap:nowrap}.marca{font-size:1.45rem}.marca img{width:30px;height:30px}
+  .hamb{display:flex;margin-left:6px}.auth{margin-left:auto}
+  .cab .nav{display:none;position:fixed;left:0;right:0;top:62px;bottom:0;z-index:60;flex-direction:column;justify-content:flex-start;gap:6px;padding:14px 16px 40px;overflow-y:auto;background:linear-gradient(180deg,#0F241D,#0B1C16);border-top:1px solid rgba(201,162,74,.25)}
+  body.menu-movil{overflow:hidden}body.menu-movil .cab .nav{display:flex}
+  .menu,.menu.mega{position:relative}
+  .menu>button{width:100%;padding:14px 44px 14px 16px;border-radius:14px;background:rgba(255,255,255,.04);font-size:1.02rem}
+  .menu>button small{font-size:.78rem}.menu>button::after{right:20px;top:24px;transition:transform .2s}.menu.abierto>button::after{transform:rotate(-135deg)}
+  .menu:hover .caja,.menu:focus-within .caja,.menu.mega:hover .caja,.menu.mega:focus-within .caja{display:none}
+  .menu.abierto .caja,.menu.mega.abierto .caja{display:grid!important;position:static;min-width:0;margin-top:6px;box-shadow:none;border-radius:14px;background:rgba(255,255,255,.03);grid-template-columns:1fr 1fr;padding:12px}
+  .caja a{min-height:40px;font-size:.9rem}
+}
+@media(max-width:560px){.btn-registro:not(.con-sesion){display:none}.btn-sesion{padding:0 12px;min-height:36px;font-size:.8rem}.menu.abierto .caja,.menu.mega.abierto .caja{grid-template-columns:1fr}.marca b{display:none}}
+@media(max-width:1060px){.cab .nav{bottom:auto;height:calc(100vh - 62px);height:calc(100dvh - 62px);flex-wrap:nowrap}.cab{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+.cab .envoltura{padding-top:4px}
+.nav-registro{display:none}
+@media(max-width:1060px){.nav-registro{display:flex;justify-content:center;align-items:center;min-height:50px;margin-top:10px;border-radius:14px;background:var(--oro);color:var(--verde);font-weight:800;text-decoration:none}}
+.comparar-ia{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.comparar-ia figure{margin:0;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:8px;text-align:center}.comparar-ia img{max-width:100%;max-height:50vh;border-radius:10px}.comparar-ia figcaption{font-weight:800;font-size:.82rem;color:var(--gris);margin-top:6px}
+@media(max-width:600px){.comparar-ia{grid-template-columns:1fr}}
+.resultado-ia textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--linea)}
+.pestanas{grid-template-columns:repeat(6,minmax(0,1fr))}

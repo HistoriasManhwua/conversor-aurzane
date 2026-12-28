@@ -24,7 +24,7 @@
     } };
   function cabecera() {
     var u = haySesion(), b = document.getElementById('entrar'); if (!b) return;
-    if (u) { var n = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || u.email || ''; b.innerHTML = '<span class="ini"></span>Mi espacio'; b.querySelector('.ini').textContent = (n.trim()[0] || '·').toUpperCase(); b.title = n; }
+    if (u) { var n = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || u.email || ''; b.className = 'btn-registro con-sesion'; b.innerHTML = '<span class="ini"></span>Mi espacio'; b.querySelector('.ini').textContent = (n.trim()[0] || '·').toUpperCase(); b.title = n; var r = document.getElementById('registro'); if (r) r.remove(); }
   }
   function botonFav() {
     var b = document.getElementById('favHerr'); if (!b) return;

@@ -52,7 +52,7 @@
   }
   // quitar fondo: relleno desde los bordes con los colores que se parecen al fondo, y borde suave
   function sinFondo(c) {
-    if ($('metodo') && $('metodo').value === 'ia') {
+    if ($('metodo') && ($('metodo').value === 'ia' || $('metodo').value === 'ia2')) {
       if (!mascara || mascara.width !== c.width || mascara.height !== c.height) return c;
       var o2 = lienzo(c.width, c.height), x2 = o2.getContext('2d'); x2.drawImage(c, 0, 0); x2.globalCompositeOperation = 'destination-in'; x2.drawImage(mascara, 0, 0); x2.globalCompositeOperation = 'source-over';
       var fondo2 = $('nuevoFondo').value; if (fondo2 === 'transparente') return o2;
@@ -77,7 +77,16 @@
   }
   // Quitar fondo con IA (MediaPipe Selfie Segmentation de Google, licencia Apache 2.0): detecta a las personas y crea una máscara
   var mascara = null, mascaraDe = null, seg = null;
+  async function mascaraModnet(c) {   // MODNet (Apache 2.0): recorte de personas de alta calidad, pelo incluido
+    var M = await window.CVIA.motor(), op = { progress_callback: window.CVIA.progreso('la IA avanzada') };
+    if (!window._modnet) window._modnet = [await M.AutoModel.from_pretrained('Xenova/modnet', Object.assign({ dtype: 'fp32' }, op)), await M.AutoProcessor.from_pretrained('Xenova/modnet', op)];
+    var raw = await M.RawImage.fromCanvas(c), pv = (await window._modnet[1](raw)).pixel_values, out = (await window._modnet[0]({ input: pv })).output;
+    var mk = (await M.RawImage.fromTensor(out[0].mul(255).to('uint8')).resize(c.width, c.height)).toCanvas();
+    var m = lienzo(c.width, c.height), mx = m.getContext('2d'); mx.drawImage(mk, 0, 0); var im = mx.getImageData(0, 0, m.width, m.height), d = im.data;
+    for (var i = 0; i < d.length; i += 4) { d[i + 3] = d[i]; d[i] = d[i + 1] = d[i + 2] = 255; } mx.putImageData(im, 0, 0); return m;
+  }
   async function hacerMascara(c) {
+    if ($('metodo').value === 'ia2') return mascaraModnet(c);
     if (!seg) { await CV.cargar(CV.raiz + 'vendor/selfie/selfie_segmentation.js'); var base = new URL(CV.raiz + 'vendor/selfie/', location.href).href; seg = new SelfieSegmentation({ locateFile: function (f) { return base + f; } }); seg.setOptions({ modelSelection: 0, selfieMode: false }); await seg.initialize(); }
     var k = Math.min(1, 1024 / Math.max(c.width, c.height)), ent = lienzo(c.width * k, c.height * k); ent.getContext('2d').drawImage(c, 0, 0, ent.width, ent.height);
     var res = await new Promise(function (ok) { seg.onResults(ok); seg.send({ image: ent }); });
@@ -87,9 +96,9 @@
     mx.putImageData(im, 0, 0); return m;
   }
   async function prepararIA() {
-    if (modo !== 'fondo' || !orig || $('metodo').value !== 'ia') return;
-    var c = girado(), clave = orig.width + 'x' + orig.height + giro.r + giro.h + giro.v + ':' + (orig._id || 0); if (mascaraDe === clave) return;
-    CV.estado(est, 'Buscando a la persona con inteligencia artificial (la primera vez descarga unos 6 MB)…');
+    if (modo !== 'fondo' || !orig || ($('metodo').value !== 'ia' && $('metodo').value !== 'ia2')) return;
+    var c = girado(), clave = $('metodo').value + orig.width + 'x' + orig.height + giro.r + giro.h + giro.v + ':' + (orig._id || 0); if (mascaraDe === clave) return;
+    CV.estado(est, $('metodo').value === 'ia2' ? 'Recortando con la IA avanzada (la primera vez descarga unos 25 MB)…' : 'Buscando a la persona con inteligencia artificial (la primera vez descarga unos 6 MB)…');
     try { mascara = await hacerMascara(c); mascaraDe = clave; pintar(); CV.estado(est, 'Fondo quitado con IA. Funciona con personas; para productos o logos elige «Color liso».'); }
     catch (e) { $('metodo').value = 'color'; pintar(); CV.estado(est, 'La IA no está disponible en este navegador (' + (e.message || e) + '). Se usó el método de color liso.', true); }
   }
@@ -151,11 +160,11 @@
     nombre = CV.base(f.name); tipo = /png|webp|gif|svg/.test(f.type) ? 'image/png' : 'image/jpeg'; if (modo === 'fondo') tipo = 'image/png';
     sel = modo === 'carnet' ? centrado(orig, ratio()) : null; zonas = []; giro = { r: 0, h: 1, v: 1 }; if ($('colorFondo')) delete $('colorFondo').dataset.elegido;
     orig._id = Date.now(); mascaraDe = null; $('editorImg').hidden = false; $('convertir').disabled = false; if ($('hoja')) $('hoja').disabled = false; pintar();
-    if (modo === 'fondo' && $('metodo').value === 'ia') return prepararIA();
+    if (modo === 'fondo' && /^ia/.test($('metodo').value)) return prepararIA();
     CV.estado(est, { recortar: 'Arrastra sobre la foto para elegir la zona.', carnet: 'Mueve el recuadro arrastrando para encuadrar la cara: deja un poco de espacio sobre la cabeza.', pixelar: 'Arrastra sobre caras, matrículas o datos para taparlos.', fondo: 'Fondo quitado. Si queda algo, toca un trozo del fondo en la foto o sube la tolerancia.' }[modo] || 'Lista. Ajusta y descarga.');
   });
   $('convertir').onclick = async function () {
-    if (modo === 'fondo' && $('metodo').value === 'ia' && !mascara) return CV.estado(est, 'Espera un momento: la IA todavía está buscando a la persona.', true);
+    if (modo === 'fondo' && /^ia/.test($('metodo').value) && !mascara) return CV.estado(est, 'Espera un momento: la IA todavía está buscando a la persona.', true);
     var c = resultado(), t = $('formatoSalida') ? $('formatoSalida').value : tipo; if (t === 'auto') t = tipo;
     var b = await CV.aBlob(c, t, .92), ext = { 'image/png': 'png', 'image/webp': 'webp' }[t] || 'jpg';
     CV.bajar(b, nombre + '-' + ({ recortar: 'recortada', rotar: 'girada', ajustes: 'editada', marca: 'marca', pixelar: 'tapada', fondo: 'sin-fondo', carnet: 'carnet' }[modo] || 'editada') + '.' + ext);
