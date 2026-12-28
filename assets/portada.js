@@ -23,3 +23,17 @@
     est.appendChild(p);
   });
 })();
+/* buscador de la portada: filtra las herramientas mientras escribes */
+(function () {
+  var q = document.getElementById('buscar'); if (!q) return;
+  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  q.addEventListener('input', function () {
+    var p = norm(q.value).split(/\s+/).filter(Boolean), hay = 0;
+    [].forEach.call(document.querySelectorAll('.grupo'), function (g) {
+      var n = 0; [].forEach.call(g.querySelectorAll('.pieza'), function (a) { var ok = p.every(function (w) { return norm(a.dataset.q).indexOf(w) >= 0; }); a.hidden = !ok; if (ok) n++; });
+      g.hidden = !n; hay += n;
+    });
+    document.getElementById('sinres').hidden = !!hay;
+  });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = document.querySelector('.pieza:not([hidden])'); if (a) location.href = a.href; } });
+})();

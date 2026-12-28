@@ -7,7 +7,7 @@ DOMINIO = os.environ.get('DOMINIO', 'conversoraurzane.com')
 BASE = f'https://{DOMINIO}/' if DOMINIO else 'https://historiasmanhwua.github.io/conversor-aurzane/'
 MARCA = 'Conversor AURZANE'
 ANIO = datetime.date.today().year
-V = '2'
+V = '3'
 U = 'https://images.unsplash.com/'
 
 # categorías: clave, nombre, subtítulo, foto (Unsplash, real) y autor
@@ -353,9 +353,12 @@ def herramienta(h):
     ld = f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
     modo = (f' data-modo="{h["modo"]}"' if h.get('modo') else '') + (f' data-mag="{h["mag"]}"' if h.get('mag') else '')
     s = cabeza(h['titulo'], h['desc'], h['slug'] + '/', raiz, ld, f' class="cat-{h["cat"]}"{modo}') + menu(raiz, h)
-    s += (f'<main id="contenido"><section class="hero" style="background-image:url(\'{foto(c[3])}\')"><div class="envoltura">'
+    priv = 'Sin enviar nada' if h.get('campo') or h.get('tipo') in ('medida', 'texto') else 'Tus archivos no salen de tu dispositivo'
+    s += (f'<main id="contenido"><section class="hero compacto" style="background-image:url(\'{foto(c[3])}\')"><div class="envoltura"><div>'
           f'<p class="migas"><a href="{raiz}">Conversor AURZANE</a> / {c[1]}</p><h1>{h["h1"]}</h1><p class="sub">{h["sub"]}</p>'
-          + ('<span class="priv">Al momento, sin enviar nada</span>' if h.get('campo') or h.get('tipo') in ('medida', 'texto') else '<span class="priv">Tus archivos no salen de tu dispositivo</span>'))
+          f'<div class="chips"><span class="chip ok">{priv}</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div></div>'
+          '<ol class="pasos-mini" aria-label="Cómo funciona">' + ''.join(f'<li><div><b>{p}</b><span>{q}</span></div></li>' for p, q in h['pasos']) + '</ol>'
+          f'</div><span class="credito">Foto: {c[4]} / Unsplash</span></section><section class="trabajo"><div class="envoltura">')
     tipo = h.get('tipo')
     zona_archivo = (f'<div class="soltar" id="soltar" role="button" tabindex="0" aria-label="{h.get("soltar","")} o pulsa para elegir"><span class="ico">{ICONO}</span>'
                     f'<b>{h.get("soltar","")}</b><small>o pulsa para elegir · {h.get("tipos","")}</small></div><input type="file" id="archivo" accept="{h.get("acepta","")}" hidden>')
@@ -411,51 +414,52 @@ def herramienta(h):
               f'<b>{h["soltar"]}</b><small>o pulsa para elegir · {h["tipos"]}</small></div><input type="file" id="archivo" accept="{h["acepta"]}"{mult} hidden>'
               f'<div class="opciones">{h["opciones"]}</div><ul class="lista" id="lista"></ul>{gal}<div class="barra"><i id="barra"></i></div>'
               f'<p class="estado" id="estado" role="status"></p><div class="acciones">{h["botones"]}</div></div>')
-    s += f'</div><span class="credito">Foto: {c[4]} / Unsplash</span></section>'
-    s += '<section class="bloque blanco"><div class="envoltura"><h2>Cómo funciona</h2><div class="pasos">' + ''.join(f'<div class="paso"><h3>{a}</h3><p>{b}</p></div>' for a, b in h['pasos']) + '</div></div></section>'
-    s += ('<section class="bloque"><div class="envoltura dos"><div><h2>Preguntas frecuentes</h2>' + ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in h['faq']) +
-          '</div>' + ('<aside class="nota"><h3>Todo pasa en tu navegador</h3><p>Lo que escribes no se envía a ningún servidor: el cálculo se hace al momento en tu dispositivo, también sin conexión una vez abierta la página.</p>'
+    s += '</div></section>'
+    mismas = [o for o in HERR if o['cat'] == h['cat'] and o is not h]
+    rel = '<div class="relacionadas"><h3>Más herramientas de ' + c[1] + '</h3>' + ''.join(f'<a href="{raiz}{o["slug"]}/"><span>{o["de"]}</span>{o["nav"]}</a>' for o in mismas[:8]) + '</div>'
+    s += ('<section class="bloque"><div class="envoltura info"><div><h2>Preguntas frecuentes</h2>' + ''.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>' for q, a in h['faq']) +
+          '</div><div class="lateral">' + rel + ('<aside class="nota"><h3>Todo pasa en tu navegador</h3><p>Lo que escribes no se envía a ningún servidor: el cálculo se hace al momento en tu dispositivo, también sin conexión una vez abierta la página.</p>'
           '<p>Tus favoritos y tus últimas conversiones se guardan solo en este navegador. Puedes borrarlos cuando quieras desde los ajustes del navegador.</p></aside>' if h.get('tipo') in ('medida', 'texto') or h.get('campo') else
           '<aside class="nota"><h3>Por qué es privado</h3><p>La mayoría de conversores suben tu archivo a sus servidores, lo procesan allí y te lo devuelven. Aquí no: el trabajo lo hace tu propio navegador.</p>'
-          '<p>Así es más rápido, funciona con archivos grandes aunque tu conexión sea lenta y nadie más ve tus documentos.</p></aside>') + '</div></section>')
-    mismas = [o for o in HERR if o['cat'] == h['cat'] and o is not h]
-    otras = mismas + [o for o in HERR if o['cat'] != h['cat']][:max(0, 6 - len(mismas))]
-    s += f'<section class="bloque blanco"><div class="envoltura"><h2>Otras herramientas</h2><div class="herr">{"".join(tarjeta(o, raiz) for o in otras[:6])}</div></div></section></main>'
-    s += pie(raiz) + f'<script src="{raiz}assets/comun.js?v={V}"></script><script src="{raiz}assets/{h["js"]}?v={V}"></script></body></html>'
+          '<p>Así es más rápido, funciona con archivos grandes aunque tu conexión sea lenta y nadie más ve tus documentos.</p></aside>') + '</div></div></section></main>')
+    s += pie(raiz) + f'<script src="{raiz}assets/comun.js?v={V}"></script><script src="{raiz}assets/{h["js"]}?v={V}"></script><script src="{raiz}assets/idiomas.js?v={V}" defer></script></body></html>'
     return s
 
 
+EXTERNAS = [('https://live.aurzane.com/calculadora-porcentajes/', 'Calculadora de porcentajes', 'Descuentos, subidas y qué porcentaje es'),
+            ('https://live.aurzane.com/calculadora-dias-entre-fechas/', 'Días entre fechas', 'Cuántos días hay entre dos fechas'),
+            ('https://live.aurzane.com/calculadora-edad/', 'Calculadora de edad', 'Tu edad exacta en años, meses y días'),
+            ('https://live.aurzane.com/calculadora-interes-compuesto/', 'Interés compuesto', 'Cuánto crece tu dinero con el tiempo')]
+
+
 def portada():
-    t = f'{MARCA}: unir, comprimir y convertir PDF, fotos y vídeo gratis sin subir archivos'
-    d = f'{len(HERR)} herramientas gratis: unir, dividir y comprimir PDF, PDF a JPG, HEIC a JPG, comprimir imágenes, vídeo a MP3 y números a letras. Sin registro y sin subir tus archivos.'
+    t = f'{MARCA}: unir, comprimir y convertir PDF, fotos, vídeo, medidas y monedas gratis'
+    d = f'{len(HERR)} herramientas gratis: unir, dividir, comprimir y firmar PDF, HEIC a JPG, comprimir imágenes, vídeo a MP3 y GIF, conversores de medidas y monedas. Sin registro y sin subir tus archivos.'
     ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': MARCA, 'url': BASE, 'inLanguage': 'es', 'publisher': {'@type': 'Organization', 'name': 'AURZANE', 'url': 'https://aurzane.com/'}}
     s = cabeza(t, d, '', './', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', ' class="cat-img"') + menu('./')
-    s += (f'<main id="contenido"><section class="hero" style="background-image:url(\'{foto(HERO[0])}\')"><div class="envoltura">'
+    s += (f'<main id="contenido"><section class="hero portada" style="background-image:url(\'{foto(HERO[0])}\')"><div class="envoltura"><div>'
           '<h1>Convierte tus archivos sin subirlos a ningún sitio</h1>'
-          '<p class="sub">PDF, fotos, vídeos y números. Suelta un archivo y te llevamos a la herramienta que toca: la conversión la hace tu propio navegador, así que es más rápida, no tiene límites y nadie más ve tus documentos.</p>'
-          '<span class="priv">Tus archivos no salen de tu dispositivo</span>'
+          f'<p class="sub">{len(HERR)} herramientas para PDF, fotos, vídeo, medidas, monedas y texto. La conversión la hace tu propio navegador: más rápida, sin límites y sin que nadie más vea tus documentos.</p>'
+          '<label class="buscar"><span class="salto">Buscar herramienta</span><input type="search" id="buscar" placeholder="¿Qué quieres hacer? Por ejemplo: unir PDF, kilos a libras…" autocomplete="off"></label>'
+          '<div class="chips"><span class="chip ok">Tus archivos no salen de tu dispositivo</span><span class="chip">Gratis</span><span class="chip">Sin registro</span></div></div>'
           f'<div class="zona"><div class="soltar" id="soltar" role="button" tabindex="0" aria-label="Suelta un archivo o pulsa para elegir"><span class="ico">{ICONO}</span><b>Suelta aquí cualquier archivo</b>'
-          '<small>PDF, fotos, fotos HEIC del iPhone o vídeos: detectamos qué quieres hacer</small></div><input type="file" id="archivo" multiple hidden><p class="estado" id="estado" role="status"></p></div>'
+          '<small>PDF, fotos o vídeos: te proponemos qué hacer</small></div><input type="file" id="archivo" multiple hidden><p class="estado" id="estado" role="status"></p></div>'
           f'</div><span class="credito">Foto: {HERO[1]} / Unsplash</span></section>'
-          '<section class="bloque"><div class="envoltura"><h2>Todas las herramientas</h2>')
-    pequeñas = [c for c in CATS if sum(h['cat'] == c[0] for h in HERR) <= 2]
+          '<section class="bloque" id="herramientas"><div class="envoltura"><p class="sinres" id="sinres" hidden>No hay ninguna herramienta con esas palabras. Prueba con «PDF», «foto» o «kilos».</p>')
     for c in CATS:
         hs = [h for h in HERR if h['cat'] == c[0]]
-        if c in pequeñas:   # las categorías con pocas herramientas van de dos en dos, para no dejar huecos
-            if c is pequeñas[0]: s += '<div class="pareja">'
-            s += (f'<div class="categoria corta cat-{c[0]}"><div class="cat-foto" style="background-image:url(\'{foto(c[3], 800)}\')"><small>Foto: {c[4]} / Unsplash</small><h2>{c[1]}</h2><p>{c[5]}</p></div>'
-                  f'<div class="herr">{"".join(tarjeta(h, "./") for h in hs)}</div></div>')
-            if c is pequeñas[-1]: s += '</div>'
-            continue
-        s += (f'<div class="categoria cat-{c[0]}"><div class="cat-foto" style="background-image:url(\'{foto(c[3], 800)}\')"><small>Foto: {c[4]} / Unsplash</small><h2>{c[1]}</h2><p>{c[5]}</p></div>'
-              f'<div class="herr">{"".join(tarjeta(h, "./") for h in hs)}</div></div>')
-    s += ('</div></section><section class="bloque verde"><div class="envoltura"><h2 style="color:var(--crema)">Por qué usar este conversor</h2><div class="ventajas">'
+        s += (f'<div class="grupo cat-{c[0]}"><div class="grupo-cab"><span class="foto" style="background-image:url(\'{foto(c[3], 200)}\')" role="img" aria-label="Foto: {c[4]} / Unsplash"></span>'
+              f'<div><h2>{c[1]}</h2><p>{c[5]}</p></div><span class="n">{len(hs)} herramientas</span></div><div class="mosaico">'
+              + ''.join(f'<a class="pieza" href="{h["slug"]}/" data-q="{esc((h["nav"] + " " + h["h1"] + " " + h["corta"] + " " + h["de"] + " " + h["a"]).lower())}"><span class="fmt"><span>{h["de"]}</span>a<span>{h["a"]}</span></span><b>{h["nav"]}</b><small>{h["corta"]}</small></a>' for h in hs)
+              + '</div></div>')
+    s += ('</div></section><section class="bloque verde"><div class="envoltura"><div class="info" style="align-items:center"><div><h2 style="color:var(--crema)">Por qué usar este conversor</h2><div class="ventajas" style="grid-template-columns:1fr">'
           '<div class="ventaja cat-av"><h3>Privado de verdad</h3><p>Tus archivos no se suben. Sirve para documentos personales, fotos familiares o contratos sin miedo a que acaben en un servidor ajeno.</p></div>'
           '<div class="ventaja cat-img"><h3>Sin límites ni esperas</h3><p>Ni número máximo de archivos, ni tamaño máximo, ni cola. Tampoco hay que esperar a que se suba un vídeo de 500 MB.</p></div>'
-          '<div class="ventaja cat-txt"><h3>Gratis y sin registro</h3><p>Sin cuentas, sin marcas de agua y sin versiones de pago que desbloquear. Abre la herramienta y úsala.</p></div></div>'
-          f'<div class="cifras"><div class="cifra"><b>{len(HERR)}</b><span>herramientas</span></div><div class="cifra"><b>0</b><span>archivos subidos</span></div><div class="cifra"><b>0 €</b><span>siempre</span></div></div>'
-          '</div></section></main>')
-    return s + pie('./') + f'<script src="assets/comun.js?v={V}"></script><script src="assets/portada.js?v={V}"></script></body></html>'
+          '<div class="ventaja cat-txt"><h3>Gratis y sin registro</h3><p>Sin cuentas, sin marcas de agua y sin versiones de pago que desbloquear.</p></div></div></div>'
+          '<div><h2 style="color:var(--crema)">Calculadoras de AURZANE</h2><p style="color:#C9D6D0">Porcentajes, fechas y dinero, en la web de AURZANE.</p><div class="externas">'
+          + ''.join(f'<a href="{u}"><b>{n}</b><small>{dd}</small></a>' for u, n, dd in EXTERNAS) +
+          '</div></div></div></div></section></main>')
+    return s + pie('./') + f'<script src="assets/comun.js?v={V}"></script><script src="assets/portada.js?v={V}"></script><script src="assets/idiomas.js?v={V}" defer></script></body></html>'
 
 
 def privacidad():
