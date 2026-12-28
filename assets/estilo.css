@@ -1,0 +1,87 @@
+:root{--tinta:#14213D;--tinta2:#2A3A5C;--gris:#5B6B82;--linea:#D9E1EC;--base:#EEF3F8;--papel:#fff;--c:#2F5BFF;--cs:#E3EAFF;
+--pdf:#D9482F;--heic:#2F5BFF;--mp3:#11906F;--num:#B9741A;--r:18px;--sombra:0 18px 40px -26px rgba(20,33,61,.45)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--tinta);font:400 1rem/1.6 'Figtree',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','Figtree',sans-serif;line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:700}h2{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:650}h3{font-size:1.1rem;font-weight:650}
+a{color:inherit}p{margin:0 0 1em}
+.envoltura{max-width:1120px;margin:0 auto;padding:0 20px}
+.salto{position:absolute;left:-999px}.salto:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+/* cabecera */
+.cab{background:var(--tinta);color:#fff}
+.cab .envoltura{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.25rem 'Bricolage Grotesque',sans-serif}
+.marca i{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 210deg,var(--pdf),var(--num),var(--mp3),var(--heic),var(--pdf));display:inline-block;position:relative}
+.marca i::after{content:"";position:absolute;inset:8px;border-radius:4px;background:var(--tinta)}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:.93rem;color:#DDE5F2}
+.nav a:hover,.nav a[aria-current]{background:rgba(255,255,255,.1);color:#fff}
+/* portada de herramienta */
+.hero{position:relative;padding:44px 0 26px;background:radial-gradient(70% 120% at 90% -10%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),var(--base)}
+.hero p.sub{font-size:1.08rem;color:var(--tinta2);max-width:62ch}
+.priv{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:7px 14px;border-radius:999px;background:var(--papel);border:1px solid var(--linea);font-weight:600;font-size:.88rem}
+.priv::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mp3);box-shadow:0 0 0 4px color-mix(in srgb,var(--mp3) 20%,transparent)}
+/* zona de soltar */
+.zona{position:relative;margin:22px 0 10px;border-radius:24px;background:var(--papel);box-shadow:var(--sombra);padding:10px}
+.soltar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:240px;padding:30px 20px;border:2px dashed color-mix(in srgb,var(--c) 45%,var(--linea));border-radius:18px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.soltar:hover,.soltar.encima{background:color-mix(in srgb,var(--c) 6%,#fff);border-color:var(--c)}
+.soltar .ico{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--c) 14%,#fff);display:grid;place-items:center;color:var(--c)}
+.soltar b{font:650 1.25rem 'Bricolage Grotesque',sans-serif}.soltar small{color:var(--gris)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:12px;border:0;background:var(--c);color:#fff;font:700 1rem 'Figtree',sans-serif;cursor:pointer;text-decoration:none}
+.boton:hover{filter:brightness(1.08)}.boton:disabled{opacity:.45;cursor:not-allowed}
+.boton.sec{background:var(--papel);color:var(--tinta);border:1px solid var(--linea)}
+.opciones{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:16px 10px 6px}
+.opciones label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.88rem;color:var(--tinta2)}
+select,input[type=text],input[type=number],textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--linea);background:#fff;color:var(--tinta)}
+textarea{min-height:90px;width:100%;resize:vertical}
+.lista{list-style:none;margin:0;padding:6px 10px;display:grid;gap:8px}
+.lista li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--base)}
+.lista img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#dfe6ef}
+.lista .nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.lista .peso{color:var(--gris);font-size:.85rem}
+.mini{min-width:36px;min-height:36px;border-radius:9px;border:1px solid var(--linea);background:#fff;cursor:pointer;font-size:1rem}
+.barra{height:10px;border-radius:99px;background:var(--base);overflow:hidden;margin:10px}
+.barra i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .25s}
+.estado{margin:6px 10px 10px;font-weight:600;min-height:1.6em}
+.estado.error{color:var(--pdf)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px 12px}
+.resultado{margin:6px 10px 12px;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.salida{font:600 1.15rem/1.5 'Figtree',sans-serif;word-break:break-word}
+/* bloques de contenido */
+.bloque{padding:46px 0}
+.bloque.blanco{background:var(--papel)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.paso{padding:22px;border-radius:var(--r);background:var(--papel);border:1px solid var(--linea);counter-increment:p;position:relative}
+.bloque.blanco .paso{background:var(--base);border-color:transparent}
+.paso::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c);font:700 1.1rem 'Bricolage Grotesque',sans-serif;margin-bottom:12px}
+.dos{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+.nota{padding:22px;border-radius:var(--r);background:var(--tinta);color:#E8EEF7}
+.nota h3{color:#fff}
+details{border-radius:14px;background:var(--papel);border:1px solid var(--linea);margin-bottom:10px}
+.bloque.blanco details{background:var(--base);border-color:transparent}
+summary{cursor:pointer;padding:16px 18px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--c)}details[open] summary::after{content:"−"}
+details>div{padding:0 18px 16px;color:var(--tinta2)}
+/* tarjetas de herramientas */
+.herr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tarjeta{position:relative;display:flex;flex-direction:column;gap:8px;min-height:200px;padding:22px;border-radius:20px;background:var(--papel);text-decoration:none;border:1px solid var(--linea);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.tarjeta::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--t)}
+.tarjeta:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.tarjeta .fmt{display:flex;align-items:center;gap:8px;font:700 .95rem 'Bricolage Grotesque',sans-serif;color:var(--t)}
+.tarjeta .fmt span{padding:4px 9px;border-radius:8px;background:color-mix(in srgb,var(--t) 12%,#fff)}
+.tarjeta b{font:650 1.2rem 'Bricolage Grotesque',sans-serif}
+.tarjeta p{color:var(--gris);margin:0;font-size:.93rem}
+.tarjeta i{margin-top:auto;font-style:normal;font-weight:700;color:var(--t)}
+.ventajas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ventaja{padding:22px;border-radius:var(--r);background:var(--base)}
+.ventaja h3{display:flex;align-items:center;gap:10px}
+.ventaja h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--t,var(--c))}
+.pie{background:var(--tinta);color:#C9D4E5;padding:34px 0;font-size:.92rem}
+.pie .envoltura{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.pie a{color:#fff;text-decoration:none;margin-right:16px}.pie a:hover{text-decoration:underline}
+.texto{max-width:760px}.texto h2{margin-top:1.4em}
+.herr3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.herr,.herr3{grid-template-columns:repeat(2,1fr)}.pasos,.ventajas{grid-template-columns:1fr}.dos{grid-template-columns:1fr}}
+@media(max-width:520px){.herr,.herr3{grid-template-columns:1fr}.hero{padding-top:28px}.nav{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
