@@ -167,6 +167,15 @@ HERR = [
 ]
 
 PDF_EXTRA = [
+ T('word-a-pdf', 'pdf', 'Word', 'PDF', 'Word a PDF', 'word-pdf.js', 'Convertir Word a PDF gratis y sin subir el documento', 'Convierte Word a PDF',
+   'Convierte documentos de Word (.docx) a PDF en tu navegador, con títulos, negritas, listas, tablas e imágenes. Gratis, sin registro y sin subir el archivo.',
+   'Tus .docx a PDF sin subirlos.', 'Para entregar un trabajo, enviar un currículum o un contrato en PDF. El documento no sale de tu dispositivo.',
+   acepta='.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document', multiple=False, soltar='Suelta aquí tu documento de Word', tipos='Archivo .docx', opciones='', botones='',
+   pasos=[('Elige el .docx', 'El documento de Word que quieres pasar a PDF.'), ('Se convierte solo', 'Nuestro motor lee el documento y dibuja cada página en tu navegador.'), ('Revisa y descarga', 'El PDF se descarga al momento, con el texto seleccionable.')],
+   faq=[('¿Queda igual que en Word?', 'En documentos normales (títulos, párrafos, negritas, listas, tablas e imágenes), sí. Los diseños muy complejos, con cuadros flotantes, gráficos de Word o columnas, pueden salir simplificados.'),
+        ('¿Y los archivos .doc antiguos?', 'Por ahora solo .docx. Abre el .doc en Word o en LibreOffice y guárdalo como .docx.'),
+        ('¿Se sube mi documento?', 'No. Se convierte dentro de tu navegador, así que sirve para documentos privados.'),
+        ('¿Por qué cambia un poco la letra?', 'Usamos fuentes estándar del PDF parecidas a las de tu documento (de palo seco, con serifa o monoespaciada), para que el archivo sea ligero y se vea igual en cualquier ordenador.')]),
  T('marca-de-agua-pdf', 'pdf', 'PDF', 'Marca', 'Marca de agua', 'pdf-marcar.js', 'Poner marca de agua a un PDF gratis y sin subirlo', 'Pon una marca de agua en un PDF',
    'Añade un texto como CONFIDENCIAL, BORRADOR o tu nombre en todas las páginas de un PDF, en diagonal o en mosaico. Gratis y sin subir el archivo.',
    'CONFIDENCIAL, BORRADOR o tu nombre en todas las páginas.', 'Protege un documento antes de enviarlo: si alguien lo reenvía, se sabrá de dónde salió y para qué era.',
