@@ -793,7 +793,7 @@ def menu(raiz, actual=None):
         cuerpo = (''.join(f'<div class="col"><h5>{n}</h5>' + ''.join(enl(h) for h in l) + '</div>' for n, d, l in gs) if mega else ''.join(enl(h) for h in gs[0][2]))
         s += f'<div class="menu cat-{c[0]}{" mega" if mega else ""}"><button type="button" aria-expanded="false"{cur}>{c[1]}<small>{c[2]}</small></button><div class="caja"' + (f' style="--cols:{len(gs)}"' if mega else '') + f'>{cuerpo}</div></div>'
     s += f'<a class="nav-registro" href="{raiz}cuenta/#crear">Crear cuenta gratis</a>'
-    return s + '</nav><div class="auth" id="auth"><a class="btn-sesion" id="entrar" href="{raiz}cuenta/">Iniciar sesión</a><a class="btn-registro" id="registro" href="{raiz}cuenta/#crear">Registrarse</a></div><button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir el menú"><span></span><span></span><span></span></button></div></header>'
+    return s + f'</nav><div class="auth" id="auth"><a class="btn-sesion" id="entrar" href="{raiz}cuenta/">Iniciar sesión</a><a class="btn-registro" id="registro" href="{raiz}cuenta/#crear">Registrarse</a></div><button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir el menú"><span></span><span></span><span></span></button></div></header>'
 
 
 REDES_SOCIALES = [   # Rellena el enlace de cada perfil: los que estén vacíos no se muestran
