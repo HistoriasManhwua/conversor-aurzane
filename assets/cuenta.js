@@ -14,7 +14,7 @@
   function guardarFavs(l) { try { localStorage.setItem('cv-fav-herr', JSON.stringify(l)); } catch (e) { } }
   function prefs() { try { return JSON.parse(localStorage.getItem('cv-prefs') || '{}'); } catch (e) { return {}; } }
   var slug = (location.pathname.replace(/\/+$/, '').split('/').pop() || '');
-  window.CVCuenta = { cliente: cliente, haySesion: haySesion, leerFavs: leerFavs, guardarFavs: guardarFavs, prefs: prefs, raiz: raiz,
+  window.CVCuenta = { cabecera: function () { cabecera(); }, cliente: cliente, haySesion: haySesion, leerFavs: leerFavs, guardarFavs: guardarFavs, prefs: prefs, raiz: raiz,
     sincronizar: async function () {   // une las favoritas de este navegador con las de la cuenta
       var c = await cliente(), u = (await c.auth.getUser()).data.user; if (!u) return;
       var r = await c.from('conversor_favoritos').select('herramienta'); if (r.error) return;
@@ -24,7 +24,7 @@
     } };
   function cabecera() {
     var u = haySesion(), b = document.getElementById('entrar'); if (!b) return;
-    if (u) { var n = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || u.email || ''; b.className = 'btn-registro con-sesion'; b.innerHTML = '<span class="ini"></span>Mi espacio'; b.querySelector('.ini').textContent = (n.trim()[0] || '·').toUpperCase(); b.title = n; var r = document.getElementById('registro'); if (r) r.remove(); }
+    if (u) { var n = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || u.email || ''; b.className = 'btn-registro con-sesion'; b.innerHTML = '<span class="ini"></span>Mi espacio'; b.querySelector('.ini').textContent = (n.trim()[0] || '·').toUpperCase(); b.title = n; var r = document.getElementById('registro'); if (r) r.remove(); [].forEach.call(document.querySelectorAll('.nav-registro'), function (x) { x.href = b.getAttribute('href'); x.textContent = 'Mi espacio'; }); }
   }
   function botonFav() {
     var b = document.getElementById('favHerr'); if (!b) return;

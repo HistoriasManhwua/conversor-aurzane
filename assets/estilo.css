@@ -479,3 +479,29 @@ body.menu-movil .hamb span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .pestanas{grid-template-columns:repeat(6,minmax(0,1fr))}
 .guia{margin-bottom:26px;padding:22px 24px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--ts) 22%,#fff),#fff);border:1px solid color-mix(in srgb,var(--t) 15%,var(--linea))}
 .guia h2{margin-top:0}.guia h3{margin:16px 0 6px;font-size:1rem}.guia ul{margin:0;padding-left:20px;line-height:1.7}.guia li::marker{color:var(--t)}
+/* v9: Mi espacio más completo */
+.pag-cuenta .cab .auth,.pag-cuenta .nav-registro{display:none!important}
+#listaFavs .pieza{position:relative;padding-right:46px}
+.quitar,.quitar-fila{border:0;background:rgba(15,36,29,.06);color:#5B6B64;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.8rem;display:grid;place-items:center}
+.quitar{position:absolute;top:50%;right:10px;transform:translateY(-50%)}
+.quitar:hover,.quitar-fila:hover{background:#FBE9E4;color:#9A2A14}
+.historial li:has(.quitar-fila){grid-template-columns:auto 1fr auto auto auto!important}
+.filtros-hist{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.filtros-hist input,.filtros-hist select{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--linea);background:#fff}
+.filtros-hist input{flex:1;min-width:200px}
+.fila-form{grid-template-columns:1fr auto;align-items:end;margin-bottom:10px}
+@media(max-width:600px){.fila-form{grid-template-columns:1fr}}
+.fila-form .boton{min-height:50px}
+.sub-sec.nota-mini{font-size:.8rem;margin:0}
+.tablero>*{min-width:0}
+@media(max-width:900px){.lado-nav{scrollbar-width:none;-webkit-overflow-scrolling:touch}.lado-nav::-webkit-scrollbar{display:none}}
+.botones-fila{display:flex;gap:10px;flex-wrap:wrap}
+.boton.rojo{color:#9A2A14;border-color:rgba(154,42,20,.35)}
+.boton.rojo:hover{background:#FBE9E4}
+.faq-cuenta{display:grid;gap:10px;margin-bottom:16px}
+.despl-claro{background:#fff;border:1px solid rgba(15,36,29,.08);border-radius:18px}
+.despl-claro summary{padding:16px 20px;cursor:pointer;list-style:none;font-weight:800;display:flex;align-items:center;gap:12px}
+.despl-claro summary::-webkit-details-marker{display:none}
+.despl-claro summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--verde);border-bottom:2px solid var(--verde);transform:rotate(45deg);transition:transform .2s}
+.despl-claro[open] summary::after{transform:rotate(-135deg)}
+.despl-claro p{margin:0;padding:0 20px 18px;color:#4A5A53;line-height:1.6}
